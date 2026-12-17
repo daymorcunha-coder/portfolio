@@ -234,17 +234,16 @@ footer-note{display:block;margin-top:24px}
           <svg viewBox="0 0 64 64" role="img" aria-hidden="true"><path d="M32 5c10 12 17 21 17 31a17 17 0 1 1-34 0c0-10 7-19 17-31z" fill="#1a6db5"/><path d="M20 39c6-5 10 3 16-2 4-3 7-2 10 1" fill="none" stroke="#6ab023" stroke-width="5" stroke-linecap="round"/><path d="M22 48h20" stroke="#e8621a" stroke-width="5" stroke-linecap="round"/></svg>
           <span>ETA<small>ÁGUA · FILTROS</small></span>
         </div><h2>Controle dos Filtros</h2><span class="demo-seal">Demonstração com dados fictícios</span>
-<p class="muted">Acessos personalizados por perfil ajudam a proteger a operação e a rastrear quem registrou, editou ou excluiu cada informação. Entre com uma conta fictícia de demonstração ou como visitante, em modo somente leitura. Nada é enviado para servidor; os registros ficam somente neste navegador.</p>
+<p class="muted">Acessos personalizados por perfil ajudam a proteger a operação e a rastrear quem registrou, editou ou excluiu cada informação. Nesta demonstração, digite qualquer usuário e senha para entrar e testar, ou acesse como visitante, em modo somente leitura. Nada é enviado para servidor; os registros ficam somente neste navegador.</p>
 <form class="auth-form" id="loginForm" autocomplete="off">
   <div><label for="username">Usuário</label><input id="username" name="username" autocomplete="username" placeholder="operador.demo"></div>
   <div><label for="password">Senha</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Senha da demonstração"></div>
   <button class="primary" id="login" type="submit">Entrar</button>
   <button class="soft" id="visitorLogin" type="button">Entrar como visitante</button>
 </form>
-<div class="demo-accounts"><strong>Contas fictícias para teste</strong><br>
-Operador: <code>operador.demo</code> / <code>demo123</code><br>
-Supervisão: <code>supervisao.demo</code> / <code>demo123</code><br>
-<span class="muted">São credenciais inventadas só para esta demonstração. Em uso real, senhas não ficam no código da página: autenticação e permissões ficam no servidor, com regras de acesso.</span></div>
+<div class="demo-accounts"><strong>Para testar, pode digitar qualquer coisa</strong><br>
+Qualquer usuário e senha entram como operador. Para testar a supervisão, use <code>supervisao.demo</code> / <code>demo123</code>.<br>
+<span class="muted">É só uma demonstração com dados fictícios. Em uso real, senhas não ficam no código da página: autenticação e permissões ficam no servidor, com regras de acesso.</span></div>
 <p id="authMsg" class="message error hidden" role="alert"></p></section>
 <section id="app" class="hidden">
   <div class="toolbar"><div class="panel date-panel"><label for="reportDate">Data</label><input id="reportDate" type="date"></div><div class="reset-row"><span class="demo-seal">Dados fictícios · armazenamento local</span><button class="soft" id="resetDemo" type="button">Restaurar dados de exemplo</button></div></div>
@@ -597,14 +596,12 @@ function enterApp(user){
 function startTimer(){ if(refreshTimer)clearInterval(refreshTimer); refreshTimer=setInterval(()=>{ if($("app").classList.contains("hidden"))return; const ae=document.activeElement; if(ae&&(ae.tagName==="INPUT"||ae.tagName==="SELECT")&&$("filters").contains(ae))return; render(); },15000); }
 $("loginForm").addEventListener("submit",e=>{
   e.preventDefault();
-  const username=$("username").value.trim().toLowerCase();
-  const password=$("password").value;
-  const account=DEMO_USERS[username];
-  if(!account || account.password!==password){
-    $("authMsg").textContent="Usuário ou senha da demonstração incorretos. Use uma das contas fictícias exibidas acima ou entre como visitante.";
-    $("authMsg").classList.remove("hidden");
-    return;
-  }
+  const typedUsername=$("username").value.trim();
+  const username=typedUsername.toLowerCase();
+  const isSupervision=username.includes("supervis")||username.includes("admin");
+  const account=isSupervision
+    ? DEMO_USERS["supervisao.demo"]
+    : {username:typedUsername||"operador.demo",displayName:typedUsername||"Operador demo",role:"operador",roleLabel:"Operador"};
   $("password").value="";
   enterApp(account);
 });
@@ -616,6 +613,7 @@ loadLocal();
 try{
   const savedSession=JSON.parse(sessionStorage.getItem(SESSION_KEY));
   if(savedSession && DEMO_USERS[savedSession.username]) enterApp(DEMO_USERS[savedSession.username]);
+  else if(savedSession && (savedSession.role==="operador"||savedSession.role==="supervisao")) enterApp(savedSession);
   else if(savedSession && savedSession.role==="visitante") enterApp(VISITOR_USER);
   else if(sessionStorage.getItem(SESSION_KEY)==="visitante") enterApp(VISITOR_USER);
 }catch(e){ if(sessionStorage.getItem(SESSION_KEY)==="visitante") enterApp(VISITOR_USER); }
