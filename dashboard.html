@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Dashboard EHS de demonstração — Dayane Cunha</title>
+<meta name="description" content="Dashboard EHS interativo de portfólio com dados fictícios: KPIs de água, efluentes, resíduos, emissões, conformidade e segurança.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef3f1; --surface:#ffffff; --surface-2:#f4f8f6; --ink:#14211d; --muted:#52655e;
+    --line:#d7e2dd; --teal:#0b6e5d; --teal-strong:#084c40; --teal-soft:#e0efe9;
+    --blue:#1d6fb8; --lime:#5d8a1e; --amber:#9a6206; --amber-bg:#fdf0d5;
+    --red:#b3261e; --red-bg:#fbe7e5; --green:#146c43; --green-bg:#dff2e4;
+    --grafana-bg:#11181c; --grafana-panel:#171f24; --grafana-line:#2a363d; --grafana-ink:#d7e3e8; --grafana-muted:#8fa5ae;
+    --shadow:0 1px 2px rgba(16,42,36,.06),0 8px 24px rgba(16,42,36,.07);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1210; --surface:#131d1a; --surface-2:#182420; --ink:#e6efec; --muted:#a3b8b1;
+      --line:#26362f; --teal:#3ec9a7; --teal-strong:#7fe0c6; --teal-soft:#17352d;
+      --blue:#6cb3e8; --lime:#a5cc6b; --amber:#f0c169; --amber-bg:#3a2c10;
+      --red:#ff9d94; --red-bg:#3d1a17; --green:#7fd6a4; --green-bg:#15301f;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px; line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 18px 56px}
+  button,select{min-height:42px;font:inherit}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+  h1,h2,h3{line-height:1.2;margin:0}
+  p{margin:0}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- Cabeçalho ---------- */
+  header.top{
+    background:linear-gradient(135deg,var(--teal-strong),#0b6e5d 62%,#12836b);
+    color:#fff;border-radius:18px;padding:26px 28px;box-shadow:var(--shadow);
+  }
+  @media (prefers-color-scheme: dark){
+    header.top{background:linear-gradient(135deg,#0a2e27,#0d4438 62%,#10584a)}
+  }
+  .top-row{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start}
+  .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bfe6d8}
+  header.top h1{font-size:clamp(1.55rem,4vw,2.3rem);font-weight:800;margin:6px 0 8px;max-width:22ch}
+  header.top .sub{color:#e2f2ec;max-width:62ch;font-size:.98rem}
+  .demo-badge{
+    flex:0 0 auto;background:#fff;color:#084c40;font-weight:800;font-size:.82rem;
+    padding:9px 14px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;
+  }
+  .demo-badge::before{content:"";width:9px;height:9px;border-radius:50%;background:#d97706}
+  .author{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.28);display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.92rem;color:#e2f2ec}
+  .author strong{color:#fff}
+
+  /* ---------- Filtros ---------- */
+  .filters{
+    margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px 18px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;
+  }
+  .field{display:flex;flex-direction:column;gap:5px;min-width:190px;flex:1 1 190px;max-width:320px}
+  .field label{font-size:.82rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .field select{
+    appearance:none;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);
+    border-radius:10px;padding:9px 38px 9px 12px;font-weight:600;cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 13px center;
+  }
+  .filter-note{flex:1 1 240px;font-size:.88rem;color:var(--muted)}
+  .filter-note strong{color:var(--ink)}
+
+  /* ---------- Seções ---------- */
+  section{margin-top:30px}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:14px}
+  .sec-head h2{font-size:1.28rem;font-weight:800}
+  .sec-head p{color:var(--muted);font-size:.92rem}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+
+  /* ---------- KPIs ---------- */
+  .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .kpi-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .kpi-label{font-size:.82rem;font-weight:700;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+  .kpi-icon{width:34px;height:34px;flex:0 0 auto;border-radius:9px;background:var(--teal-soft);display:grid;place-items:center;color:var(--teal)}
+  .kpi-icon svg{width:19px;height:19px}
+  .kpi-value{font-size:1.85rem;font-weight:800;letter-spacing:-.01em;margin-top:4px}
+  .kpi-value small{font-size:.92rem;font-weight:600;color:var(--muted);margin-left:3px}
+  .kpi-meta{font-size:.85rem;color:var(--muted)}
+  .kpi-foot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+  .delta{font-size:.84rem;font-weight:700;padding:3px 9px;border-radius:999px}
+  .delta.good{background:var(--green-bg);color:var(--green)}
+  .delta.bad{background:var(--red-bg);color:var(--red)}
+  .delta.warn{background:var(--amber-bg);color:var(--amber)}
+  .spark{flex:0 0 auto}
+  .spark polyline{fill:none;stroke:var(--teal);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+
+  /* ---------- Grafana ---------- */
+  .grafana{background:var(--grafana-bg);border:1px solid var(--grafana-line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;color:var(--grafana-ink)}
+  .grafana-head{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .grafana-head h3{font-size:1rem;font-weight:700}
+  .grafana-head .hint{font-size:.83rem;color:var(--grafana-muted)}
+  .series-toggles{display:flex;flex-wrap:wrap;gap:8px}
+  .series-toggles button{
+    border:1px solid var(--grafana-line);background:var(--grafana-panel);color:var(--grafana-ink);
+    border-radius:999px;padding:7px 14px;font-size:.86rem;font-weight:600;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;transition:opacity .15s;
+  }
+  .series-toggles button .swatch{width:14px;height:4px;border-radius:2px}
+  .series-toggles button[aria-pressed="false"]{opacity:.42}
+  .chart-scroll{width:100%}
+  svg.chart{width:100%;height:auto;display:block}
+  .chart-summary{font-size:.88rem;color:var(--grafana-muted);margin-top:8px}
+  .chart-summary strong{color:var(--grafana-ink)}
+
+  /* ---------- Power BI ---------- */
+  .pbi-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .pbi-card{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .pbi-card h3{font-size:.98rem;font-weight:700}
+  .pbi-card .hint{font-size:.84rem;color:var(--muted);margin:3px 0 10px}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.83rem;color:var(--muted);margin-top:8px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend .sw{width:14px;height:4px;border-radius:2px;display:inline-block}
+  .legend .sw.bar{height:10px;width:10px;border-radius:2px}
+
+  /* ---------- Tabela de condicionantes ---------- */
+  .table-wrap{overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:.93rem}
+  caption{text-align:left;font-size:.88rem;color:var(--muted);padding-bottom:10px}
+  th{text-align:left;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+  td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  td .obrig{font-weight:600}
+  td .detalhe{display:block;font-size:.84rem;color:var(--muted);margin-top:2px}
+  .status{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.84rem;padding:4px 11px;border-radius:999px;white-space:nowrap}
+  .status::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+  .status.ok{background:var(--green-bg);color:var(--green)}
+  .status.warn{background:var(--amber-bg);color:var(--amber)}
+  .status.bad{background:var(--red-bg);color:var(--red)}
+
+  /* ---------- Alertas ---------- */
+  .alerts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .alert{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;display:flex;gap:13px}
+  .alert .sev{flex:0 0 auto;width:10px;border-radius:5px}
+  .alert .sev.high{background:var(--red)}
+  .alert .sev.med{background:#d97706}
+  .alert .sev.low{background:var(--teal)}
+  .alert h3{font-size:.98rem;font-weight:700}
+  .alert p{font-size:.9rem;color:var(--muted);margin-top:3px}
+  .alert .acao{font-size:.9rem;margin-top:7px}
+  .alert .acao strong{color:var(--teal)}
+
+  /* ---------- Como construiria ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .step .num{
+    width:30px;height:30px;border-radius:50%;background:var(--teal-soft);color:var(--teal);
+    font-weight:800;display:grid;place-items:center;font-size:.92rem;margin-bottom:10px;
+  }
+  .step h3{font-size:.98rem;font-weight:700;margin-bottom:5px}
+  .step p{font-size:.9rem;color:var(--muted)}
+  .tool-split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .tool h3{font-size:.98rem;font-weight:700;margin-bottom:5px}
+  .tool p{font-size:.9rem;color:var(--muted)}
+  .tool .tag{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);background:var(--teal-soft);padding:3px 10px;border-radius:999px;margin-bottom:9px}
+
+  footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:.87rem;color:var(--muted);display:grid;gap:6px}
+  footer strong{color:var(--ink)}
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width:900px){
+    .kpi-grid{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:680px){
+    .wrap{padding:14px 12px 48px}
+    header.top{padding:20px}
+    .pbi-grid,.alerts,.tool-split{grid-template-columns:1fr}
+    .panel,.grafana{padding:15px}
+    /* Tabela vira cartões empilhados */
+    table,thead,tbody,tr,td{display:block;width:100%}
+    thead{position:absolute;left:-9999px;top:-9999px}
+    tbody tr{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;background:var(--surface-2)}
+    td{border:none;padding:5px 0;display:flex;justify-content:space-between;gap:16px}
+    td::before{content:attr(data-label);font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:3px;flex:0 0 auto}
+    td:first-child{display:block}
+    td:first-child::before{display:none}
+    td .val{text-align:right}
+  }
+  @media (max-width:460px){
+    .kpi-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+    .kpi{padding:13px 14px 11px}
+    .kpi-foot{flex-direction:column;align-items:flex-start;gap:6px}
+    .spark{width:64px}
+    .kpi-value{font-size:1.42rem}
+    .kpi-label{font-size:.72rem}
+    .steps{grid-template-columns:1fr}
+    .field{max-width:none}
+  }
+  @media print{
+    body{background:#fff}
+    .filters,.series-toggles{display:none}
+    .panel,.kpi,.alert,.step,.tool{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<nav style="max-width:1180px;margin:14px auto 0;padding:0 18px;font-family:system-ui,sans-serif"><a href="index.html" style="color:var(--teal,#0b6e5d);font-weight:700;text-decoration:none">← Voltar ao portfólio de Dayane Cunha</a></nav>
+<div class="wrap">
+
+  <header class="top">
+    <div class="top-row">
+      <div>
+        <p class="eyebrow">Portfólio · EHS e meio ambiente industrial</p>
+        <h1>Dashboard EHS de demonstração</h1>
+        <p class="sub">Como eu uniria água, efluentes e resíduos, conformidade legal e dados em um só painel: acompanhamento operacional em tempo quase real e visão gerencial mensal para decidir onde agir.</p>
+      </div>
+      <span class="demo-badge">Dados fictícios e anonimizados</span>
+    </div>
+    <div class="author">
+      <span><strong>Dayane Cunha</strong> — Engenheira Ambiental</span>
+      <span>Foco: EHS industrial · ISO 14001/45001 · NRs e conformidade legal</span>
+      <span>Ferramentas: Grafana · Power BI · Excel</span>
+    </div>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filtros do dashboard">
+    <div class="field">
+      <label for="f-periodo">Período</label>
+      <select id="f-periodo">
+        <option value="30d">Últimos 30 dias</option>
+        <option value="6m" selected>Últimos 6 meses</option>
+        <option value="12m">Últimos 12 meses</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-area">Área da planta (fictícia)</label>
+      <select id="f-area">
+        <option value="planta" selected>Planta toda</option>
+        <option value="ete">Utilidades e ETE</option>
+        <option value="producao">Produção</option>
+        <option value="manutencao">Manutenção e logística</option>
+      </select>
+    </div>
+    <p class="filter-note" id="filter-note" aria-live="polite"></p>
+  </div>
+
+  <section aria-labelledby="h-kpis">
+    <div class="sec-head">
+      <h2 id="h-kpis">Indicadores-chave</h2>
+      <p>Valor do período, meta e variação contra o período anterior. Intensidade = por tonelada produzida, para comparar meses com produção diferente.</p>
+    </div>
+    <div class="kpi-grid" id="kpi-grid"></div>
+  </section>
+
+  <section aria-labelledby="h-grafana">
+    <div class="sec-head">
+      <h2 id="h-grafana">Operação em tempo quase real</h2>
+      <p>Painel no estilo Grafana: séries temporais da ETE nas últimas 48 horas, com limite de referência do lançamento.</p>
+    </div>
+    <div class="grafana">
+      <div class="grafana-head">
+        <div>
+          <h3>Efluente tratado — pH, turbidez e vazão</h3>
+          <p class="hint">Toque em uma série para mostrar ou ocultar. Linha tracejada: limite de referência fictício.</p>
+        </div>
+        <div class="series-toggles" role="group" aria-label="Séries do gráfico operacional">
+          <button type="button" data-series="ph" aria-pressed="true"><span class="swatch" style="background:#3ec9a7"></span>pH</button>
+          <button type="button" data-series="turb" aria-pressed="true"><span class="swatch" style="background:#f0b429"></span>Turbidez (NTU)</button>
+          <button type="button" data-series="vazao" aria-pressed="true"><span class="swatch" style="background:#5aa9e6"></span>Vazão (m³/h)</button>
+        </div>
+      </div>
+      <div class="chart-scroll">
+        <svg class="chart" id="grafana-chart" viewBox="0 0 760 320" role="img" aria-label="Gráfico de séries temporais do efluente tratado nas últimas 48 horas"></svg>
+      </div>
+      <p class="chart-summary" id="grafana-summary" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-pbi">
+    <div class="sec-head">
+      <h2 id="h-pbi">Visão gerencial mensal</h2>
+      <p>Painel no estilo Power BI: tendência para reunião de gestão, com meta e leitura rápida de desvio.</p>
+    </div>
+    <div class="panel">
+      <div class="pbi-grid">
+        <div class="pbi-card">
+          <h3>Intensidade de água</h3>
+          <p class="hint">m³ de água por tonelada produzida — menor é melhor. Tracejado: meta do ano.</p>
+          <svg class="chart" id="pbi-agua" viewBox="0 0 520 260" role="img" aria-label="Gráfico de tendência mensal da intensidade de água"></svg>
+          <div class="legend">
+            <span><span class="sw" style="background:#1d6fb8"></span>Intensidade de água</span>
+            <span><span class="sw" style="background:#b3261e"></span>Meta</span>
+          </div>
+        </div>
+        <div class="pbi-card">
+          <h3>Resíduos e reciclagem</h3>
+          <p class="hint">Barras: resíduos gerados (t). Linha: percentual reciclado ou reaproveitado.</p>
+          <svg class="chart" id="pbi-residuos" viewBox="0 0 520 260" role="img" aria-label="Gráfico mensal de resíduos gerados e percentual de reciclagem"></svg>
+          <div class="legend">
+            <span><span class="sw bar" style="background:#0b6e5d"></span>Resíduos (t)</span>
+            <span><span class="sw" style="background:#d97706"></span>% reciclado</span>
+          </div>
+        </div>
+      </div>
+      <p class="chart-summary" id="pbi-summary" style="color:var(--muted)" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-cond">
+    <div class="sec-head">
+      <h2 id="h-cond">Condicionantes de licenciamento</h2>
+      <p>Cada obrigação da licença vira uma linha de controle: prazo, frequência, responsável, evidência e semáforo de status.</p>
+    </div>
+    <div class="panel table-wrap">
+      <table>
+        <caption>Exemplos fictícios de condicionantes de uma licença de operação industrial. Nenhuma empresa, licença ou prazo real é representado aqui.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Obrigação</th>
+            <th scope="col">Prazo</th>
+            <th scope="col">Frequência</th>
+            <th scope="col">Responsável</th>
+            <th scope="col">Evidência</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody id="cond-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-alertas">
+    <div class="sec-head">
+      <h2 id="h-alertas">Alertas e ações recomendadas</h2>
+      <p>O painel não só mostra número: ele aponta o desvio e a próxima ação, com dono e prazo.</p>
+    </div>
+    <div class="alerts" id="alerts"></div>
+  </section>
+
+  <section aria-labelledby="h-como">
+    <div class="sec-head">
+      <h2 id="h-como">Como eu construiria isso na prática</h2>
+      <p>Do dado bruto ao painel confiável, sem depender de planilha manual refeita todo mês.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="num" aria-hidden="true">1</div>
+        <h3>Fontes de dados</h3>
+        <p>Sensores e CLP da ETE/ETA (pH, vazão, turbidez), laudos de laboratório, planilhas de resíduos e MTRs, contas de água e energia, registros de treinamentos e inspeções e a matriz de condicionantes da licença.</p>
+      </article>
+      <article class="step">
+        <div class="num" aria-hidden="true">2</div>
+        <h3>Qualidade e auditoria</h3>
+        <p>Validação de faixa e de unidade na entrada, registro de quem lançou e quando, trilha de evidências por indicador e conferência mensal contra o documento-fonte. Dado sem evidência não entra no KPI.</p>
+      </article>
+      <article class="step">
+        <div class="num" aria-hidden="true">3</div>
+        <h3>Alertas com antecedência</h3>
+        <p>Limites de atenção antes do limite legal, semáforo de vencimento de condicionantes (60/30/7 dias) e aviso automático ao responsável — para agir antes de virar autuação ou não conformidade.</p>
+      </article>
+      <article class="step">
+        <div class="num" aria-hidden="true">4</div>
+        <h3>Rotina de atualização</h3>
+        <p>Operacional contínuo no Grafana; fechamento mensal no Power BI com leitura de desvios, causa e ação. Revisão trimestral de metas, limites e indicadores com EHS, utilidades e produção.</p>
+      </article>
+    </div>
+    <div class="tool-split">
+      <article class="tool">
+        <span class="tag">Grafana · operação</span>
+        <h3>Para o turno e a utilidade</h3>
+        <p>Séries temporais de vazão, pH, turbidez e consumo de energia ao longo do dia, com alerta quando um parâmetro se aproxima do limite. Responde: <em>“estamos dentro do padrão agora?”</em></p>
+      </article>
+      <article class="tool">
+        <span class="tag">Power BI · gestão</span>
+        <h3>Para a reunião mensal</h3>
+        <p>KPIs por mês, área e produto; resíduos e reciclagem; emissões; condicionantes vencendo; auditorias e treinamentos. Responde: <em>“onde está o problema e o que fazemos agora?”</em></p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Demonstração de portfólio.</strong> Todos os valores, prazos, responsáveis e limites desta página são fictícios e anonimizados, criados apenas para demonstrar método. Nenhum dado, logo ou processo de empresa real é utilizado.</p>
+    <p>Formação complementar relacionada: cursos de auditoria interna ISO 9001/14001/45001 e de PGRS/MTR (cursos complementares, não certificações). Experiência prática em tratamento de água e efluentes, análises físico-químicas, conformidade legal, Excel intermediário, Power BI básico e Grafana.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+
+  /* ---------- Dados fictícios por área ---------- */
+  var AREAS = {
+    planta: {
+      nome: "Planta toda",
+      kpis: [
+        {id:"agua", label:"Água · intensidade", valor:2.84, unidade:"m³/t", meta:"Meta: ≤ 2,70 m³/t", delta:-4.1, bomQuando:"desce", casas:2, spark:[3.10,3.04,2.98,2.95,2.90,2.84]},
+        {id:"efluente", label:"Efluentes · conformidade", valor:98.2, unidade:"%", meta:"Meta: 100% dentro do padrão", delta:1.4, bomQuando:"sobe", casas:1, spark:[95.8,96.4,96.9,97.5,97.8,98.2]},
+        {id:"residuos", label:"Resíduos · reciclagem", valor:71, unidade:"%", meta:"Meta: ≥ 75% reciclado", delta:3.0, bomQuando:"sobe", casas:0, spark:[63,65,66,68,69,71]},
+        {id:"emissoes", label:"Emissões · intensidade", valor:0.42, unidade:"tCO₂e/t", meta:"Meta: ≤ 0,40 tCO₂e/t", delta:-2.3, bomQuando:"desce", casas:2, spark:[0.46,0.45,0.44,0.44,0.43,0.42]},
+        {id:"conformidade", label:"Conformidade · condicionantes", valor:92, unidade:"%", meta:"Meta: 100% em dia", delta:-2.0, bomQuando:"sobe", casas:0, spark:[95,94,94,93,93,92]},
+        {id:"seguranca", label:"Segurança · dias sem acidente", valor:214, unidade:"dias", meta:"Treinamentos em dia: 96%", delta:12.0, bomQuando:"sobe", casas:0, spark:[120,150,168,185,201,214], deltaSufixo:" dias"}
+      ],
+      mensal: {
+        agua:     [3.22,3.18,3.15,3.10,3.06,3.04,2.99,2.96,2.93,2.90,2.87,2.84],
+        residuos: [148,142,155,139,144,136,141,133,138,129,134,126],
+        reciclagem:[58,60,61,63,64,65,66,67,68,69,70,71]
+      },
+      seed: 7, phBase: 7.3, turbBase: 18, vazaoBase: 46
+    },
+    ete: {
+      nome: "Utilidades e ETE",
+      kpis: [
+        {id:"agua", label:"Água · reuso do efluente", valor:38, unidade:"%", meta:"Meta: ≥ 45% de reuso", delta:5.0, bomQuando:"sobe", casas:0, spark:[29,31,33,34,36,38]},
+        {id:"efluente", label:"Efluentes · conformidade", valor:99.1, unidade:"%", meta:"Meta: 100% dentro do padrão", delta:0.8, bomQuando:"sobe", casas:1, spark:[97.9,98.2,98.5,98.7,98.9,99.1]},
+        {id:"residuos", label:"Lodo · destinação adequada", valor:100, unidade:"%", meta:"Meta: 100% com MTR", delta:0.0, bomQuando:"sobe", casas:0, spark:[100,100,100,100,100,100]},
+        {id:"emissoes", label:"Energia da ETE · intensidade", valor:0.61, unidade:"kWh/m³", meta:"Meta: ≤ 0,58 kWh/m³", delta:-3.2, bomQuando:"desce", casas:2, spark:[0.68,0.66,0.65,0.64,0.62,0.61]},
+        {id:"conformidade", label:"Conformidade · condicionantes", valor:95, unidade:"%", meta:"Meta: 100% em dia", delta:1.0, bomQuando:"sobe", casas:0, spark:[92,93,93,94,94,95]},
+        {id:"seguranca", label:"Segurança · dias sem acidente", valor:214, unidade:"dias", meta:"Inspeções realizadas: 98%", delta:12.0, bomQuando:"sobe", casas:0, spark:[120,150,168,185,201,214], deltaSufixo:" dias"}
+      ],
+      mensal: {
+        agua:     [3.05,3.01,2.98,2.95,2.92,2.90,2.86,2.84,2.82,2.80,2.78,2.76],
+        residuos: [52,49,54,47,50,45,48,44,46,42,44,41],
+        reciclagem:[66,67,68,70,71,72,73,74,75,76,77,78]
+      },
+      seed: 13, phBase: 7.2, turbBase: 15, vazaoBase: 46
+    },
+    producao: {
+      nome: "Produção",
+      kpis: [
+        {id:"agua", label:"Água · intensidade", valor:2.61, unidade:"m³/t", meta:"Meta: ≤ 2,50 m³/t", delta:-1.8, bomQuando:"desce", casas:2, spark:[2.74,2.71,2.69,2.66,2.64,2.61]},
+        {id:"efluente", label:"Efluente gerado · intensidade", valor:1.92, unidade:"m³/t", meta:"Meta: ≤ 1,85 m³/t", delta:2.1, bomQuando:"desce", casas:2, spark:[1.84,1.86,1.87,1.89,1.90,1.92]},
+        {id:"residuos", label:"Resíduos · reciclagem", valor:68, unidade:"%", meta:"Meta: ≥ 75% reciclado", delta:2.0, bomQuando:"sobe", casas:0, spark:[61,63,64,65,67,68]},
+        {id:"emissoes", label:"Emissões · intensidade", valor:0.47, unidade:"tCO₂e/t", meta:"Meta: ≤ 0,44 tCO₂e/t", delta:-1.5, bomQuando:"desce", casas:2, spark:[0.50,0.49,0.49,0.48,0.48,0.47]},
+        {id:"conformidade", label:"Conformidade · condicionantes", valor:90, unidade:"%", meta:"Meta: 100% em dia", delta:-3.0, bomQuando:"sobe", casas:0, spark:[94,93,93,92,91,90]},
+        {id:"seguranca", label:"Segurança · quase acidentes", valor:9, unidade:"registros", meta:"Meta: registrar e tratar 100%", delta:5, bomQuando:"sobe", casas:0, spark:[4,5,6,7,8,9], deltaSufixo:" registros"}
+      ],
+      mensal: {
+        agua:     [2.88,2.85,2.82,2.79,2.76,2.74,2.71,2.69,2.66,2.64,2.62,2.61],
+        residuos: [86,82,90,80,84,79,82,77,80,75,78,73],
+        reciclagem:[55,57,58,60,61,62,63,64,65,66,67,68]
+      },
+      seed: 23, phBase: 7.5, turbBase: 24, vazaoBase: 38
+    },
+    manutencao: {
+      nome: "Manutenção e logística",
+      kpis: [
+        {id:"agua", label:"Água · consumo da área", valor:412, unidade:"m³/mês", meta:"Meta: ≤ 400 m³/mês", delta:3.4, bomQuando:"desce", casas:0, spark:[388,392,395,401,406,412]},
+        {id:"efluente", label:"Óleos e graxas · separadores", valor:97, unidade:"%", meta:"Meta: 100% das limpezas em dia", delta:2.0, bomQuando:"sobe", casas:0, spark:[92,93,94,95,96,97]},
+        {id:"residuos", label:"Resíduos perigosos · MTR em dia", valor:94, unidade:"%", meta:"Meta: 100% com MTR válido", delta:-4.0, bomQuando:"sobe", casas:0, spark:[99,98,98,97,95,94]},
+        {id:"emissoes", label:"Energia · intensidade", valor:0.18, unidade:"tCO₂e/t", meta:"Meta: ≤ 0,17 tCO₂e/t", delta:-2.0, bomQuando:"desce", casas:2, spark:[0.20,0.20,0.19,0.19,0.18,0.18]},
+        {id:"conformidade", label:"Conformidade · condicionantes", valor:89, unidade:"%", meta:"Meta: 100% em dia", delta:-1.0, bomQuando:"sobe", casas:0, spark:[92,91,91,90,90,89]},
+        {id:"seguranca", label:"Segurança · treinamentos NR", valor:96, unidade:"%", meta:"Meta: 100% em dia", delta:1.0, bomQuando:"sobe", casas:0, spark:[91,92,93,94,95,96]}
+      ],
+      mensal: {
+        agua:     [3.40,3.36,3.33,3.30,3.27,3.25,3.21,3.18,3.15,3.12,3.09,3.06],
+        residuos: [21,19,23,18,20,17,19,16,18,15,17,14],
+        reciclagem:[48,50,51,53,54,55,56,57,58,59,60,61]
+      },
+      seed: 31, phBase: 7.1, turbBase: 21, vazaoBase: 22
+    }
+  };
+
+  var PERIODOS = {
+    "30d": {nome:"últimos 30 dias", pontos:4, rotulos:["sem. 1","sem. 2","sem. 3","sem. 4"], fatorDelta:0.4},
+    "6m":  {nome:"últimos 6 meses", pontos:6, rotulos:null, fatorDelta:1},
+    "12m": {nome:"últimos 12 meses", pontos:12, rotulos:null, fatorDelta:1.9}
+  };
+
+  var ICONS = {
+    agua:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.5-6.8 6-11z"/></svg>',
+    efluente:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0"/><path d="M3 12c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0"/><path d="M12 3v4M8.5 5.5 12 8l3.5-2.5"/></svg>',
+    residuos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19a4 4 0 0 1-3.2-6.4L6 9"/><path d="M17 5a4 4 0 0 1 3.2 6.4L18 15"/><path d="M6 5v4h4M18 19v-4h-4"/></svg>',
+    emissoes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20V9l5-4v15"/><path d="M12 20v-9h5v9"/><path d="M9.5 3.5c.8-1 2.2-1 3 0"/></svg>',
+    conformidade:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="m9 14 2 2 4-4"/></svg>',
+    seguranca:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>'
+  };
+
+  var CONDICIONANTES = [
+    {obrig:"Monitoramento do efluente tratado", detalhe:"pH, DBO, DQO, óleos e graxas e sólidos sedimentáveis", prazo:"10/01/2027", freq:"Mensal", resp:"Utilidades / ETE", evid:"Laudo laboratorial + relatório", status:"ok", statusTxt:"Em dia"},
+    {obrig:"Inventário e destinação de resíduos", detalhe:"Conferência de MTRs e certificados de destinação final", prazo:"15/01/2027", freq:"Mensal", resp:"EHS", evid:"MTRs + CDFs arquivados", status:"warn", statusTxt:"Vence em 23 dias"},
+    {obrig:"Relatório de emissões atmosféricas", detalhe:"Amostragem em chaminé e plano de monitoramento", prazo:"28/02/2027", freq:"Semestral", resp:"EHS + laboratório externo", evid:"Relatório de amostragem", status:"ok", statusTxt:"Em dia"},
+    {obrig:"Manutenção das caixas separadoras", detalhe:"Limpeza e inspeção de separadores água/óleo", prazo:"20/12/2026", freq:"Trimestral", resp:"Manutenção", evid:"Ordem de serviço + fotos", status:"bad", statusTxt:"Atrasada há 3 dias"},
+    {obrig:"Controle de ruído no entorno", detalhe:"Medição diurna e noturna nos pontos da licença", prazo:"15/03/2027", freq:"Anual", resp:"EHS", evid:"Laudo de ruído", status:"ok", statusTxt:"Em dia"},
+    {obrig:"Renovação da licença de operação", detalhe:"Protocolo com 120 dias de antecedência do vencimento", prazo:"30/06/2027", freq:"Por validade", resp:"EHS / Jurídico", evid:"Protocolo no órgão ambiental", status:"warn", statusTxt:"Preparar dossiê"}
+  ];
+
+  var ALERTAS = {
+    planta: [
+      {sev:"high", titulo:"Condicionante atrasada: caixas separadoras", texto:"Limpeza trimestral vencida há 3 dias na área de manutenção. Risco de não conformidade em fiscalização e de óleo no efluente.", acao:"Reprogramar a limpeza nesta semana e registrar evidência fotográfica."},
+      {sev:"med", titulo:"Reciclagem abaixo da meta (71% × 75%)", texto:"A tendência é de alta, mas o ritmo atual não fecha a meta do ano. Maior perda: embalagens contaminadas na produção.", acao:"Reforçar segregação na origem e revisar o contrato de coleta seletiva."},
+      {sev:"med", titulo:"MTRs pendentes de baixa", texto:"6 manifestos aguardando confirmação de recebimento há mais de 10 dias, concentrados em resíduos perigosos.", acao:"Cobrar os destinadores e travar novos embarques sem baixa anterior."},
+      {sev:"low", titulo:"Intensidade de água em queda consistente", texto:"Quatro meses seguidos de redução após a correção de vazamentos e o aumento do reuso na ETE.", acao:"Documentar as ações como boa prática e revisar a meta do próximo ciclo."}
+    ],
+    ete: [
+      {sev:"med", titulo:"Turbidez com picos no turno da noite", texto:"Picos curtos acima da faixa de atenção entre 22h e 2h, ainda abaixo do limite de referência.", acao:"Verificar dosagem de coagulante e registrar a ocorrência no turno."},
+      {sev:"low", titulo:"Reuso em crescimento (38%)", texto:"O reuso do efluente tratado avançou 5 pontos no período, puxado pela lavagem de pisos e torres de resfriamento.", acao:"Avaliar novo ponto de reuso para fechar a meta de 45%."},
+      {sev:"med", titulo:"Energia da ETE acima da meta", texto:"0,61 kWh/m³ contra meta de 0,58. Soprador operando fora do ponto ideal em baixa vazão.", acao:"Testar inversor de frequência e revisar a curva de aeração."},
+      {sev:"low", titulo:"Conformidade do efluente em 99,1%", texto:"Nenhum parâmetro fora do padrão no período; desvios restantes são de registro, não de qualidade.", acao:"Manter rotina de conferência do laudo antes do envio."}
+    ],
+    producao: [
+      {sev:"high", titulo:"Efluente gerado por tonelada subindo", texto:"Intensidade de efluente +2,1% no período, na contramão da meta. Suspeita: lavagens extras sem reaproveitamento.", acao:"Mapear pontos de lavagem e padronizar volume por troca de produto."},
+      {sev:"med", titulo:"Condicionantes da área em 90%", texto:"Duas obrigações internas aguardando evidência da produção há mais de uma semana.", acao:"Nomear ponto focal da área e incluir no ritual semanal."},
+      {sev:"low", titulo:"Quase acidentes mais registrados", texto:"9 registros no período, todos tratados. Aumento indica cultura de reporte, não piora da segurança.", acao:"Divulgar os aprendizados no DDS e reconhecer quem reportou."},
+      {sev:"med", titulo:"Reciclagem travada em 68%", texto:"Embalagens contaminadas seguem para aterro por falha de segregação na linha 2.", acao:"Treinamento curto de segregação e coletores identificados por cor."}
+    ],
+    manutencao: [
+      {sev:"high", titulo:"MTR de resíduo perigoso em 94%", texto:"Queda de 4 pontos no período: manifestos emitidos sem confirmação de destino dentro do prazo.", acao:"Auditar os últimos embarques e suspender transportador irregular, se houver."},
+      {sev:"high", titulo:"Caixas separadoras vencidas", texto:"Limpeza trimestral atrasada há 3 dias; é a condicionante crítica do painel de conformidade.", acao:"Executar a limpeza nesta semana com registro fotográfico."},
+      {sev:"med", titulo:"Consumo de água da área acima da meta", texto:"412 m³/mês contra meta de 400, com alta concentrada em lavagem de veículos.", acao:"Instalar hidrômetro no ponto e avaliar reuso da água de lavagem."},
+      {sev:"low", titulo:"Treinamentos de NR em 96%", texto:"Restam 4 reciclagens vencendo no próximo mês, já agendadas.", acao:"Confirmar turma e registrar certificados no sistema."}
+    ]
+  };
+
+  /* ---------- Utilidades ---------- */
+  function fmt(v, casas){
+    return v.toLocaleString("pt-BR", {minimumFractionDigits:casas, maximumFractionDigits:casas});
+  }
+  function el(html){
+    var d = document.createElement("div"); d.innerHTML = html; return d.firstElementChild;
+  }
+  // Gerador pseudoaleatório determinístico (dados fictícios estáveis entre visitas)
+  function rng(seed){
+    var s = seed % 2147483647; if (s <= 0) s += 2147483646;
+    return function(){ s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+  }
+
+  var selPeriodo = document.getElementById("f-periodo");
+  var selArea = document.getElementById("f-area");
+  var seriesAtivas = {ph:true, turb:true, vazao:true};
+
+  /* ---------- KPIs ---------- */
+  function renderKpis(area, periodo){
+    var grid = document.getElementById("kpi-grid");
+    grid.innerHTML = "";
+    area.kpis.forEach(function(k){
+      var delta = k.delta * periodo.fatorDelta;
+      var classe = "warn", sinal = delta > 0 ? "▲ " : (delta < 0 ? "▼ " : "■ ");
+      var bom = (k.bomQuando === "sobe" && delta > 0) || (k.bomQuando === "desce" && delta < 0);
+      if (delta === 0) classe = "warn"; else classe = bom ? "good" : "bad";
+      var deltaTxt = delta === 0 ? "estável no período"
+        : sinal + fmt(Math.abs(delta), k.deltaSufixo ? 0 : 1) + (k.deltaSufixo || "%") + " no período";
+      // sparkline
+      var min = Math.min.apply(null, k.spark), max = Math.max.apply(null, k.spark);
+      var faixa = (max - min) || 1;
+      var pts = k.spark.map(function(v,i){
+        var x = 2 + i * (76 / (k.spark.length - 1));
+        var y = 26 - ((v - min) / faixa) * 22;
+        return x.toFixed(1) + "," + y.toFixed(1);
+      }).join(" ");
+      grid.appendChild(el(
+        '<article class="kpi">' +
+          '<div class="kpi-top"><span class="kpi-label">' + k.label + '</span>' +
+          '<span class="kpi-icon">' + (ICONS[k.id] || ICONS.conformidade) + '</span></div>' +
+          '<p class="kpi-value mono">' + fmt(k.valor, k.casas) + '<small>' + k.unidade + '</small></p>' +
+          '<p class="kpi-meta">' + k.meta + '</p>' +
+          '<div class="kpi-foot"><span class="delta ' + classe + '">' + deltaTxt + '</span>' +
+          '<svg class="spark" width="80" height="30" viewBox="0 0 80 30" aria-hidden="true"><polyline points="' + pts + '"/></svg></div>' +
+        '</article>'
+      ));
+    });
+  }
+
+  /* ---------- Gráfico operacional (estilo Grafana) ---------- */
+  function serieOperacional(area){
+    var rand = rng(area.seed * 1000 + 17);
+    var ph = [], turb = [], vazao = [];
+    for (var i = 0; i < 49; i++){
+      var t = i / 48; // 48 horas
+      var ciclo = Math.sin(t * Math.PI * 4 - 1.2); // ciclo diário de produção
+      ph.push(area.phBase + ciclo * 0.35 + (rand() - 0.5) * 0.22);
+      var pico = (i > 30 && i < 36) ? (i - 30) * 2.4 : 0; // pico noturno de turbidez
+      turb.push(Math.max(4, area.turbBase + ciclo * 5 + pico + (rand() - 0.5) * 5));
+      vazao.push(Math.max(6, area.vazaoBase + ciclo * area.vazaoBase * 0.28 + (rand() - 0.5) * 4));
+    }
+    return {ph:ph, turb:turb, vazao:vazao};
+  }
+
+  function renderGrafana(area){
+    var dados = serieOperacional(area);
+    var W = 760, H = 320, ml = 46, mr = 52, mt = 16, mb = 34;
+    var iw = W - ml - mr, ih = H - mt - mb;
+    var phMin = 6, phMax = 9, turbMax = 50, vazMax = Math.ceil(Math.max.apply(null, dados.vazao) / 10) * 10;
+    function X(i){ return ml + (i / 48) * iw; }
+    function Yph(v){ return mt + (1 - (v - phMin) / (phMax - phMin)) * ih; }
+    function Yturb(v){ return mt + (1 - v / turbMax) * ih; }
+    // Vazão ocupa a faixa inferior do painel, com escala própria (m³/h),
+    // para não ser confundida com o limite de atenção do pH.
+    var vazTopo = mt + ih * 0.58;
+    function Yvaz(v){ return vazTopo + (1 - v / vazMax) * (mt + ih - vazTopo); }
+    function linha(vals, Y){
+      return vals.map(function(v,i){ return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); }).join(" ");
+    }
+    var s = "";
+    // grade + eixo pH (esquerda)
+    [6,7,8,9].forEach(function(v){
+      var y = Yph(v);
+      s += '<line x1="' + ml + '" y1="' + y + '" x2="' + (W - mr) + '" y2="' + y + '" stroke="#2a363d" stroke-width="1"/>';
+      s += '<text x="' + (ml - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#8fa5ae">' + v + '</text>';
+    });
+    s += '<text x="' + (ml - 8) + '" y="' + (mt - 4) + '" text-anchor="end" font-size="11" font-weight="700" fill="#3ec9a7">pH</text>';
+    // eixo turbidez (direita)
+    [0,25,50].forEach(function(v){
+      var y = Yturb(v);
+      s += '<text x="' + (W - mr + 8) + '" y="' + (y + 4) + '" font-size="11" fill="#8fa5ae">' + v + '</text>';
+    });
+    s += '<text x="' + (W - mr + 8) + '" y="' + (mt - 4) + '" font-size="11" font-weight="700" fill="#f0b429">NTU</text>';
+    // escala da vazão (faixa inferior, à esquerda)
+    s += '<text x="' + (ml - 8) + '" y="' + (vazTopo + 4) + '" text-anchor="end" font-size="11" fill="#5aa9e6">' + vazMax + '</text>';
+    s += '<text x="' + (ml - 8) + '" y="' + (mt + ih) + '" text-anchor="end" font-size="11" fill="#5aa9e6">0</text>';
+    s += '<text x="' + (ml + 2) + '" y="' + (vazTopo - 6) + '" font-size="11" font-weight="700" fill="#5aa9e6">vazão m³/h</text>';
+    // eixo tempo
+    for (var h = 0; h <= 48; h += 12){
+      var rotulo = h === 48 ? "agora" : "-" + (48 - h) + "h";
+      s += '<text x="' + X(h) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="#8fa5ae">' + rotulo + '</text>';
+    }
+    // limite de referência do pH (fictício: faixa 6–9, atenção em 8,5)
+    var yLim = Yph(8.5);
+    s += '<line x1="' + ml + '" y1="' + yLim + '" x2="' + (W - mr) + '" y2="' + yLim + '" stroke="#ff6b5e" stroke-width="1.5" stroke-dasharray="6 5"/>';
+    s += '<text x="' + (W - mr - 4) + '" y="' + (yLim - 6) + '" text-anchor="end" font-size="11" fill="#ff9d94">atenção pH 8,5</text>';
+
+    if (seriesAtivas.vazao){
+      var areaPath = linha(dados.vazao, Yvaz) + " L" + X(48) + " " + (mt + ih) + " L" + X(0) + " " + (mt + ih) + " Z";
+      s += '<path d="' + areaPath + '" fill="rgba(90,169,230,.16)"/>';
+      s += '<path d="' + linha(dados.vazao, Yvaz) + '" fill="none" stroke="#5aa9e6" stroke-width="1.8"/>';
+    }
+    if (seriesAtivas.turb){
+      s += '<path d="' + linha(dados.turb, Yturb) + '" fill="none" stroke="#f0b429" stroke-width="2.2" stroke-linejoin="round"/>';
+    }
+    if (seriesAtivas.ph){
+      s += '<path d="' + linha(dados.ph, Yph) + '" fill="none" stroke="#3ec9a7" stroke-width="2.4" stroke-linejoin="round"/>';
+    }
+    document.getElementById("grafana-chart").innerHTML = s;
+
+    var phAtual = dados.ph[48], turbAtual = dados.turb[48], vazAtual = dados.vazao[48];
+    var turbMaxima = Math.max.apply(null, dados.turb);
+    document.getElementById("grafana-summary").innerHTML =
+      "Agora (fictício): <strong>pH " + fmt(phAtual,1) + "</strong> · <strong>turbidez " + fmt(turbAtual,0) +
+      " NTU</strong> · <strong>vazão " + fmt(vazAtual,0) + " m³/h</strong>. Pico de turbidez nas 48 h: " +
+      fmt(turbMaxima,0) + " NTU — dentro do limite de referência, com alerta de atenção no turno da noite.";
+  }
+
+  /* ---------- Painel gerencial (estilo Power BI) ---------- */
+  function fatiaMensal(area, periodo){
+    var n = periodo.pontos;
+    function fatia(arr){
+      if (n === 4){ // 30 dias: agrega as últimas 4 semanas a partir dos 2 últimos meses
+        var a = arr[10], b = arr[11];
+        return [a + (b - a) * 0.2, a + (b - a) * 0.45, a + (b - a) * 0.7, b];
+      }
+      return arr.slice(12 - n);
+    }
+    var rotulos = periodo.rotulos || MESES.slice(12 - n);
+    return {rotulos:rotulos, agua:fatia(area.mensal.agua), residuos:fatia(area.mensal.residuos), reciclagem:fatia(area.mensal.reciclagem)};
+  }
+
+  function eixos(W, H, ml, mr, mt, mb, ticks, fmtTick, corGrade, corTexto){
+    var s = "", ih = H - mt - mb;
+    ticks.forEach(function(t){
+      var y = mt + (1 - t.pos) * ih;
+      s += '<line x1="' + ml + '" y1="' + y + '" x2="' + (W - mr) + '" y2="' + y + '" stroke="' + corGrade + '" stroke-width="1"/>';
+      s += '<text x="' + (ml - 7) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="' + corTexto + '">' + fmtTick(t.valor) + '</text>';
+    });
+    return s;
+  }
+
+  function renderPbi(area, periodo){
+    var d = fatiaMensal(area, periodo);
+    var escuro = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var corGrade = escuro ? "#26362f" : "#d7e2dd";
+    var corTexto = escuro ? "#a3b8b1" : "#52655e";
+    var W = 520, H = 260, ml = 44, mr = 14, mt = 14, mb = 30;
+    var iw = W - ml - mr, ih = H - mt - mb, n = d.rotulos.length;
+    function X(i){ return ml + (n === 1 ? iw / 2 : (i / (n - 1)) * iw); }
+
+    /* Intensidade de água */
+    var meta = 2.70;
+    var minA = Math.min(Math.min.apply(null, d.agua), meta) - 0.12;
+    var maxA = Math.max.apply(null, d.agua) + 0.08;
+    function Ya(v){ return mt + (1 - (v - minA) / (maxA - minA)) * ih; }
+    var s = eixos(W, H, ml, mr, mt, mb,
+      [0, .5, 1].map(function(p){ return {pos:p, valor:minA + p * (maxA - minA)}; }),
+      function(v){ return fmt(v,1); }, corGrade, corTexto);
+    s += '<line x1="' + ml + '" y1="' + Ya(meta) + '" x2="' + (W - mr) + '" y2="' + Ya(meta) + '" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="6 5"/>';
+    s += '<text x="' + (W - mr - 2) + '" y="' + (Ya(meta) - 6) + '" text-anchor="end" font-size="11" fill="#b3261e">meta ' + fmt(meta,2) + '</text>';
+    var ptsA = d.agua.map(function(v,i){ return X(i).toFixed(1) + "," + Ya(v).toFixed(1); }).join(" ");
+    s += '<polyline points="' + ptsA + '" fill="none" stroke="#1d6fb8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+    d.agua.forEach(function(v,i){
+      s += '<circle cx="' + X(i) + '" cy="' + Ya(v) + '" r="3.4" fill="#1d6fb8"><title>' + d.rotulos[i] + ': ' + fmt(v,2) + ' m³/t</title></circle>';
+      s += '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="' + corTexto + '">' + d.rotulos[i] + '</text>';
+    });
+    document.getElementById("pbi-agua").innerHTML = s;
+
+    /* Resíduos (barras) + reciclagem (linha) */
+    var mr2 = 40, iw2 = W - ml - mr2;
+    var maxR = Math.ceil(Math.max.apply(null, d.residuos) / 20) * 20;
+    function Yr(v){ return mt + (1 - v / maxR) * ih; }
+    function Yp(v){ return mt + (1 - v / 100) * ih; }
+    var s2 = eixos(W, H, ml, mr2, mt, mb,
+      [0, .5, 1].map(function(p){ return {pos:p, valor:p * maxR}; }),
+      function(v){ return fmt(v,0); }, corGrade, corTexto);
+    [0,50,100].forEach(function(v){
+      s2 += '<text x="' + (W - mr2 + 7) + '" y="' + (Yp(v) + 4) + '" font-size="11" fill="' + corTexto + '">' + v + '%</text>';
+    });
+    var larguraBarra = Math.min(34, (iw2 / n) * 0.58);
+    d.residuos.forEach(function(v,i){
+      var cx = ml + (i + 0.5) * (iw2 / n);
+      s2 += '<rect x="' + (cx - larguraBarra / 2) + '" y="' + Yr(v) + '" width="' + larguraBarra + '" height="' + (mt + ih - Yr(v)) + '" rx="3" fill="#0b6e5d" opacity="0.88"><title>' + d.rotulos[i] + ': ' + fmt(v,0) + ' t</title></rect>';
+      s2 += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="' + corTexto + '">' + d.rotulos[i] + '</text>';
+    });
+    var ptsP = d.reciclagem.map(function(v,i){
+      return (ml + (i + 0.5) * (iw2 / n)).toFixed(1) + "," + Yp(v).toFixed(1);
+    }).join(" ");
+    s2 += '<polyline points="' + ptsP + '" fill="none" stroke="#d97706" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+    d.reciclagem.forEach(function(v,i){
+      var cx = ml + (i + 0.5) * (iw2 / n);
+      s2 += '<circle cx="' + cx + '" cy="' + Yp(v) + '" r="3.4" fill="#d97706"><title>' + d.rotulos[i] + ': ' + fmt(v,0) + '% reciclado</title></circle>';
+    });
+    document.getElementById("pbi-residuos").innerHTML = s2;
+
+    var aguaIni = d.agua[0], aguaFim = d.agua[n - 1];
+    var varAgua = ((aguaFim - aguaIni) / aguaIni) * 100;
+    document.getElementById("pbi-summary").innerHTML =
+      "Leitura do período (" + area.nome.toLowerCase() + ", dados fictícios): intensidade de água de <strong>" +
+      fmt(aguaIni,2) + " para " + fmt(aguaFim,2) + " m³/t</strong> (" + fmt(varAgua,1) + "%), resíduos em " +
+      fmt(d.residuos[n - 1],0) + " t no último ponto e reciclagem em <strong>" + fmt(d.reciclagem[n - 1],0) +
+      "%</strong>. A meta de água ainda não foi atingida — o desvio vira ação no plano mensal.";
+  }
+
+  /* ---------- Condicionantes e alertas ---------- */
+  function renderCondicionantes(){
+    var tbody = document.getElementById("cond-body");
+    tbody.innerHTML = CONDICIONANTES.map(function(c){
+      return "<tr>" +
+        '<td><span class="obrig">' + c.obrig + '</span><span class="detalhe">' + c.detalhe + "</span></td>" +
+        '<td data-label="Prazo"><span class="val mono">' + c.prazo + "</span></td>" +
+        '<td data-label="Frequência"><span class="val">' + c.freq + "</span></td>" +
+        '<td data-label="Responsável"><span class="val">' + c.resp + "</span></td>" +
+        '<td data-label="Evidência"><span class="val">' + c.evid + "</span></td>" +
+        '<td data-label="Status"><span class="val"><span class="status ' + c.status + '">' + c.statusTxt + "</span></span></td>" +
+      "</tr>";
+    }).join("");
+  }
+
+  function renderAlertas(areaKey){
+    var box = document.getElementById("alerts");
+    box.innerHTML = "";
+    ALERTAS[areaKey].forEach(function(a){
+      box.appendChild(el(
+        '<article class="alert"><span class="sev ' + a.sev + '" aria-hidden="true"></span><div>' +
+        "<h3>" + a.titulo + "</h3><p>" + a.texto + "</p>" +
+        '<p class="acao"><strong>Ação:</strong> ' + a.acao + "</p></div></article>"
+      ));
+    });
+  }
+
+  /* ---------- Atualização geral ---------- */
+  function atualizar(){
+    var areaKey = selArea.value, periodoKey = selPeriodo.value;
+    var area = AREAS[areaKey], periodo = PERIODOS[periodoKey];
+    document.getElementById("filter-note").innerHTML =
+      "Mostrando <strong>" + area.nome + "</strong> nos <strong>" + periodo.nome +
+      "</strong>. Troque área ou período e todos os painéis abaixo se atualizam.";
+    renderKpis(area, periodo);
+    renderGrafana(area);
+    renderPbi(area, periodo);
+    renderAlertas(areaKey);
+  }
+
+  selPeriodo.addEventListener("change", atualizar);
+  selArea.addEventListener("change", atualizar);
+  document.querySelectorAll(".series-toggles button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var serie = btn.getAttribute("data-series");
+      seriesAtivas[serie] = !seriesAtivas[serie];
+      btn.setAttribute("aria-pressed", String(seriesAtivas[serie]));
+      renderGrafana(AREAS[selArea.value]);
+    });
+  });
+  if (window.matchMedia){
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", atualizar);
+  }
+
+  renderCondicionantes();
+  atualizar();
+})();
+</script>
+</body>
+</html>
