@@ -37,7 +37,7 @@ Grade de 30 m alinhada ao raster MapBiomas reprojetado. Score por célula:
 **Classes:** baixo = score 0–4; médio = 5–7; alto = ≥8.
 **Resultado:** recorte inteiro — baixo 39,5%, médio 44,8%, alto 15,7%. Município de Jundiaí — baixo 40,3% (17.360,7 ha), médio 45,7% (19.718,3 ha), alto 14,0% (6.046,6 ha).
 
-**Recorte e realce visual no Mapa 2 (poluição difusa):** para facilitar a leitura e preservar a visibilidade do uso do solo, a classe de alto potencial é exibida em rosa sutil hachurado, com contorno rosa-escuro e halo cartográfico de 45 m, apenas dentro de um corredor de 2 km de cada lado do rio Jundiaí principal (limite tracejado no mapa). O modelo foi calculado para a área toda; fora do corredor também pode haver alto potencial. O recorte/realce não altera a classe modelada, a área calculada nem a estatística municipal de 14,0% em alto potencial.
+**Recorte e realce visual no Mapa 2 (poluição difusa):** para facilitar a leitura e preservar a visibilidade do uso do solo, a classe de alto potencial é exibida em roxo hachurado, com contorno roxo-escuro e halo cartográfico de 45 m, apenas dentro de um corredor de 2 km de cada lado do rio Jundiaí principal (limite tracejado no mapa). O modelo foi calculado para a área toda; fora do corredor também pode haver alto potencial. O recorte/realce não altera a classe modelada, a área calculada nem a estatística municipal de 14,0% em alto potencial.
 
 **Pontos prioritários de verificação em campo (PV-01 a PV-10):** células de alto potencial a até 100 m da drenagem, ranqueadas por score médio local em janela de ~300 m, participação de usos antrópicos no entorno e diversificação espacial (espaçamento mínimo de 1,8 km), com justificativa registrada nos atributos da camada.
 
