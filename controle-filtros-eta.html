@@ -218,7 +218,7 @@ footer-note{display:block;margin-top:24px}
 <header><div class="header-inner"><div class="header-left"><div class="brand-logo" aria-label="ETA, controle dos filtros">
           <svg viewBox="0 0 64 64" role="img" aria-hidden="true"><path d="M32 5c10 12 17 21 17 31a17 17 0 1 1-34 0c0-10 7-19 17-31z" fill="#1a6db5"/><path d="M20 39c6-5 10 3 16-2 4-3 7-2 10 1" fill="none" stroke="#6ab023" stroke-width="5" stroke-linecap="round"/><path d="M22 48h20" stroke="#e8621a" stroke-width="5" stroke-linecap="round"/></svg>
           <span>ETA<small>ÁGUA · FILTROS</small></span>
-        </div><div class="header-accent"></div><div class="header-titles"><h1>Controle Operacional dos Filtros</h1><p>Estação de Tratamento de Água · 8 Filtros</p></div></div><div class="header-user" id="userLabel"></div></div></header>
+        </div><div class="header-accent"></div><div class="header-titles"><h1>Controle Operacional dos Filtros</h1><p>Estação de Tratamento de Água · 6 Filtros</p></div></div><div class="header-user" id="userLabel"></div></div></header>
 <div class="statusbar"><div class="statusbar-left"><div class="status-dot" id="statusDot"></div><span id="syncStatus">Atualizado</span></div><button id="logout">Sair da conta</button></div>
 <main>
 <section id="auth" class="panel auth"><div class="brand-logo" aria-label="ETA, controle dos filtros">
@@ -234,7 +234,7 @@ footer-note{display:block;margin-top:24px}
 <p id="authMsg" class="message error hidden" role="alert"></p></section>
 <section id="app" class="hidden">
   <div class="toolbar"><div class="panel date-panel"><label for="reportDate">Data</label><input id="reportDate" type="date"></div></div>
-  <div class="topstats"><div class="stat-card"><small>Filtros abertos agora</small><strong id="openCount">0 de 8</strong></div><div class="stat-card"><small>Tempo máximo de funcionamento desejado</small><input id="maxTime" type="time" value="20:00" aria-label="Tempo máximo de funcionamento desejado"></div></div>
+  <div class="topstats"><div class="stat-card"><small>Filtros abertos agora</small><strong id="openCount">0 de 6</strong></div><div class="stat-card"><small>Tempo máximo de funcionamento desejado</small><input id="maxTime" type="time" value="20:00" aria-label="Tempo máximo de funcionamento desejado"></div></div>
   <div id="filters" class="filter-grid"></div>
 </section>
 <div id="globalMsg" class="message hidden" role="status"></div>
@@ -244,7 +244,7 @@ footer-note{display:block;margin-top:24px}
 const $ = id => document.getElementById(id);
 const DAY = 86400000;
 const types = {open:"Abertura", close:"Fechamento", wash:"Lavagem"};
-const STORAGE_KEY = "eta_filtros_v2";
+const STORAGE_KEY = "eta_filtros_6_v1";
 const SESSION_KEY = "eta_session_v2";
 let records = [], overrides = [], refreshTimer = null;
 let currentName = "";
@@ -356,7 +356,7 @@ function render(){
   let opens = 0;
   $("filters").innerHTML = "";
 
-  for (let n = 1; n <= 8; n++){
+  for (let n = 1; n <= 6; n++){
     const tr    = transportForDay(n, dayStart, effectiveNow);
     const th    = todayHours(n, dayStart, effectiveNow);
     const total = tr.ms + th;
@@ -467,7 +467,7 @@ function render(){
       target.appendChild(row);
     });
   }
-  $("openCount").textContent = `${opens} de 8`;
+  $("openCount").textContent = `${opens} de 6`;
 }
 function seedData(){
   const now = new Date();
@@ -483,9 +483,7 @@ function seedData(){
   add(3,"close",rel(180)); add(3,"open",rel(150));
   add(4,"wash",rel(240)); add(4,"open",rel(210));
   add(6,"close",rel(300));
-  add(7,"open",rel(520)); add(7,"close",rel(390)); add(7,"wash",rel(370)); add(7,"open",rel(330));
-  add(8,"open",rel(700));
-  return {records:ev,overrides:[{filter_no:7,date:today(),transport_minutes:135,edited_at:now.toISOString()}]};
+  return {records:ev,overrides:[{filter_no:5,date:today(),transport_minutes:135,edited_at:now.toISOString()}]};
 }
 function persist(){ localStorage.setItem(STORAGE_KEY,JSON.stringify({records,overrides})); }
 function loadLocal(){
