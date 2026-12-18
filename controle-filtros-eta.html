@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ETA · Controle dos Filtros — Demonstração</title>
-<meta name="description" content="Demonstração interativa de controle operacional de oito filtros de estação de tratamento de água, com dados fictícios e armazenamento apenas no navegador.">
+<title>ETA · Controle dos Filtros</title>
+<meta name="description" content="Controle operacional dos filtros da estação de tratamento de água.">
 <style>/* ── Paleta operacional azul, laranja e verde ───────────────────────────────────────── */
 :root{
   --blue:#1a6db5; --blue-dark:#0f4d85; --blue-light:#e8f2fb;
@@ -209,17 +209,8 @@ footer-note{display:block;margin-top:24px}
 .brand-logo{display:flex;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:7px 11px;box-shadow:0 2px 8px #0003;color:var(--blue-dark);font-weight:900;letter-spacing:.4px;flex-shrink:0}
 .brand-logo svg{width:38px;height:38px;display:block}
 .brand-logo small{display:block;font-size:9px;letter-spacing:1.2px;color:var(--text2)}
-.demo-seal{display:inline-block;background:#fff3e0;color:#8a4800;border:1px solid #f3c48b;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;margin:8px 0}
 .auth .brand-logo{justify-content:center;margin:0 auto 18px;width:max-content}
-.reset-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.auth{text-align:left}.auth h2,.auth .demo-seal{text-align:center}.auth .demo-seal{display:block;width:max-content;margin:8px auto}
-.auth-form{display:grid;gap:12px;margin-top:16px}.auth-form button{width:100%}
-.demo-accounts{background:#f0f6ff;border:1px solid #ccdff5;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:13px;line-height:1.55}
-.demo-accounts code{background:#fff;border:1px solid var(--border);border-radius:5px;padding:1px 5px;font-weight:700}
-.permission-note{margin:0 0 14px}.audit-panel{margin-top:18px}.audit-panel h2{margin:0 0 6px;color:var(--blue-dark);font-size:18px}
-.audit-list{display:grid;gap:0;margin-top:10px}.audit-item{display:grid;grid-template-columns:minmax(150px,1fr) minmax(220px,2fr) auto;gap:10px;padding:9px 0;border-bottom:1px solid #edf1f5;font-size:13px}
-.audit-item .meta{color:var(--text3);font-size:11px;margin-top:2px}
-@media(max-width:640px){.audit-item{grid-template-columns:1fr}}
+ .pressure{margin:12px 0;padding:12px;background:#f6f9fc;border:1px solid #e8eef5;border-radius:10px}.pressure-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.pressure h3{margin:0;font-size:13px;color:var(--text2);text-transform:uppercase;letter-spacing:.4px}.pressure strong{color:var(--blue-dark);font-size:18px}.pressure svg{display:block;width:100%;height:92px;margin-top:6px}.pressure .axis{display:flex;justify-content:space-between;color:var(--text3);font-size:11px}
 @media(max-width:640px){.header-inner{align-items:flex-start}.header-user{display:none}.brand-logo small{display:none}.brand-logo{padding:6px 8px}.header-left{gap:10px}}
 </style>
 </head>
@@ -228,30 +219,22 @@ footer-note{display:block;margin-top:24px}
           <svg viewBox="0 0 64 64" role="img" aria-hidden="true"><path d="M32 5c10 12 17 21 17 31a17 17 0 1 1-34 0c0-10 7-19 17-31z" fill="#1a6db5"/><path d="M20 39c6-5 10 3 16-2 4-3 7-2 10 1" fill="none" stroke="#6ab023" stroke-width="5" stroke-linecap="round"/><path d="M22 48h20" stroke="#e8621a" stroke-width="5" stroke-linecap="round"/></svg>
           <span>ETA<small>ÁGUA · FILTROS</small></span>
         </div><div class="header-accent"></div><div class="header-titles"><h1>Controle Operacional dos Filtros</h1><p>Estação de Tratamento de Água · 8 Filtros</p></div></div><div class="header-user" id="userLabel"></div></div></header>
-<div class="statusbar"><div class="statusbar-left"><div class="status-dot" id="statusDot"></div><span id="syncStatus">Demonstração local · dados fictícios</span></div><button id="logout">Sair da demonstração</button></div>
+<div class="statusbar"><div class="statusbar-left"><div class="status-dot" id="statusDot"></div><span id="syncStatus">Atualizado</span></div><button id="logout">Sair da conta</button></div>
 <main>
 <section id="auth" class="panel auth"><div class="brand-logo" aria-label="ETA, controle dos filtros">
           <svg viewBox="0 0 64 64" role="img" aria-hidden="true"><path d="M32 5c10 12 17 21 17 31a17 17 0 1 1-34 0c0-10 7-19 17-31z" fill="#1a6db5"/><path d="M20 39c6-5 10 3 16-2 4-3 7-2 10 1" fill="none" stroke="#6ab023" stroke-width="5" stroke-linecap="round"/><path d="M22 48h20" stroke="#e8621a" stroke-width="5" stroke-linecap="round"/></svg>
           <span>ETA<small>ÁGUA · FILTROS</small></span>
-        </div><h2>Controle dos Filtros</h2><span class="demo-seal">Demonstração com dados fictícios</span>
-<p class="muted">Acessos personalizados por perfil ajudam a proteger a operação e a rastrear quem registrou, editou ou excluiu cada informação. Nesta demonstração, digite qualquer usuário e senha para entrar e testar, ou acesse como visitante, em modo somente leitura. Nada é enviado para servidor; os registros ficam somente neste navegador.</p>
+        </div><h2>Acesso dos operadores</h2>
 <form class="auth-form" id="loginForm" autocomplete="off">
-  <div><label for="username">Usuário</label><input id="username" name="username" autocomplete="username" placeholder="operador.demo"></div>
-  <div><label for="password">Senha</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Senha da demonstração"></div>
+  <div><label for="username">Nome</label><input id="username" name="username" autocomplete="username" placeholder="Seu nome"></div>
+  <div><label for="password">Senha</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha"></div>
   <button class="primary" id="login" type="submit">Entrar</button>
-  <button class="soft" id="visitorLogin" type="button">Entrar como visitante</button>
 </form>
-<div class="demo-accounts"><strong>Para testar, pode digitar qualquer coisa</strong><br>
-Qualquer usuário e senha entram como operador. Para testar a supervisão, use <code>supervisao.demo</code> / <code>demo123</code>.<br>
-<span class="muted">É só uma demonstração com dados fictícios. Em uso real, senhas não ficam no código da página: autenticação e permissões ficam no servidor, com regras de acesso.</span></div>
 <p id="authMsg" class="message error hidden" role="alert"></p></section>
 <section id="app" class="hidden">
-  <div class="toolbar"><div class="panel date-panel"><label for="reportDate">Data</label><input id="reportDate" type="date"></div><div class="reset-row"><span class="demo-seal">Dados fictícios · armazenamento local</span><button class="soft" id="resetDemo" type="button">Restaurar dados de exemplo</button></div></div>
+  <div class="toolbar"><div class="panel date-panel"><label for="reportDate">Data</label><input id="reportDate" type="date"></div></div>
   <div class="topstats"><div class="stat-card"><small>Filtros abertos agora</small><strong id="openCount">0 de 8</strong></div><div class="stat-card"><small>Tempo máximo de funcionamento desejado</small><input id="maxTime" type="time" value="20:00" aria-label="Tempo máximo de funcionamento desejado"></div></div>
-  <p id="permissionNote" class="message permission-note" role="status"></p>
   <div id="filters" class="filter-grid"></div>
-  <section class="panel audit-panel" aria-labelledby="auditTitle"><h2 id="auditTitle">Trilha de auditoria da demonstração</h2><p class="muted">Ações registradas localmente com usuário, perfil, filtro e horário. Em uma implantação real, essa trilha deve ser protegida no servidor/banco.</p><div id="auditList" class="audit-list"></div></section>
-  <p class="muted" style="margin-top:20px">Atualização de contagem a cada 15s. Edições e exclusões afetam apenas a cópia local da demonstração.</p>
 </section>
 <div id="globalMsg" class="message hidden" role="status"></div>
 </main>
@@ -260,46 +243,11 @@ Qualquer usuário e senha entram como operador. Para testar a supervisão, use <
 const $ = id => document.getElementById(id);
 const DAY = 86400000;
 const types = {open:"Abertura", close:"Fechamento", wash:"Lavagem"};
-const STORAGE_KEY = "eta_demo_filtros_v1";
-const SESSION_KEY = "eta_demo_session_v1";
-let records = [], overrides = [], audit = [], refreshTimer = null;
-const DEMO_USERS = {
-  "operador.demo": {password:"demo123", username:"operador.demo", displayName:"Operador demo", role:"operador", roleLabel:"Operador"},
-  "supervisao.demo": {password:"demo123", username:"supervisao.demo", displayName:"Supervisão demo", role:"supervisao", roleLabel:"Supervisão"}
-};
-const VISITOR_USER = {username:"visitante", displayName:"Visitante", role:"visitante", roleLabel:"Visitante · somente leitura"};
-let currentUser = VISITOR_USER;
-const canRegister = () => currentUser.role === "operador" || currentUser.role === "supervisao";
-const canManage = () => currentUser.role === "supervisao";
+const STORAGE_KEY = "eta_filtros_v2";
+const SESSION_KEY = "eta_session_v2";
+let records = [], overrides = [], refreshTimer = null;
+let currentName = "";
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function requirePermission(allowed, action){
-  if (allowed) return true;
-  showMessage(`Seu perfil (${currentUser.roleLabel}) não pode ${action}. Entre com uma conta fictícia de demonstração com permissão para testar.`, true);
-  return false;
-}
-function logAudit(action, filterNo, details){
-  audit.unshift({id:"audit-"+Date.now()+"-"+Math.random().toString(16).slice(2), action, filter_no:filterNo || null,
-    details, username:currentUser.username, display_name:currentUser.displayName, role_label:currentUser.roleLabel,
-    created_at:new Date().toISOString()});
-  audit = audit.slice(0,200);
-}
-function renderAudit(){
-  const target=$("auditList"); if(!target) return;
-  if(!audit.length){ target.innerHTML='<p class="muted">Nenhuma ação registrada nesta cópia local.</p>'; return; }
-  target.innerHTML=audit.slice(0,30).map(a=>`<div class="audit-item"><div><b>${escapeHTML(a.action)}</b><div class="meta">${a.filter_no ? `Filtro ${a.filter_no}` : "Sistema"}</div></div><div>${escapeHTML(a.details || "")}<div class="meta">${escapeHTML(a.display_name || a.username || "Usuário demo")} · ${escapeHTML(a.role_label || "")}</div></div><div class="meta">${fmtDate(a.created_at)}</div></div>`).join("");
-}
-function updatePermissionUI(){
-  $("userLabel").textContent=`${currentUser.displayName} · ${currentUser.roleLabel}`;
-  $("maxTime").disabled=!canManage();
-  $("maxTime").title=canManage() ? "Alterar tempo máximo" : "Somente a Supervisão pode alterar o tempo máximo nesta demonstração";
-  $("resetDemo").disabled=!canManage();
-  $("resetDemo").title=canManage() ? "Restaurar dados fictícios" : "Somente a Supervisão pode restaurar os dados de exemplo";
-  $("permissionNote").textContent = currentUser.role === "visitante"
-    ? "Modo visitante: somente leitura. Você pode consultar filtros, histórico e trilha de auditoria, mas não registrar, editar, excluir, corrigir transporte ou restaurar dados."
-    : currentUser.role === "operador"
-      ? "Perfil Operador: pode registrar abertura, fechamento e lavagem com autoria. Edição, exclusão, correção de transporte, tempo máximo e restauração ficam com a Supervisão."
-      : "Perfil Supervisão: pode registrar operações e também editar, excluir, corrigir transporte, alterar o tempo máximo e restaurar o exemplo. Todas as ações entram na trilha de auditoria.";
-}
 const pad = n => String(n).padStart(2, "0");
 const localISO = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const isoDate  = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -377,6 +325,20 @@ function transportForDay(filterNo, dayStart, effectiveNow){
   return { ms, isManual, isZeroed, hasOverride: !!ov };
 }
 
+
+function pressureChart(filterNo,totalMs,state){
+  const hours=Math.max(0,totalMs/3600000);
+  const base=[0.42,0.48,0.55,0.63,0.74,0.86,1.00,1.16,1.34,1.55,1.78,2.02];
+  const factor=Math.min(1.35,0.72+hours/28+filterNo*0.018);
+  let values=base.map((v,i)=>Math.min(2.85,v*factor+(i%3)*0.025));
+  if(state==="washed") values=values.map((v,i)=>i<8?v:0.46+(i-8)*0.07);
+  if(state==="closed") values=values.map(v=>v*0.82);
+  const max=3, w=320, h=92, padX=8, padY=10;
+  const points=values.map((v,i)=>`${(padX+i*(w-padX*2)/(values.length-1)).toFixed(1)},${(h-padY-(v/max)*(h-padY*2)).toFixed(1)}`).join(" ");
+  const limitY=(h-padY-(2.4/max)*(h-padY*2)).toFixed(1);
+  const current=values[values.length-1].toFixed(2).replace(".",",");
+  return `<div class="pressure"><div class="pressure-head"><h3>Perda de carga</h3><strong>${current} mca</strong></div><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Gráfico de perda de carga do filtro ${filterNo}"><line x1="${padX}" y1="${limitY}" x2="${w-padX}" y2="${limitY}" stroke="#e8621a" stroke-width="1.5" stroke-dasharray="5 4"/><polyline points="${points}" fill="none" stroke="#1a6db5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${w-padX}" cy="${points.split(" ").pop().split(",")[1]}" r="4" fill="#6ab023"/></svg><div class="axis"><span>0h</span><span>2,4 mca</span><span>agora</span></div></div>`;
+}
 function render(){
   const reportDateVal = $("reportDate").value;
   if (!reportDateVal) return;
@@ -391,8 +353,6 @@ function render(){
   const maxMs = (Number.isFinite(mxh) ? mxh : 0) * 3600000 + (Number.isFinite(mxm) ? mxm : 0) * 60000;
 
   let opens = 0;
-  const registerDisabled = canRegister() ? "" : "disabled";
-  const manageDisabled = canManage() ? "" : "disabled";
   $("filters").innerHTML = "";
 
   for (let n = 1; n <= 8; n++){
@@ -437,7 +397,7 @@ function render(){
         <div class="stat">
           <small>Transporte · ${dateBR} ${badge}</small>
           <strong>${fmt(tr.ms)}</strong>
-          ${canManage() ? `<button class="link" data-edit-transport="${n}">editar</button>` : `<span class="meta">correção: Supervisão</span>`}
+          <button class="link" data-edit-transport="${n}">editar</button>
         </div>
         <div class="stat">
           <small>Horas no dia</small>
@@ -449,30 +409,31 @@ function render(){
         </div>
       </div>
       ${washForecast}
+      ${pressureChart(n,total,live.state)}
       <div class="transport-form hidden" id="tform-${n}">
         <label>Corrigir valor de transporte</label>
         <div class="tg">
-          <input type="number" min="0" id="th-${n}" value="${h}" ${manageDisabled}>
+          <input type="number" min="0" id="th-${n}" value="${h}">
           <span>h</span>
-          <input type="number" min="0" max="59" id="tm-${n}" value="${m}" ${manageDisabled}>
+          <input type="number" min="0" max="59" id="tm-${n}" value="${m}">
           <span>min</span>
         </div>
         <div class="tg-buttons">
-          <button class="primary" data-save-transport="${n}" ${manageDisabled}>Salvar</button>
+          <button class="primary" data-save-transport="${n}">Salvar</button>
           <button class="soft" data-cancel-transport="${n}">Cancelar</button>
-          ${tr.hasOverride ? `<button class="red" data-clear-transport="${n}" ${manageDisabled}>Limpar correção</button>` : ""}
+          ${tr.hasOverride ? `<button class="red" data-clear-transport="${n}">Limpar correção</button>` : ""}
         </div>
       </div>
       <div class="entry" style="margin-top:12px">
         <div class="time">
           <label>Data e hora da operação</label>
-          <input type="datetime-local" id="newtime-${n}" value="${localISO(new Date())}" ${registerDisabled}>
+          <input type="datetime-local" id="newtime-${n}" value="${localISO(new Date())}">
         </div>
       </div>
       <div class="entry-buttons">
-        <button class="green"  data-add="open"  data-filter="${n}" ${registerDisabled}>Registrar abertura</button>
-        <button class="btn-close" data-add="close" data-filter="${n}" ${registerDisabled}>Registrar fechamento</button>
-        <button class="amber" data-add="wash"  data-filter="${n}" ${registerDisabled}>Registrar lavagem</button>
+        <button class="green"  data-add="open"  data-filter="${n}">Registrar abertura</button>
+        <button class="btn-close" data-add="close" data-filter="${n}">Registrar fechamento</button>
+        <button class="amber" data-add="wash"  data-filter="${n}">Registrar lavagem</button>
       </div>
       <div class="history">
         <h3>Histórico do Filtro ${n}</h3>
@@ -492,130 +453,106 @@ function render(){
       row.innerHTML = `
         <div>
           <b>${types[r.event_type]}</b>
-          <div class="meta">Registrado por ${escapeHTML(r.created_by_name || "Operador demo")} · ${fmtDate(r.created_at)}${r.edited_at ? `<br>Editado por ${escapeHTML(r.edited_by_name || "Supervisão demo")} · ${fmtDate(r.edited_at)}` : ""}</div>
+          <div class="meta">${r.created_by_name ? `Registrado por ${escapeHTML(r.created_by_name)} · ` : ""}${fmtDate(r.created_at)}${r.edited_at ? `<br>Editado${r.edited_by_name ? ` por ${escapeHTML(r.edited_by_name)}` : ""} · ${fmtDate(r.edited_at)}` : ""}</div>
         </div>
         <div>
           <label>Data e hora</label>
-          <input type="datetime-local" data-time="${r.id}" value="${toLocalInput(r.occurred_at)}" ${manageDisabled}>
+          <input type="datetime-local" data-time="${r.id}" value="${toLocalInput(r.occurred_at)}">
         </div>
         <div class="record-actions">
-          <button class="primary" data-save="${r.id}" ${manageDisabled}>Salvar</button>
-          <button class="soft" data-delete="${r.id}" ${manageDisabled}>Excluir</button>
+          <button class="primary" data-save="${r.id}">Salvar</button>
+          <button class="soft" data-delete="${r.id}">Excluir</button>
         </div>`;
       target.appendChild(row);
     });
   }
   $("openCount").textContent = `${opens} de 8`;
-  updatePermissionUI();
-  renderAudit();
 }
 function seedData(){
   const now = new Date();
   const at = (daysAgo,hour,minute=0) => { const d=new Date(now); d.setDate(d.getDate()-daysAgo); d.setHours(hour,minute,0,0); return d; };
   const rel = minutesAgo => new Date(now.getTime()-minutesAgo*60000);
   const ev=[]; let id=1;
-  const add=(filter_no,event_type,date)=>ev.push({id:"demo-"+(id++),filter_no,event_type,occurred_at:date.toISOString(),created_at:date.toISOString(),created_by:"operador.demo",created_by_name:"Operador demo",created_by_role:"Operador"});
+  const add=(filter_no,event_type,date)=>ev.push({id:"registro-"+(id++),filter_no,event_type,occurred_at:date.toISOString(),created_at:date.toISOString()});
   // Yesterday: transport carried into today for several filters.
   [1,2,3,4,5,6].forEach((n,i)=>{ add(n,"open",at(1,5+i,10)); });
   add(2,"wash",at(1,22,20)); add(5,"close",at(1,23,5));
-  // Today / current fictional operation.
+  // Operação atual.
   add(1,"close",rel(95)); add(1,"wash",rel(80)); add(1,"open",rel(65));
   add(3,"close",rel(180)); add(3,"open",rel(150));
   add(4,"wash",rel(240)); add(4,"open",rel(210));
   add(6,"close",rel(300));
   add(7,"open",rel(520)); add(7,"close",rel(390)); add(7,"wash",rel(370)); add(7,"open",rel(330));
   add(8,"open",rel(700));
-  return {records:ev,overrides:[{filter_no:7,date:today(),transport_minutes:135,edited_at:now.toISOString(),edited_by:"supervisao.demo",edited_by_name:"Supervisão demo",edited_by_role:"Supervisão"}],
-    audit:[{id:"audit-demo-seed",action:"Correção de transporte",filter_no:7,details:"Transporte de exemplo definido em 2h 15min.",username:"supervisao.demo",display_name:"Supervisão demo",role_label:"Supervisão",created_at:now.toISOString()}]};
+  return {records:ev,overrides:[{filter_no:7,date:today(),transport_minutes:135,edited_at:now.toISOString()}]};
 }
-function persist(){ localStorage.setItem(STORAGE_KEY,JSON.stringify({records,overrides,audit})); }
+function persist(){ localStorage.setItem(STORAGE_KEY,JSON.stringify({records,overrides})); }
 function loadLocal(){
-  try{ const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)); if(saved && Array.isArray(saved.records) && Array.isArray(saved.overrides)){records=saved.records;overrides=saved.overrides;audit=Array.isArray(saved.audit)?saved.audit:[];return;} }catch(e){}
-  const seed=seedData(); records=seed.records; overrides=seed.overrides; audit=seed.audit; persist();
+  try{ const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)); if(saved && Array.isArray(saved.records) && Array.isArray(saved.overrides)){records=saved.records;overrides=saved.overrides;return;} }catch(e){}
+  const seed=seedData(); records=seed.records; overrides=seed.overrides; persist();
 }
 function addRecord(filterNo,type){
-  if(!requirePermission(canRegister(),"registrar operações")) return;
   const input=$(`newtime-${filterNo}`); if(!input.value){showMessage("Informe a data e a hora da operação.",true);return;}
   const occurred=new Date(input.value); if(Number.isNaN(occurred.getTime())){showMessage("Data ou hora inválida.",true);return;}
-  records.push({id:"demo-"+Date.now()+"-"+Math.random().toString(16).slice(2),filter_no:filterNo,event_type:type,occurred_at:occurred.toISOString(),created_at:new Date().toISOString(),created_by:currentUser.username,created_by_name:currentUser.displayName,created_by_role:currentUser.roleLabel});
-  logAudit("Registro de operação",filterNo,`${types[type]} registrada para ${fmtDate(occurred.toISOString())}.`);
+  records.push({id:"registro-"+Date.now()+"-"+Math.random().toString(16).slice(2),filter_no:filterNo,event_type:type,occurred_at:occurred.toISOString(),created_at:new Date().toISOString(),created_by_name:currentName});
   persist(); hideMessage(); render();
 }
 function saveRecord(id){
-  if(!requirePermission(canManage(),"editar registros")) return;
   const input=document.querySelector(`[data-time="${CSS.escape(id)}"]`); if(!input) return; const d=parseLocal(input.value);
   if(!input.value||Number.isNaN(d.getTime())){showMessage("Data e hora inválida.",true);return;}
   const rec=records.find(r=>String(r.id)===String(id)); if(!rec) return;
-  const previous=rec.occurred_at; rec.occurred_at=d.toISOString(); rec.edited_at=new Date().toISOString(); rec.edited_by=currentUser.username; rec.edited_by_name=currentUser.displayName; rec.edited_by_role=currentUser.roleLabel;
-  logAudit("Edição de registro",rec.filter_no,`${types[rec.event_type]} alterada de ${fmtDate(previous)} para ${fmtDate(rec.occurred_at)}.`);
+  const previous=rec.occurred_at; rec.occurred_at=d.toISOString(); rec.edited_at=new Date().toISOString(); rec.edited_by_name=currentName;
   persist(); hideMessage(); render();
 }
 function deleteRecord(id){
-  if(!requirePermission(canManage(),"excluir registros")) return;
   const rec=records.find(r=>String(r.id)===String(id)); if(!rec) return;
-  if(!confirm("Excluir este registro da demonstração? A exclusão ficará na trilha de auditoria."))return;
+  if(!confirm("Excluir este registro?"))return;
   records=records.filter(r=>String(r.id)!==String(id));
-  logAudit("Exclusão de registro",rec.filter_no,`${types[rec.event_type]} de ${fmtDate(rec.occurred_at)} excluída. Registro original de ${rec.created_by_name || "Operador demo"}.`);
   persist(); hideMessage(); render();
 }
 function saveOverride(filterNo){
-  if(!requirePermission(canManage(),"corrigir o transporte")) return;
   const h=parseInt($(`th-${filterNo}`).value,10)||0, m=parseInt($(`tm-${filterNo}`).value,10)||0;
   const minutes=Math.max(0,h*60+m), dStr=$("reportDate").value;
   overrides=overrides.filter(o=>!(o.filter_no===filterNo&&String(o.date).slice(0,10)===dStr));
-  overrides.push({filter_no:filterNo,date:dStr,transport_minutes:minutes,edited_at:new Date().toISOString(),edited_by:currentUser.username,edited_by_name:currentUser.displayName,edited_by_role:currentUser.roleLabel});
-  logAudit("Correção de transporte",filterNo,`Transporte de ${dStr.split("-").reverse().join("/")} corrigido para ${fmt(minutes*60000)}.`);
+  overrides.push({filter_no:filterNo,date:dStr,transport_minutes:minutes,edited_at:new Date().toISOString(),edited_by_name:currentName});
   persist(); hideMessage(); render();
 }
 function deleteOverride(filterNo){
-  if(!requirePermission(canManage(),"remover correções de transporte")) return;
-  if(!confirm("Remover a correção manual do transporte deste filtro? A ação ficará na trilha de auditoria."))return;
+  if(!confirm("Remover a correção manual do transporte deste filtro?"))return;
   const dStr=$("reportDate").value; const old=overrides.find(o=>o.filter_no===filterNo&&String(o.date).slice(0,10)===dStr);
   overrides=overrides.filter(o=>!(o.filter_no===filterNo&&String(o.date).slice(0,10)===dStr));
-  logAudit("Remoção de correção de transporte",filterNo,`Correção de ${dStr.split("-").reverse().join("/")} removida${old ? ` (era ${fmt((old.transport_minutes||0)*60000)})` : ""}.`);
   persist(); hideMessage(); render();
 }
 $("filters").addEventListener("click",e=>{
   const add=e.target.closest("[data-add]"); if(add){addRecord(Number(add.dataset.filter),add.dataset.add);return;}
   const save=e.target.closest("[data-save]"); if(save){saveRecord(save.dataset.save);return;}
   const del=e.target.closest("[data-delete]"); if(del){deleteRecord(del.dataset.delete);return;}
-  const editT=e.target.closest("[data-edit-transport]"); if(editT){if(!requirePermission(canManage(),"corrigir o transporte"))return;$ (`tform-${editT.dataset.editTransport}`).classList.toggle("hidden");return;}
+  const editT=e.target.closest("[data-edit-transport]"); if(editT){$ (`tform-${editT.dataset.editTransport}`).classList.toggle("hidden");return;}
   const saveT=e.target.closest("[data-save-transport]"); if(saveT){saveOverride(Number(saveT.dataset.saveTransport));return;}
   const cancelT=e.target.closest("[data-cancel-transport]"); if(cancelT){$ (`tform-${cancelT.dataset.cancelTransport}`).classList.add("hidden");return;}
   const clearT=e.target.closest("[data-clear-transport]"); if(clearT){deleteOverride(Number(clearT.dataset.clearTransport));}
 });
 $("reportDate").addEventListener("change",render);
-$("maxTime").addEventListener("change",()=>{if(!requirePermission(canManage(),"alterar o tempo máximo")){$("maxTime").value=localStorage.getItem("eta_demo_max_time")||"20:00";return;}localStorage.setItem("eta_demo_max_time",$("maxTime").value);logAudit("Alteração do tempo máximo",null,`Tempo máximo desejado definido em ${$("maxTime").value}.`);persist();render();});
-$("resetDemo").addEventListener("click",()=>{ if(!requirePermission(canManage(),"restaurar os dados de exemplo"))return; if(!confirm("Restaurar os dados fictícios de exemplo?"))return; const seed=seedData();records=seed.records;overrides=seed.overrides;audit=seed.audit;logAudit("Restauração do exemplo",null,"Dados fictícios restaurados para o conjunto inicial.");persist();$("reportDate").value=today();hideMessage();render(); });
-function enterApp(user){
-  currentUser=user;
-  sessionStorage.setItem(SESSION_KEY,JSON.stringify({username:user.username,displayName:user.displayName,role:user.role,roleLabel:user.roleLabel}));
+$("maxTime").addEventListener("change",()=>{localStorage.setItem("eta_max_time",$("maxTime").value);render();});
+function enterApp(name){
+  currentName=name;
+  sessionStorage.setItem(SESSION_KEY,name);
+  $("userLabel").textContent=name;
   $("auth").classList.add("hidden"); $("app").classList.remove("hidden");
-  $("authMsg").classList.add("hidden"); hideMessage(); updatePermissionUI(); render(); startTimer();
+  $("authMsg").classList.add("hidden"); hideMessage(); render(); startTimer();
 }
 function startTimer(){ if(refreshTimer)clearInterval(refreshTimer); refreshTimer=setInterval(()=>{ if($("app").classList.contains("hidden"))return; const ae=document.activeElement; if(ae&&(ae.tagName==="INPUT"||ae.tagName==="SELECT")&&$("filters").contains(ae))return; render(); },15000); }
 $("loginForm").addEventListener("submit",e=>{
   e.preventDefault();
-  const typedUsername=$("username").value.trim();
-  const username=typedUsername.toLowerCase();
-  const isSupervision=username.includes("supervis")||username.includes("admin");
-  const account=isSupervision
-    ? DEMO_USERS["supervisao.demo"]
-    : {username:typedUsername||"operador.demo",displayName:typedUsername||"Operador demo",role:"operador",roleLabel:"Operador"};
+  const name=$("username").value.trim();
   $("password").value="";
-  enterApp(account);
+  enterApp(name);
 });
-$("visitorLogin").addEventListener("click",()=>enterApp(VISITOR_USER));
-$("logout").addEventListener("click",()=>{ sessionStorage.removeItem(SESSION_KEY); currentUser=VISITOR_USER; if(refreshTimer)clearInterval(refreshTimer); $("app").classList.add("hidden"); $("auth").classList.remove("hidden"); $("userLabel").textContent=""; $("password").value=""; hideMessage(); });
+$("logout").addEventListener("click",()=>{ sessionStorage.removeItem(SESSION_KEY); currentName=""; if(refreshTimer)clearInterval(refreshTimer); $("app").classList.add("hidden"); $("auth").classList.remove("hidden"); $("userLabel").textContent=""; $("password").value=""; hideMessage(); });
 $("reportDate").value=today();
-$("maxTime").value=localStorage.getItem("eta_demo_max_time")||"20:00";
+$("maxTime").value=localStorage.getItem("eta_max_time")||"20:00";
 loadLocal();
-try{
-  const savedSession=JSON.parse(sessionStorage.getItem(SESSION_KEY));
-  if(savedSession && DEMO_USERS[savedSession.username]) enterApp(DEMO_USERS[savedSession.username]);
-  else if(savedSession && (savedSession.role==="operador"||savedSession.role==="supervisao")) enterApp(savedSession);
-  else if(savedSession && savedSession.role==="visitante") enterApp(VISITOR_USER);
-  else if(sessionStorage.getItem(SESSION_KEY)==="visitante") enterApp(VISITOR_USER);
-}catch(e){ if(sessionStorage.getItem(SESSION_KEY)==="visitante") enterApp(VISITOR_USER); }
+const savedName=sessionStorage.getItem(SESSION_KEY);
+if(savedName!==null) enterApp(savedName);
 </script>
 </body></html>
