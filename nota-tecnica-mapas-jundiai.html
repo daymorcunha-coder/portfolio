@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O rio que atravessa a cidade — nota técnica de Dayane Cunha</title>
+<meta name="description" content="Nota técnica de Dayane Cunha sobre pressão urbana, poluição difusa e qualidade da água em Jundiaí, com dois mapas em QGIS.">
+<link rel="stylesheet" href="assets/style.css"></head><body><div class="wrap">
+<nav class="top" aria-label="Navegação principal"><a class="brand" href="index.html">Dayane Cunha</a><div class="links"><a href="index.html#projetos">Projetos</a><a href="mapas.html">Mapas de Jundiaí</a><a href="wetlands.html">Wetlands</a><a href="https://www.linkedin.com/in/dayane-c-558659384/" rel="noopener">LinkedIn</a></div></nav>
+<header class="hero"><p class="eyebrow">Nota técnica · QGIS · Qualidade da água</p><h1>O rio que atravessa a cidade</h1><p class="role">Pressão urbana, poluição difusa e qualidade da água em Jundiaí, em dois mapas</p><p>Dayane Cunha, engenheira ambiental.</p></header>
+<section class="prose">
+<p>Um rio não termina na margem. Ele recebe a cidade inteira: o esgoto que a rede não alcançou, a chuva que lava o pátio da indústria e o posto de combustível, o sedimento da obra, o óleo que escorre pela guia até a boca de lobo. Quando a qualidade da água cai, raramente há um único culpado — há um território funcionando, ou falhando, em conjunto.</p>
+<p>Foi com essa pergunta que elaborei, em QGIS, dois mapas de Jundiaí e entorno, cruzando uso do solo, hidrografia, pontos oficiais de monitoramento da CETESB e registros de atividades potencialmente geradoras de efluentes oleosos.</p>
+<h2>Uma meta que precisa ser sustentada</h2>
+<p>O rio Jundiaí atravessa uma região fortemente urbanizada e industrializada. Seus últimos trechos foram reenquadrados de Classe 4 para Classe 3 em 2017, após avanços em saneamento e controle de efluentes. Mas enquadramento é meta, não garantia permanente: ele diz a qualidade que o rio deve sustentar, e é o monitoramento que mostra se isso está acontecendo.</p>
+<p>No IQA médio de 2023, seguindo o fluxo de leste para oeste, a sequência foi Campo Limpo Paulista 63/60, Várzea Paulista 38, Jundiaí 35 e Itupeva 33/30. O rio perde qualidade no trecho urbano e ainda não sustenta a Classe 3 nesses pontos. Em contraste, o ribeirão Jundiaí-Mirim, manancial Classe 1 até a captação, manteve IQA bom, entre 57 e 78 — e exige proteção preventiva, porque manancial bom é muito mais fácil de manter do que de recuperar.</p>
+<figure><img src="assets/img/mapa2-pressao-urbana.webp" alt="Mapa 1: pressão urbana e atividades em Jundiaí"><figcaption>Mapa 1 — Pressão urbana e atividades potencialmente geradoras de efluentes oleosos, com pontos CETESB de IQA 2023.</figcaption></figure>
+<h2>Mapa 1: onde a pressão se concentra</h2>
+<p>No primeiro mapa, indústrias, postos de combustível, lava-rápidos e oficinas se concentram na mancha urbana e nos eixos viários. A maior concentração mapeada fica a jusante do ponto de IQA 35, e o rio segue ruim em Itupeva.</p>
+<p>Isso não prova responsabilidade de uma atividade específica, e o mapa não deve ser lido assim. O que ele mostra é compatível com pressão urbana acumulada: esgoto, drenagem pluvial, efluentes, vazão e poluição difusa atuam juntos, e é a soma que aparece no índice.</p>
+<figure><img src="assets/img/mapa1-poluicao-difusa.webp" alt="Mapa 2: potencial de poluição difusa em Jundiaí"><figcaption>Mapa 2 — Potencial de poluição difusa inferido do uso e cobertura do solo, com pontos CETESB de IQA 2023.</figcaption></figure>
+<h2>Mapa 2: o que a chuva carrega</h2>
+<p>O segundo mapa trata da poluição que não sai de um cano. O modelo de potencial de poluição difusa indica 14,0% do município em alto potencial. É triagem inferida, não poluição comprovada: mostra onde a chuva pode lavar sedimentos, óleo e nutrientes aos córregos, sobretudo na primeira chuva, quando a sujeira acumulada no pavimento é arrastada de uma vez.</p>
+<p>É esse mecanismo que a nova CONAMA 520/2026 passou a tratar de forma explícita, ao incluir a drenagem urbana e os primeiros milímetros de precipitação no controle de efluentes. O que antes era “água de chuva” vira, corretamente, parte do sistema de controle.</p>
+<h2>A resposta é compartilhada</h2>
+<p>Proteger o manancial e sustentar a Classe 3 é responsabilidade compartilhada entre poder público, comunidade e setor privado. Isso passa por planejamento urbano sustentável, saneamento, APPs e matas ciliares, retenção e tratamento da primeira chuva e regularização de atividades.</p>
+<p>Ao poder público cabe licenciar, fiscalizar e monitorar indústrias e serviços potencialmente poluidores. Nesse esforço, a indústria também tem papel importante. Com apoio de EHS, cabe a ela cumprir as condicionantes ambientais, controlar emissões — inclusive partículas que a chuva pode depositar e lavar para os cursos d’água —, reaproveitar efluentes e tratá-los quando o reaproveitamento não for possível, além de manter a drenagem dos pátios adequada, com contenção, caixa separadora, automonitoramento e indicadores.</p>
+<p>Mapa não resolve rio. Mas mapa bem feito mostra onde olhar primeiro, onde fiscalizar, onde investir e onde a prevenção custa menos que a remediação. É assim que a Classe 3 deixa de ser meta no papel e vira qualidade sustentada.</p>
+<p>---</p>
+<p><em>Fontes e método: IBGE, malha municipal 2025; MapBiomas Brasil, Coleção 11 (2025); ANA/SNIRH, BHO 2017; CETESB, IQA médio anual 2018–2023 (mapas exibem 2023); OpenStreetMap, extração em dezembro de 2026; Deliberação CRH nº 202/2017 e CONAMA nº 357/2005 para enquadramento. Registros de atividades são base pública incompleta e não provam despejo ou irregularidade; o potencial difuso é inferência para triagem, sem atribuição causal a atividades ou empresas específicas.</em></p>
+</section>
+<footer><p>Dayane Cunha · Jundiaí/SP · <a href="https://www.linkedin.com/in/dayane-c-558659384/" rel="noopener">linkedin.com/in/dayane-c-558659384</a></p></footer>
+</div></body></html>
