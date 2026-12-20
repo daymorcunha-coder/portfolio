@@ -141,6 +141,47 @@
   .feita-hoje{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px;font-weight:700;color:var(--primary-d)}
   .feita-hoje input[type="checkbox"]{width:19px;height:19px;flex:0 0 auto;accent-color:var(--primary);cursor:pointer}
   .cal-wrap input.hora-input{min-width:150px;margin-top:6px}
+  /* Tabelas inteiras na tela, sem rolagem horizontal */
+  .cal-wrap{overflow-x:visible}
+  .cal-wrap table,.cal-wrap table.ext,.cal-wrap table.verif,.cal-wrap table.ampla{min-width:0!important;width:100%;table-layout:fixed;font-size:12.5px}
+  .cal-wrap th,.cal-wrap td{padding:7px 6px;overflow-wrap:anywhere;word-break:break-word}
+  .cal-wrap input,.cal-wrap select{width:100%;min-width:0!important;box-sizing:border-box;font-size:12.5px;padding:6px 5px}
+  .cal-wrap input.num{width:100%}
+  .cal-wrap .cal-proxima,.cal-wrap .cal-status,.cal-wrap .cal-dias,.cal-wrap .feita-hoje{white-space:normal}
+  .cal-wrap td:first-child,.cal-wrap th:first-child{position:static;box-shadow:none}
+  @media (max-width:1250px){
+    .cal-wrap{border:none;background:transparent;overflow:visible}
+    .cal-wrap table,.cal-wrap tbody{display:block}
+    .cal-wrap thead{display:none}
+    .cal-wrap tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+    .cal-wrap td{display:flex;flex-direction:column;gap:4px;border:none!important;padding:2px 0;min-width:0}
+    .cal-wrap td::before{font-size:11px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+    .cal-wrap td:first-child{grid-column:1/-1}
+    .cal-wrap td:first-child input{font-weight:750;font-size:14px}
+    .cal-wrap td.cal-vazio{grid-column:1/-1}
+    .cal-wrap td.cal-vazio::before{content:none}
+    table.ext td:nth-child(1)::before{content:"Equipamento"}table.ext td:nth-child(2)::before{content:"Tag / código"}
+    table.ext td:nth-child(3)::before{content:"Local"}table.ext td:nth-child(4)::before{content:"Empresa externa"}
+    table.ext td:nth-child(5)::before{content:"Certificado nº"}table.ext td:nth-child(6)::before{content:"Última calibração"}
+    table.ext td:nth-child(7)::before{content:"Periodicidade"}table.ext td:nth-child(8)::before{content:"Próxima calibração"}
+    table.ext td:nth-child(9)::before{content:"Dias restantes / atraso"}table.ext td:nth-child(10)::before{content:"Status"}
+    table.ext td:nth-child(11)::before{content:"Ações"}
+    table.verif td:nth-child(1)::before{content:"Equipamento"}table.verif td:nth-child(2)::before{content:"Tag / código"}
+    table.verif td:nth-child(3)::before{content:"Frequência"}table.verif td:nth-child(4)::before{content:"Padrão de referência"}
+    table.verif td:nth-child(5)::before{content:"Critério de aceitação"}table.verif td:nth-child(6)::before{content:"Última verificação"}
+    table.verif td:nth-child(7)::before{content:"Próxima verificação"}table.verif td:nth-child(8)::before{content:"Responsável / turno"}
+    table.verif td:nth-child(9)::before{content:"Verificação de hoje"}table.verif td:nth-child(10)::before{content:"Status"}
+    table.ampla td:nth-child(1)::before{content:"Parâmetro"}table.ampla td:nth-child(2)::before{content:"Ponto de coleta"}
+    table.ampla td:nth-child(3)::before{content:"Data / hora"}table.ampla td:nth-child(4)::before{content:"Frequência sugerida"}
+    table.ampla td:nth-child(5)::before{content:"Próxima comparativa"}table.ampla td:nth-child(6)::before{content:"Valor processo (online)"}
+    table.ampla td:nth-child(7)::before{content:"Valor bancada"}table.ampla td:nth-child(8)::before{content:"Unidade"}
+    table.ampla td:nth-child(9)::before{content:"Desvio absoluto"}table.ampla td:nth-child(10)::before{content:"Desvio %"}
+    table.ampla td:nth-child(11)::before{content:"Aceitação (abs.)"}table.ampla td:nth-child(12)::before{content:"Aceitação (%)"}
+    table.ampla td:nth-child(13)::before{content:"Status"}table.ampla td:nth-child(14)::before{content:"Ação sugerida"}
+    table.ampla td:nth-child(15)::before{content:"Ação tomada / observação"}table.ampla td:nth-child(16)::before{content:"Ações"}
+  }
+  @media (max-width:760px){.cal-wrap tr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:430px){.cal-wrap tr{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -691,7 +732,7 @@
 </div>
 
 <div class="cal-wrap">
-<table class="ampla" style="min-width:1560px">
+<table class="ampla">
   <thead><tr>
     <th>Parâmetro</th><th>Ponto de coleta</th><th>Data / hora</th><th>Frequência sugerida</th><th>Próxima comparativa</th>
     <th>Valor processo (online)</th><th>Valor bancada</th><th>Unidade</th>
@@ -1199,7 +1240,7 @@ window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensio
             <td><input type="number" step="any" class="num" data-campo="aceitAbs" value="${esc(c.aceitAbs)}" aria-label="Aceitação absoluta"></td>
             <td><input type="number" step="any" class="num" data-campo="aceitPct" value="${esc(c.aceitPct)}" aria-label="Aceitação percentual"></td>
             ${celStatus(av)}
-            <td class="small" style="min-width:200px">${esc(av.sugestao)}</td>
+            <td class="small">${esc(av.sugestao)}</td>
             <td><input type="text" class="obs-input" data-campo="acao" value="${esc(c.acao)}" aria-label="Ação tomada ou observação"></td>
             <td><button type="button" class="cal-btn excluir" data-acao="excluir" title="Excluir comparativa">Excluir</button></td>
           </tr>`;
