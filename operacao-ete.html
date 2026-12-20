@@ -1298,5 +1298,71 @@ function ativarAba(nome){
 document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>ativarAba(b.dataset.tab)));
 atualizar();
 </script>
+<style>
+.alarme-fundo{position:fixed;inset:0;background:#10201d99;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
+.alarme-caixa{background:#fff;border-radius:18px;max-width:620px;width:100%;max-height:86vh;overflow:auto;padding:22px 24px;box-shadow:0 24px 60px #0005;font-family:inherit}
+.alarme-caixa h2{margin:0 0 4px;color:#8c2f2f;font-size:21px}
+.alarme-caixa p{margin:0 0 12px;color:#5f707a;font-size:14px;line-height:1.5}
+.alarme-caixa h3{margin:14px 0 6px;font-size:14px;color:#0b4f4a;text-transform:uppercase;letter-spacing:.03em}
+.alarme-caixa ul{margin:0;padding-left:20px;line-height:1.65;font-size:14.5px}
+.alarme-acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.alarme-acoes button{border:1.5px solid #0f766e;background:#0f766e;color:#fff;border-radius:99px;padding:10px 18px;font-weight:750;cursor:pointer;font-size:14px}
+.alarme-acoes button.sec{background:#fff;color:#0b4f4a}
+</style>
+<script>
+(function(){
+  function texto(el){return (el&&el.textContent||'').replace(/\s+/g,' ').trim();}
+  function nomeLinha(tr){var i=tr.querySelector('td input');return i&&i.value?i.value:texto(tr.querySelector('td'));}
+  function coletar(seletor){
+    var out=[];
+    document.querySelectorAll(seletor).forEach(function(tr){
+      var dot=tr.querySelector('.dot.bad,.dot.warn'); if(!dot) return;
+      var st=tr.querySelector('.cal-status')||dot.parentElement;
+      out.push({grave:dot.classList.contains('bad'),item:nomeLinha(tr),detalhe:texto(st)});
+    });
+    return out;
+  }
+  function mostrar(){
+    var grupos=[
+      ['Calibrações externas',coletar('table.ext tbody tr'),'calibracoes'],
+      ['Verificações do operador',coletar('table.verif tbody tr'),'calibracoes'],
+      ['Comparativas processo × bancada',coletar('table.ampla tbody tr'),'calibracoes'],
+      ['Condicionantes',coletar('#condicionantes tr'),'condicionantes']
+    ];
+    var painel=[];
+    document.querySelectorAll('#painel .card').forEach(function(c){
+      var dot=c.querySelector('.dot.bad,.dot.warn'); if(!dot) return;
+      painel.push({grave:dot.classList.contains('bad'),item:texto(c.querySelector('h3')),detalhe:texto(c.querySelector('.big'))});
+    });
+    if(painel.length) grupos.unshift(['Parâmetros do turno',painel,'painel-turno']);
+    grupos=grupos.filter(function(g){return g[1].length;});
+    var total=grupos.reduce(function(s,g){return s+g[1].length;},0);
+    if(!total) return;
+    var graves=grupos.reduce(function(s,g){return s+g[1].filter(function(a){return a.grave;}).length;},0);
+    var fundo=document.createElement('div'); fundo.className='alarme-fundo';
+    var html='<div class="alarme-caixa" role="alertdialog" aria-modal="true" aria-label="Alarmes da operação">'
+      +'<h2>⚠ Alarmes da operação</h2><p>'+total+' item(ns) em alarme'+(graves?' — '+graves+' crítico(s)/vencido(s)':'')+'. Confira antes de iniciar o turno.</p>';
+    grupos.forEach(function(g){
+      html+='<h3>'+g[0]+'</h3><ul>'+g[1].slice(0,8).map(function(a){
+        return '<li><span class="dot '+(a.grave?'bad':'warn')+'"></span> <strong>'+a.item+'</strong>'+(a.detalhe?' — '+a.detalhe:'')+'</li>';
+      }).join('')+(g[1].length>8?'<li>… e mais '+(g[1].length-8)+' item(ns)</li>':'')+'</ul>';
+    });
+    html+='<div class="alarme-acoes"><button type="button" id="alarmeVer">Ver calibrações e verificações</button>'
+      +'<button type="button" class="sec" id="alarmeFechar">Entendi, fechar</button></div></div>';
+    fundo.innerHTML=html; document.body.appendChild(fundo);
+    function fechar(){fundo.remove();}
+    fundo.querySelector('#alarmeFechar').addEventListener('click',fechar);
+    fundo.addEventListener('click',function(e){if(e.target===fundo)fechar();});
+    document.addEventListener('keydown',function esc(e){if(e.key==='Escape'){fechar();document.removeEventListener('keydown',esc);}});
+    fundo.querySelector('#alarmeVer').addEventListener('click',function(){
+      fechar();
+      var b=document.querySelector('[data-tab="calibracoes"]'); if(b)b.click();
+    });
+    fundo.querySelector('#alarmeFechar').focus();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(mostrar,350);});
+  else setTimeout(mostrar,350);
+})();
+</script>
 </body>
 </html>
