@@ -688,7 +688,7 @@
   <span class="small">Verde: em dia · Amarelo: vence em até 30 dias (verificação diária/semanal: vence hoje) · Vermelho: vencido · Cinza: sem data ou não se aplica.</span>
 </div>
 
-<h3 class="cal-titulo">Calibração externa — registro por empresa / laboratório</h3>
+<h3 class="cal-titulo" id="sec-calibracao-externa">Calibração externa — registro por empresa / laboratório</h3>
 <p class="small" style="max-width:980px;line-height:1.55">Última calibração feita por empresa externa, certificado, próxima data calculada e situação: em dia, próximo de mandar para calibração (vence em até 30 dias) ou vencido, com os dias restantes ou de atraso.</p>
 <div class="cal-wrap">
 <table class="ext">
@@ -701,7 +701,7 @@
 </table>
 </div>
 
-<h3 class="cal-titulo">Verificações do operador — rotina diária, semanal e mensal</h3>
+<h3 class="cal-titulo" id="sec-verificacoes-operador">Verificações do operador — rotina diária, semanal e mensal</h3>
 <p class="small" style="max-width:980px;line-height:1.55">Verificações feitas pela equipe com o padrão de referência de cada equipamento. Marque “feita hoje” quando o operador concluir a verificação do dia e registre a hora e quem fez; a próxima data e o status se atualizam na hora.</p>
 <div class="cal-wrap">
 <table class="verif">
@@ -715,7 +715,7 @@
 </table>
 </div>
 
-<h3 class="cal-titulo">Análises comparativas — processo × bancada</h3>
+<h3 class="cal-titulo" id="sec-comparativas">Análises comparativas — processo × bancada</h3>
 <p class="small" style="max-width:980px;line-height:1.55">Compare a leitura do instrumento de processo (online) com a análise de bancada do mesmo parâmetro, na mesma amostra/ponto. O desvio absoluto e o percentual são calculados na hora; a faixa de aceitação é parametrizável por parâmetro. Desvio fora da faixa costuma indicar sonda suja, deriva ou necessidade de recalibração — a ação sugerida aparece na própria linha.</p>
 
 <section class="grid cal-resumo" aria-label="Resumo das comparativas" style="margin-top:10px">
@@ -1308,6 +1308,14 @@ atualizar();
 .alarme-acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .alarme-acoes button{border:1.5px solid #0f766e;background:#0f766e;color:#fff;border-radius:99px;padding:10px 18px;font-weight:750;cursor:pointer;font-size:14px}
 .alarme-acoes button.sec{background:#fff;color:#0b4f4a}
+.alarme-caixa h3 button{background:none;border:0;padding:0;font:inherit;color:#0b6e63;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-transform:inherit;letter-spacing:inherit}
+.alarme-caixa h3 button:hover,.alarme-caixa h3 button:focus-visible{color:#084f47}
+.alarme-ciencia{display:flex;gap:10px;align-items:flex-start;margin-top:18px;background:#f3f7f5;border:1px solid #cfe0da;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.45;cursor:pointer;color:#24333a}
+.alarme-ciencia input{width:20px;height:20px;margin-top:1px;accent-color:#0f766e;flex:none}
+.alarme-aviso{display:none;color:#8c2f2f;font-size:13.5px;margin-top:8px}
+.alarme-aviso.mostrar{display:block}
+.alarme-acoes button:disabled{opacity:.45;cursor:not-allowed}
+.destaque-alarme{outline:3px solid #e5a13d;outline-offset:4px;border-radius:8px}
 </style>
 <script>
 (function(){
@@ -1324,17 +1332,17 @@ atualizar();
   }
   function mostrar(){
     var grupos=[
-      ['Calibrações externas',coletar('table.ext tbody tr'),'calibracoes'],
-      ['Verificações do operador',coletar('table.verif tbody tr'),'calibracoes'],
-      ['Comparativas processo × bancada',coletar('table.ampla tbody tr'),'calibracoes'],
-      ['Condicionantes',coletar('#condicionantes tr'),'condicionantes']
+      ['Calibrações externas',coletar('table.ext tbody tr'),'calibracoes','#sec-calibracao-externa'],
+      ['Verificações do operador',coletar('table.verif tbody tr'),'calibracoes','#sec-verificacoes-operador'],
+      ['Comparativas processo × bancada',coletar('table.ampla tbody tr'),'calibracoes','#sec-comparativas'],
+      ['Condicionantes',coletar('#condicionantes tr'),'condicionantes','#tab-condicionantes']
     ];
     var painel=[];
     document.querySelectorAll('#painel .card').forEach(function(c){
       var dot=c.querySelector('.dot.bad,.dot.warn'); if(!dot) return;
       painel.push({grave:dot.classList.contains('bad'),item:texto(c.querySelector('h3')),detalhe:texto(c.querySelector('.big'))});
     });
-    if(painel.length) grupos.unshift(['Parâmetros do turno',painel,'painel-turno']);
+    if(painel.length) grupos.unshift(['Parâmetros do turno',painel,'painel-turno','#painel']);
     grupos=grupos.filter(function(g){return g[1].length;});
     var total=grupos.reduce(function(s,g){return s+g[1].length;},0);
     if(!total) return;
@@ -1343,22 +1351,48 @@ atualizar();
     var html='<div class="alarme-caixa" role="alertdialog" aria-modal="true" aria-label="Alarmes da operação">'
       +'<h2>⚠ Alarmes da operação</h2><p>'+total+' item(ns) em alarme'+(graves?' — '+graves+' crítico(s)/vencido(s)':'')+'. Confira antes de iniciar o turno.</p>';
     grupos.forEach(function(g){
-      html+='<h3>'+g[0]+'</h3><ul>'+g[1].slice(0,8).map(function(a){
+      html+='<h3><button type="button" class="alarme-link" data-aba="'+g[2]+'" data-alvo="'+g[3]+'" title="Abrir '+g[0]+'">'+g[0]+'</button></h3><ul>'+g[1].slice(0,8).map(function(a){
         return '<li><span class="dot '+(a.grave?'bad':'warn')+'"></span> <strong>'+a.item+'</strong>'+(a.detalhe?' — '+a.detalhe:'')+'</li>';
       }).join('')+(g[1].length>8?'<li>… e mais '+(g[1].length-8)+' item(ns)</li>':'')+'</ul>';
     });
-    html+='<div class="alarme-acoes"><button type="button" id="alarmeVer">Ver calibrações e verificações</button>'
-      +'<button type="button" class="sec" id="alarmeFechar">Entendi, fechar</button></div></div>';
+    html+='<label class="alarme-ciencia"><input type="checkbox" id="alarmeCiencia">'
+      +'<span><strong>Estou ciente dos alarmes acima</strong> e vou providenciar as ações necessárias.</span></label>'
+      +'<div class="alarme-aviso" id="alarmeAviso">Marque a ciência dos alarmes para continuar.</div>'
+      +'<div class="alarme-acoes"><button type="button" id="alarmeFechar" disabled>Entendi, fechar</button></div></div>';
     fundo.innerHTML=html; document.body.appendChild(fundo);
+    var check=fundo.querySelector('#alarmeCiencia');
+    var aviso=fundo.querySelector('#alarmeAviso');
+    var btnFechar=fundo.querySelector('#alarmeFechar');
     function fechar(){fundo.remove();}
-    fundo.querySelector('#alarmeFechar').addEventListener('click',fechar);
-    fundo.addEventListener('click',function(e){if(e.target===fundo)fechar();});
-    document.addEventListener('keydown',function esc(e){if(e.key==='Escape'){fechar();document.removeEventListener('keydown',esc);}});
-    fundo.querySelector('#alarmeVer').addEventListener('click',function(){
-      fechar();
-      var b=document.querySelector('[data-tab="calibracoes"]'); if(b)b.click();
+    function registrarCiencia(){
+      try{localStorage.setItem('alarmeCiencia',JSON.stringify({quando:new Date().toISOString(),total:total,criticos:graves}));}catch(e){}
+    }
+    function exigirCiencia(){
+      if(check.checked) return true;
+      aviso.classList.add('mostrar'); check.focus(); return false;
+    }
+    check.addEventListener('change',function(){
+      btnFechar.disabled=!check.checked;
+      if(check.checked) aviso.classList.remove('mostrar');
     });
-    fundo.querySelector('#alarmeFechar').focus();
+    btnFechar.addEventListener('click',function(){
+      if(!exigirCiencia()) return;
+      registrarCiencia(); fechar();
+    });
+    fundo.querySelectorAll('.alarme-link').forEach(function(link){
+      link.addEventListener('click',function(){
+        if(!exigirCiencia()) return;
+        registrarCiencia(); fechar();
+        var b=document.querySelector('[data-tab="'+link.dataset.aba+'"]'); if(b)b.click();
+        setTimeout(function(){
+          var alvo=document.querySelector(link.dataset.alvo);
+          if(alvo){ alvo.scrollIntoView({block:'start',behavior:'smooth'});
+            alvo.classList.add('destaque-alarme');
+            setTimeout(function(){alvo.classList.remove('destaque-alarme');},2200); }
+        },80);
+      });
+    });
+    check.focus();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(mostrar,350);});
   else setTimeout(mostrar,350);
