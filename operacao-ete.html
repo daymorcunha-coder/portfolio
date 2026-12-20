@@ -186,7 +186,7 @@
 
 <h2>Fluxograma da estação</h2>
 <section class="flow-card" aria-label="Fluxograma ilustrativo da ETE">
-<svg viewBox="0 0 1320 410" role="img" aria-label="Fluxograma ilustrado: gradeamento, desarenador, decantador primário, reator biológico com aeração, filtro biológico percolador, decantador secundário, desinfecção UV, saída para o rio, linha de lodo e recirculação">
+<svg viewBox="0 0 1320 470" role="img" aria-label="Fluxograma ilustrado: gradeamento, desarenador, decantador primário, reator biológico com aeração, filtro biológico percolador, decantador secundário, desinfecção UV, saída para o rio, linha de lodo e recirculação">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"></path>
@@ -334,37 +334,37 @@
   </g>
 
   <!-- recirculação RAS com bomba -->
-  <path d="M862 214 v44 H580 v-40" fill="none" stroke="#2f6f8f" stroke-width="3" marker-end="url(#arr)"/>
-  <circle cx="720" cy="258" r="14" fill="#ffffff" stroke="#2f6f8f" stroke-width="2.5"/>
-  <path d="M713 266 a9 9 0 1 1 12-11" fill="none" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#arr)"/>
-  <text x="720" y="290" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6f8f">recirculação (RAS)</text>
+  <path d="M862 214 v58 H580 v-54" fill="none" stroke="#2f6f8f" stroke-width="3" marker-end="url(#arr)"/>
+  <circle cx="720" cy="272" r="14" fill="#ffffff" stroke="#2f6f8f" stroke-width="2.5"/>
+  <path d="M713 280 a9 9 0 1 1 12-11" fill="none" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#arr)"/>
+  <text x="720" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6f8f">recirculação (RAS)</text>
 
   <!-- linha de lodo -->
-  <path d="M398 214 v74 h196" fill="none" stroke="#9a6b3f" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#arrLodo)"/>
-  <path d="M916 214 v74 h-88" fill="none" stroke="#9a6b3f" stroke-width="2.6" marker-end="url(#arrLodo)"/>
+  <path d="M352 206 v118 h278" fill="none" stroke="#9a6b3f" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#arrLodo)"/>
+  <path d="M940 206 v118 H828" fill="none" stroke="#9a6b3f" stroke-width="2.6" marker-end="url(#arrLodo)"/>
   <!-- adensador -->
   <g>
-    <circle cx="664" cy="306" r="34" fill="#e9dcc8" stroke="#9a6b3f" stroke-width="2.2"/>
-    <circle cx="664" cy="306" r="12" fill="#ffffff" stroke="#9a6b3f" stroke-width="2"/>
-    <rect x="664" y="302" width="36" height="8" rx="3" fill="#7d5a33" transform="rotate(-20 664 306)"/>
-    <rect x="628" y="302" width="36" height="8" rx="3" fill="#9a6b3f" transform="rotate(-20 664 306)"/>
+    <circle cx="664" cy="370" r="34" fill="#e9dcc8" stroke="#9a6b3f" stroke-width="2.2"/>
+    <circle cx="664" cy="370" r="12" fill="#ffffff" stroke="#9a6b3f" stroke-width="2"/>
+    <rect x="664" y="366" width="36" height="8" rx="3" fill="#7d5a33" transform="rotate(-20 664 370)"/>
+    <rect x="628" y="366" width="36" height="8" rx="3" fill="#9a6b3f" transform="rotate(-20 664 370)"/>
   </g>
-  <path d="M702 306 h44" stroke="#9a6b3f" stroke-width="3" marker-end="url(#arrLodo)"/>
+  <path d="M702 370 h44" stroke="#9a6b3f" stroke-width="3" marker-end="url(#arrLodo)"/>
   <!-- desaguamento: prensa de correia -->
   <g>
-    <rect x="752" y="282" width="118" height="40" rx="8" fill="#eef3f6" stroke="#7d939e" stroke-width="2"/>
+    <rect x="752" y="346" width="118" height="40" rx="8" fill="#eef3f6" stroke="#7d939e" stroke-width="2"/>
     <g fill="#ffffff" stroke="#41565f" stroke-width="2.2">
-      <circle cx="776" cy="302" r="12"/><circle cx="811" cy="302" r="12"/><circle cx="846" cy="302" r="12"/>
+      <circle cx="776" cy="366" r="12"/><circle cx="811" cy="366" r="12"/><circle cx="846" cy="366" r="12"/>
     </g>
-    <path d="M764 290 h94 M764 314 h94" stroke="#9a6b3f" stroke-width="3"/>
-    <path d="M758 282 q26-14 52 0 q26 12 52 0" fill="none" stroke="#b99b6b" stroke-width="5" stroke-linecap="round"/>
+    <path d="M764 354 h94 M764 378 h94" stroke="#9a6b3f" stroke-width="3"/>
+    <path d="M758 346 q26-14 52 0 q26 12 52 0" fill="none" stroke="#b99b6b" stroke-width="5" stroke-linecap="round"/>
   </g>
-  <path d="M874 306 h34" stroke="#9a6b3f" stroke-width="3" marker-end="url(#arrLodo)"/>
+  <path d="M874 370 h34" stroke="#9a6b3f" stroke-width="3" marker-end="url(#arrLodo)"/>
   <!-- torta / caçamba -->
   <g>
-    <path d="M916 292 h86 l-10 34 h-66 Z" fill="#5f707a"/>
-    <path d="M922 292 q18-18 37-8 q18-12 37 8 Z" fill="#7d5a33"/>
-    <circle cx="940" cy="334" r="8" fill="#22313a"/><circle cx="982" cy="334" r="8" fill="#22313a"/>
+    <path d="M916 356 h86 l-10 34 h-66 Z" fill="#5f707a"/>
+    <path d="M922 356 q18-18 37-8 q18-12 37 8 Z" fill="#7d5a33"/>
+    <circle cx="940" cy="398" r="8" fill="#22313a"/><circle cx="982" cy="398" r="8" fill="#22313a"/>
   </g>
 
   <!-- rótulos -->
@@ -389,10 +389,10 @@
       <text x="1052" y="257">canal de contato</text>
       <text x="1206" y="257">corpo receptor</text>
     </g>
-    <text x="664" y="362" font-size="12.5" font-weight="700" fill="#7d5a33">Adensador</text>
-    <text x="811" y="362" font-size="12.5" font-weight="700" fill="#7d5a33">Desaguamento</text>
-    <text x="959" y="362" font-size="12.5" font-weight="700" fill="#7d5a33">Torta · MTR/CDF</text>
-    <text x="430" y="306" font-size="11.5" fill="#9a6b3f">lodo primário</text>
+    <text x="664" y="428" font-size="12.5" font-weight="700" fill="#7d5a33">Adensador</text>
+    <text x="811" y="428" font-size="12.5" font-weight="700" fill="#7d5a33">Desaguamento</text>
+    <text x="959" y="428" font-size="12.5" font-weight="700" fill="#7d5a33">Torta · MTR/CDF</text>
+    <text x="470" y="314" font-size="11.5" fill="#9a6b3f">linha de lodo</text>
   </g>
 </svg>
 </section>
