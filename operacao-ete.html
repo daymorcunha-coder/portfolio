@@ -608,13 +608,13 @@
   <div class="grid">
     <div><label>Vazão média (m³/dia)</label><input id="vazao" type="number" step="any" value="4200"></div>
     <div><label>DBO entrada (mg/L)</label><input id="dboIn" type="number" step="any" value="320"></div>
-    <div><label>DBO saída (mg/L)</label><input id="dboOut" type="number" step="any" value="42"></div>
+    <div><label>DBO saída (mg/L)</label><input id="dboOut" type="number" step="any" value="36"></div>
     <div><label>DQO saída (mg/L)</label><input id="dqoOut" type="number" step="any" value="110"></div>
     <div><label>SST saída (mg/L)</label><input id="sstOut" type="number" step="any" value="28"></div>
     <div><label>pH saída</label><input id="phOut" type="number" step="any" value="7.2"></div>
     <div><label>Óleos e graxas saída (mg/L)</label><input id="ogOut" type="number" step="any" value="14"></div>
     <div><label>N amoniacal saída (mg/L)</label><input id="nh3Out" type="number" step="any" value="6"></div>
-    <div><label>Fósforo total saída (mg/L)</label><input id="pOut" type="number" step="any" value="2.8"></div>
+    <div><label>Fósforo total saída (mg/L)</label><input id="pOut" type="number" step="any" value="2.2"></div>
     <div><label>OD no reator aeróbio (mg/L)</label><input id="od" type="number" step="any" value="1.8"></div>
     <div><label>MLSS (mg/L)</label><input id="mlss" type="number" step="any" value="3000"></div>
     <div><label>MLVSS (mg/L)</label><input id="mlvss" type="number" step="any" value="2300"></div>
@@ -997,12 +997,12 @@ function atualizar(){
 const hoje=new Date(); hoje.setHours(0,0,0,0);
 const emDias=n=>{const d=new Date(hoje);d.setDate(d.getDate()+n);return d};
 const condicionantes=[
-  ['Relatório mensal de automonitoramento ao órgão',emDias(9),'Operação'],
-  ['Análise de ecotoxicidade do efluente',emDias(24),'Laboratório'],
+  ['Relatório mensal de automonitoramento ao órgão',emDias(38),'Operação'],
+  ['Análise de ecotoxicidade do efluente',emDias(52),'Laboratório'],
   ['Calibração do medidor de vazão de saída',emDias(41),'Manutenção'],
   ['CDF do último lote de lodo destinado',emDias(4),'EHS'],
   ['Renovação da licença de operação (protocolar)',emDias(120),'Responsável técnico'],
-  ['Outorga de lançamento — envio de dados de vazão',emDias(-2),'Operação'],
+  ['Outorga de lançamento — envio de dados de vazão',emDias(65),'Operação'],
 ];
 $('condicionantes').innerHTML=condicionantes.map(([nome,prazo,resp])=>{
   const dias=Math.round((prazo-hoje)/86400000);
@@ -1027,7 +1027,7 @@ window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensio
 
 /* ---------- Calibrações, verificações e comparativas (editável, salvo no aparelho) ---------- */
 (function(){
-  const CHAVE='ete-calibracoes-v3', CHAVE_COMP='ete-comparativas-v2';
+  const CHAVE='ete-calibracoes-v4', CHAVE_COMP='ete-comparativas-v3';
   const hoje=new Date(); hoje.setHours(0,0,0,0);
   const iso=d=>{ const x=new Date(d); x.setMinutes(x.getMinutes()-x.getTimezoneOffset()); return x.toISOString().slice(0,10); };
   const diasAtras=n=>{ const d=new Date(hoje); d.setDate(d.getDate()-n); return iso(d); };
@@ -1039,14 +1039,14 @@ window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensio
       padrão/solução, critério de aceitação] */
   const EXEMPLO=[
     ['pHmetro de bancada','PH-BAN-01','Bancada',365,140,'Laboratório de calibração (exemplo)','2026-118',1,0,'Laboratório · turno A','Soluções tampão pH 4, 7 e 10','Desvio ≤ 0,05 pH; slope 95–105%'],
-    ['pHmetro de campo','PH-CAM-01','Processo',365,200,'Laboratório de calibração (exemplo)','2026-121',1,1,'Operação · turno A','Soluções tampão pH 4, 7 e 10','Desvio ≤ 0,10 pH'],
+    ['pHmetro de campo','PH-CAM-01','Processo',365,200,'Laboratório de calibração (exemplo)','2026-121',1,0,'Operação · turno A','Soluções tampão pH 4, 7 e 10','Desvio ≤ 0,10 pH'],
     ['Condutivímetro de bancada','COND-01','Bancada',365,90,'Laboratório de calibração (exemplo)','2026-096',1,0,'Laboratório · turno A','Padrão 1.413 µS/cm','Desvio ≤ 2%'],
-    ['Turbidímetro','TURB-01','Bancada',365,345,'Empresa de calibração (exemplo)','2025-402',1,2,'Laboratório · turno B','Formazina (padrões 0,1–100 NTU)','Desvio ≤ 5% ou 0,1 NTU'],
+    ['Turbidímetro','TURB-01','Bancada',365,300,'Empresa de calibração (exemplo)','2025-402',1,0,'Laboratório · turno B','Formazina (padrões 0,1–100 NTU)','Desvio ≤ 5% ou 0,1 NTU'],
     ['Oxímetro (OD) de campo','OD-01','Processo',365,60,'Empresa de calibração (exemplo)','2026-077',1,0,'Operação · turno A','Água saturada de ar','Desvio ≤ 0,2 mg/L'],
     ['Espectrofotômetro UV-Vis','ESP-01','Bancada',365,210,'Laboratório de calibração (exemplo)','2026-041',7,3,'Laboratório · turno A','Branco e padrão de DQO/N/P','Desvio ≤ 5%'],
     ['Balança analítica','BAL-01','Bancada',365,150,'Laboratório de calibração (exemplo)','2026-063',1,0,'Laboratório · turno A','Peso padrão certificado','Desvio ≤ 0,001 g'],
     ['Estufa de secagem','EST-01','Bancada',365,280,'Empresa de calibração (exemplo)','2025-318',7,5,'Laboratório · turno B','Termômetro padrão','105 °C ± 2 °C'],
-    ['Medidor de vazão eletromagnético (saída)','FIT-201','Processo',365,340,'Empresa de calibração (exemplo)','2025-389',30,25,'Manutenção · turno A','Comparativa com totalizador','Desvio ≤ 2%'],
+    ['Medidor de vazão eletromagnético (saída)','FIT-201','Processo',365,310,'Empresa de calibração (exemplo)','2025-389',30,25,'Manutenção · turno A','Comparativa com totalizador','Desvio ≤ 2%'],
     ['Sensor de nível ultrassônico','LIT-101','Processo',365,90,'Manutenção externa (exemplo)','2026-031',7,2,'Operação · turno B','Régua / trena no tanque','Desvio ≤ 2 cm'],
     ['Analisador de cloro residual','CL-201','Processo',180,70,'Empresa de calibração (exemplo)','2026-140',1,0,'Operação · turno A','Método DPD de bancada','Desvio ≤ 0,1 mg/L'],
     ['Sonda multiparâmetro','SONDA-01','Processo',365,45,'Laboratório de calibração (exemplo)','2026-152',1,1,'Operação · turno A','Tampões pH e água saturada de ar','pH ≤ 0,10; OD ≤ 0,2 mg/L'],
@@ -1211,7 +1211,7 @@ window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensio
     ['Sólidos suspensos','Reator biológico',50,7,2850,2620,'mg/L',200,10,'Sonda limpa após a coleta'],
     ['Condutividade','Saída do tratamento',28,7,1240,1215,'µS/cm',50,5,''],
     ['Temperatura','Entrada',6,7,24.8,24.5,'°C',0.5,2,''],
-    ['pH','Tanque de equalização',30,1,6.85,7.25,'pH',0.20,3,'Sonda com incrustação — limpeza solicitada']
+    ['pH','Tanque de equalização',30,1,7.02,7.10,'pH',0.20,3,'']
   ];
   const FREQ_COMP=[[1,'Diária'],[7,'Semanal'],[30,'Mensal']];
   function compPadrao(){
