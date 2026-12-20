@@ -226,6 +226,16 @@
   #tab-condicionantes th:nth-child(3){width:14%}#tab-condicionantes th:nth-child(4){width:16%}
   #tab-condicionantes th:nth-child(5){width:12%}
   #tab-condicionantes th,#tab-condicionantes td{overflow-wrap:break-word}
+
+  /* Ordem da aba de lançamento: fluxo do operador, limites da gestão por último */
+  .ordem-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+  .ordem-nav a{border:1.5px solid var(--line);background:#fff;color:var(--primary-d);border-radius:99px;
+    padding:7px 14px;font-size:13px;font-weight:700;text-decoration:none}
+  .ordem-nav a:hover{background:var(--soft)}
+  .ordem-nav a.gestao{border-style:dashed;color:var(--muted)}
+  #tab-lancamento h2{scroll-margin-top:96px}
+  .limites-gestao{margin-top:34px;border:1.5px dashed #c9d6da;border-radius:16px;padding:4px 16px 18px;background:#fbfcfc}
+  .limites-gestao h2{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -603,7 +613,8 @@
 </section>
 
 <section class="tab-panel" id="tab-lancamento" role="tabpanel">
-<h2>Lançamento do turno</h2>
+<h2 id="sec-lancamento-turno">1 · Lançamento do turno</h2>
+<nav class="ordem-nav" aria-label="Ordem da aba de lançamento"><a href="#sec-lancamento-turno">1 · Lançamento do turno</a><a href="#sec-calculos">2 · Cálculos automáticos</a><a href="#sec-lodo">3 · Módulo de lodo</a><a href="#sec-tendencias">4 · Tendências</a><a href="#sec-limites" class="gestao">5 · Limites parametrizáveis (gestão)</a></nav>
 <form id="form" onsubmit="return false">
   <div class="grid">
     <div><label>Vazão média (m³/dia)</label><input id="vazao" type="number" step="any" value="4200"></div>
@@ -626,25 +637,12 @@
     <div><label>Energia do dia (kWh)</label><input id="energia" type="number" step="any" value="1850"></div>
   </div>
 
-  <h2>Limites parametrizáveis (configure pela licença da planta)</h2>
-  <div class="grid">
-    <div style="grid-column:span 2;min-width:min(340px,100%)"><label>Tipo de efluente</label>
-      <select id="tipo">
-        <option value="industrial">Industrial — DBO 60/80%</option>
-        <option value="sanitario-pequeno">Sanitário &lt;100 mil EP — DBO 90/70%</option>
-        <option value="sanitario-grande">Sanitário ≥100 mil EP — DBO 60/80%</option>
-      </select><div class="small" style="margin-top:4px">Referências de remoção de DBO da CONAMA 520/2026; a licença da planta prevalece.</div></div>
-    <div><label>Limite DBO saída (mg/L)</label><input id="limDbo" type="number" step="any" value="60"></div>
-    <div><label>Limite SST saída (mg/L) — licença</label><input id="limSst" type="number" step="any" value="50"></div>
-    <div><label>Limite óleos e graxas (mg/L)</label><input id="limOg" type="number" step="any" value="20"></div>
-    <div><label>Limite N amoniacal (mg/L)</label><input id="limNh3" type="number" step="any" value="20"></div>
-    <div><label>Limite fósforo total (mg/L)</label><input id="limP" type="number" step="any" value="4"></div>
-    <div><label>Atenção a partir de (% do limite)</label><input id="pctWarn" type="number" step="any" value="70"></div>
-    <div><label>Crítico a partir de (% do limite)</label><input id="pctBad" type="number" step="any" value="90"></div>
-  </div>
 </form>
 
-<h2>Módulo de lodo</h2>
+<h2 id="sec-calculos">2 · Cálculos automáticos</h2>
+<section class="grid" id="calculos"></section>
+
+<h2 id="sec-lodo">3 · Módulo de lodo</h2>
 <form id="formLodo" onsubmit="return false">
   <div class="grid">
     <div><label>Produção de lodo (kg ST/dia)</label><input id="lodoProd" type="number" step="any" value="780"></div>
@@ -657,10 +655,7 @@
 </form>
 <section class="grid" id="lodoOut" style="margin-top:12px"></section>
 
-<h2>Cálculos automáticos</h2>
-<section class="grid" id="calculos"></section>
-
-<h2>Tendências — últimos 14 dias (fictícios, hoje atualiza com o lançamento)</h2>
+<h2 id="sec-tendencias">4 · Tendências — últimos 14 dias (fictícios, hoje atualiza com o lançamento)</h2>
 <section class="charts">
   <div class="chart-card">
     <h3>DBO entrada × saída (mg/L)</h3>
@@ -699,9 +694,27 @@
 
 </section>
 
-
+<section class="limites-gestao" aria-label="Limites parametrizáveis, área da gestão">
+  <h2 id="sec-limites">5 · Limites parametrizáveis (configure pela licença da planta)</h2>
+  <div class="grid">
+    <div style="grid-column:span 2;min-width:min(340px,100%)"><label>Tipo de efluente</label>
+      <select id="tipo">
+        <option value="industrial">Industrial — DBO 60/80%</option>
+        <option value="sanitario-pequeno">Sanitário &lt;100 mil EP — DBO 90/70%</option>
+        <option value="sanitario-grande">Sanitário ≥100 mil EP — DBO 60/80%</option>
+      </select><div class="small" style="margin-top:4px">Referências de remoção de DBO da CONAMA 520/2026; a licença da planta prevalece.</div></div>
+    <div><label>Limite DBO saída (mg/L)</label><input id="limDbo" type="number" step="any" value="60"></div>
+    <div><label>Limite SST saída (mg/L) — licença</label><input id="limSst" type="number" step="any" value="50"></div>
+    <div><label>Limite óleos e graxas (mg/L)</label><input id="limOg" type="number" step="any" value="20"></div>
+    <div><label>Limite N amoniacal (mg/L)</label><input id="limNh3" type="number" step="any" value="20"></div>
+    <div><label>Limite fósforo total (mg/L)</label><input id="limP" type="number" step="any" value="4"></div>
+    <div><label>Atenção a partir de (% do limite)</label><input id="pctWarn" type="number" step="any" value="70"></div>
+    <div><label>Crítico a partir de (% do limite)</label><input id="pctBad" type="number" step="any" value="90"></div>
+  </div>
+<p class="small" style="margin-top:10px">Área da gestão: alterar um limite muda os faróis do painel e os alarmes. No dia a dia, o operador só lança os valores do turno.</p>
 </section>
 
+</section>
 
 <section class="tab-panel" id="tab-condicionantes" role="tabpanel">
 <h2>Condicionantes e vencimentos (fictícios)</h2>
