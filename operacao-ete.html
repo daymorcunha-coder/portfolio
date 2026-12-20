@@ -1027,7 +1027,7 @@ window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensio
 
 /* ---------- Calibrações, verificações e comparativas (editável, salvo no aparelho) ---------- */
 (function(){
-  const CHAVE='ete-calibracoes-v4', CHAVE_COMP='ete-comparativas-v3';
+  const CHAVE='ete-calibracoes-v5', CHAVE_COMP='ete-comparativas-v3';
   const hoje=new Date(); hoje.setHours(0,0,0,0);
   const iso=d=>{ const x=new Date(d); x.setMinutes(x.getMinutes()-x.getTimezoneOffset()); return x.toISOString().slice(0,10); };
   const diasAtras=n=>{ const d=new Date(hoje); d.setDate(d.getDate()-n); return iso(d); };
@@ -1046,7 +1046,7 @@ window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensio
     ['Espectrofotômetro UV-Vis','ESP-01','Bancada',365,210,'Laboratório de calibração (exemplo)','2026-041',7,3,'Laboratório · turno A','Branco e padrão de DQO/N/P','Desvio ≤ 5%'],
     ['Balança analítica','BAL-01','Bancada',365,150,'Laboratório de calibração (exemplo)','2026-063',1,0,'Laboratório · turno A','Peso padrão certificado','Desvio ≤ 0,001 g'],
     ['Estufa de secagem','EST-01','Bancada',365,280,'Empresa de calibração (exemplo)','2025-318',7,5,'Laboratório · turno B','Termômetro padrão','105 °C ± 2 °C'],
-    ['Medidor de vazão eletromagnético (saída)','FIT-201','Processo',365,310,'Empresa de calibração (exemplo)','2025-389',30,25,'Manutenção · turno A','Comparativa com totalizador','Desvio ≤ 2%'],
+    ['Medidor de vazão eletromagnético (saída)','FIT-201','Processo',365,310,'Empresa de calibração (exemplo)','2025-389',30,20,'Manutenção · turno A','Comparativa com totalizador','Desvio ≤ 2%'],
     ['Sensor de nível ultrassônico','LIT-101','Processo',365,90,'Manutenção externa (exemplo)','2026-031',7,2,'Operação · turno B','Régua / trena no tanque','Desvio ≤ 2 cm'],
     ['Analisador de cloro residual','CL-201','Processo',180,70,'Empresa de calibração (exemplo)','2026-140',1,0,'Operação · turno A','Método DPD de bancada','Desvio ≤ 0,1 mg/L'],
     ['Sonda multiparâmetro','SONDA-01','Processo',365,45,'Laboratório de calibração (exemplo)','2026-152',1,1,'Operação · turno A','Tampões pH e água saturada de ar','pH ≤ 0,10; OD ≤ 0,2 mg/L'],
