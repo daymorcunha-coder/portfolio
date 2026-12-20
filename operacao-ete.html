@@ -230,10 +230,10 @@
 <svg viewBox="0 0 1320 470" role="img" aria-label="Fluxograma ilustrado: gradeamento, desarenador, decantador primário, reator biológico com aeração, filtro biológico percolador, decantador secundário, desinfecção UV, saída para o rio, linha de lodo e recirculação">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"></path>
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e" fill-opacity=".45"></path>
     </marker>
     <marker id="arrLodo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#9a6b3f"></path>
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a6b3f" fill-opacity=".5"></path>
     </marker>
     <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#bcd9e4"/><stop offset="1" stop-color="#7fb0c4"/>
@@ -263,7 +263,7 @@
     <path d="M40 104 h76" stroke="#41565f" stroke-width="5" stroke-linecap="round"/>
     <path d="M118 96 l22-26" stroke="#5f707a" stroke-width="4" stroke-linecap="round"/>
     <g fill="#8a6d3b"><circle cx="44" cy="128" r="5"/><circle cx="98" cy="120" r="4"/><circle cx="62" cy="112" r="4"/></g>
-    <path d="M6 152 h20" stroke="#0f766e" stroke-width="3" marker-end="url(#arr)"/>
+    <path d="M6 152 h20" stroke="#0f766e" stroke-opacity=".45" stroke-width="2.6" marker-end="url(#arr)"/>
   </g>
 
   <!-- 2 DESARENADOR -->
@@ -364,7 +364,7 @@
   </g>
 
   <!-- setas da linha principal -->
-  <g stroke="#0f766e" stroke-width="3" fill="none">
+  <g stroke="#0f766e" stroke-opacity=".45" stroke-width="2.6" fill="none">
     <path d="M132 152 h40" marker-end="url(#arr)"/>
     <path d="M300 152 h28" marker-end="url(#arr)"/>
     <path d="M466 152 h20" marker-end="url(#arr)"/>
@@ -375,14 +375,14 @@
   </g>
 
   <!-- recirculação RAS com bomba -->
-  <path d="M840 200 L806 230 v42 H646 v-104 h-14" fill="none" stroke="#2f6f8f" stroke-width="3" marker-end="url(#arr)"/>
-  <circle cx="742" cy="272" r="14" fill="#ffffff" stroke="#2f6f8f" stroke-width="2.5"/>
-  <path d="M735 280 a9 9 0 1 1 12-11" fill="none" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#arr)"/>
-  <text x="742" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6f8f">recirculação (RAS)</text>
+  <path d="M840 200 L806 230 v42 H646 v-104 h-14" fill="none" stroke="#2f6f8f" stroke-opacity=".5" stroke-width="2.6" marker-end="url(#arr)"/>
+  <circle cx="742" cy="272" r="14" fill="#ffffff" stroke="#2f6f8f" stroke-opacity=".65" stroke-width="2.5"/>
+  <path d="M735 280 a9 9 0 1 1 12-11" fill="none" stroke="#2f6f8f" stroke-opacity=".55" stroke-width="2.4" marker-end="url(#arr)"/>
+  <text x="742" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6f8f" style="paint-order:stroke;stroke:#ffffff;stroke-width:4px;stroke-linejoin:round">recirculação (RAS)</text>
 
   <!-- linha de lodo -->
-  <path d="M350 194 L312 230 v94 h318" fill="none" stroke="#9a6b3f" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#arrLodo)"/>
-  <path d="M950 194 L988 230 v94 H828" fill="none" stroke="#9a6b3f" stroke-width="2.6" marker-end="url(#arrLodo)"/>
+  <path d="M350 194 L312 230 v94 h318" fill="none" stroke="#9a6b3f" stroke-opacity=".5" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#arrLodo)"/>
+  <path d="M950 194 L988 230 v94 H828" fill="none" stroke="#9a6b3f" stroke-opacity=".5" stroke-width="2.4" marker-end="url(#arrLodo)"/>
   <!-- adensador -->
   <g>
     <circle cx="664" cy="370" r="34" fill="#e9dcc8" stroke="#9a6b3f" stroke-width="2.2"/>
@@ -390,7 +390,7 @@
     <rect x="664" y="366" width="36" height="8" rx="3" fill="#7d5a33" transform="rotate(-20 664 370)"/>
     <rect x="628" y="366" width="36" height="8" rx="3" fill="#9a6b3f" transform="rotate(-20 664 370)"/>
   </g>
-  <path d="M702 370 h44" stroke="#9a6b3f" stroke-width="3" marker-end="url(#arrLodo)"/>
+  <path d="M702 370 h44" stroke="#9a6b3f" stroke-opacity=".5" stroke-width="2.6" marker-end="url(#arrLodo)"/>
   <!-- desaguamento: prensa de correia -->
   <g>
     <rect x="752" y="346" width="118" height="40" rx="8" fill="#eef3f6" stroke="#7d939e" stroke-width="2"/>
@@ -400,7 +400,7 @@
     <path d="M764 354 h94 M764 378 h94" stroke="#9a6b3f" stroke-width="3"/>
     <path d="M758 346 q26-14 52 0 q26 12 52 0" fill="none" stroke="#b99b6b" stroke-width="5" stroke-linecap="round"/>
   </g>
-  <path d="M874 370 h34" stroke="#9a6b3f" stroke-width="3" marker-end="url(#arrLodo)"/>
+  <path d="M874 370 h34" stroke="#9a6b3f" stroke-opacity=".5" stroke-width="2.6" marker-end="url(#arrLodo)"/>
   <!-- torta / caçamba -->
   <g>
     <path d="M916 356 h86 l-10 34 h-66 Z" fill="#5f707a"/>
@@ -409,7 +409,7 @@
   </g>
 
   <!-- rótulos -->
-  <g font-family="'Trebuchet MS','Segoe UI',sans-serif" text-anchor="middle">
+  <g font-family="'Trebuchet MS','Segoe UI',sans-serif" text-anchor="middle" style="paint-order:stroke;stroke:#ffffff;stroke-width:4px;stroke-linejoin:round">
     <g font-size="13.5" font-weight="700" fill="#0b4f4a">
       <text x="76" y="240">Gradeamento</text>
       <text x="237" y="240">Desarenador</text>
