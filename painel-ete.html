@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de operação de ETE — Dayane Cunha</title>
+<meta name="description" content="Demonstração de painel de apoio à operação de estação de tratamento de efluentes, com dados fictícios: status por cor, cálculos de processo, checklist do turno, gráficos, lodo e condicionantes.">
+<style>
+:root{--ink:#17323a;--muted:#4c6470;--teal:#0b6e5d;--steel:#2f6f8f;--bg:#f4f8f7;--card:#fff;--line:#d7e6e1}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:24px 20px 56px}
+nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:8px 0 20px}
+nav a{color:var(--teal);font-weight:600;text-decoration:none}
+.eyebrow{letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;color:var(--steel);font-weight:700;margin:0}
+h1{font-size:2rem;line-height:1.2;margin:.3em 0 .4em}
+.lead{font-size:1.08rem;color:var(--muted)}
+.badge{display:inline-block;background:#e3f2ee;color:var(--teal);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:600}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 22px;margin:14px 0 6px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:18px 0}
+h2{margin-top:0;font-size:1.25rem}
+ol,ul{padding-left:1.3em}
+.aviso{border-left:4px solid var(--steel);background:#eef5f8}
+footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="index.html">Dayane Cunha</a><a href="index.html#projetos">Projetos</a></nav>
+<p class="eyebrow">Automação operacional · demonstração</p>
+<h1>Painel de operação de ETE</h1>
+<p><span class="badge">Dados fictícios · empresa inventada</span></p>
+<p class="lead">Um painel de apoio à operação de uma estação de tratamento de efluentes. O operador lança os valores medidos no turno e a aplicação devolve, na hora, o status de cada parâmetro por cor, os cálculos do processo e um diagnóstico combinado indicando qual etapa está sob pressão e o que conferir primeiro.</p>
+<p>A ideia é tirar da cabeça e da planilha solta aquilo que a operação repete todo turno: comparar com o limite, calcular eficiência e carga, acompanhar o lodo e não deixar vencer nenhuma obrigação da licença.</p>
+<a class="btn" href="operacao-ete.html">Abrir a demonstração</a>
+
+<section>
+<h2>O que foi construído nesta versão</h2>
+<ul>
+<li><strong>Painel do turno</strong> com o fluxograma ilustrado da estação — gradeamento, desarenador, decantadores, reator biológico com aeração, filtro biológico percolador, desinfecção UV, saída para o rio, linha de lodo e recirculação —, status por cor dos parâmetros de saída e de processo e diagnóstico combinado (bulking, nitrificação, oxigênio dissolvido, pH, óleos e graxas, relação alimento/microrganismo e idade do lodo).</li>
+<li><strong>Lançamento do turno</strong> com cálculos automáticos: eficiência de remoção de DBO, carga em kg/dia, equivalente populacional, relação F/M, idade do lodo, índice volumétrico de lodo a partir do cone e energia específica.</li>
+<li><strong>Checklist da operação</strong> por etapa do processo, com progresso do turno e marcações salvas no aparelho.</li>
+<li><strong>Gráficos de tendência</strong> de 14 dias, com o ponto de hoje atualizado pelo lançamento.</li>
+<li><strong>Módulo de lodo</strong>: torta gerada, umidade, polímero, dias até o pátio lotar e custo de destinação.</li>
+<li><strong>Condicionantes</strong> da licença com prazos e status de vencimento.</li>
+<li><strong>Limites parametrizáveis</strong> por planta, com seletor de efluente sanitário ou industrial pré-carregando a referência da CONAMA 520/2026.</li>
+</ul>
+</section>
+
+<section>
+<h2>Como caminhar na demonstração</h2>
+<ol>
+<li>Abra a aba <strong>Painel do turno</strong> e veja o fluxograma e o status de cada parâmetro.</li>
+<li>Na aba <strong>Lançamento e parâmetros</strong>, altere os valores do turno — experimente, por exemplo, subir a DBO de saída ou o cone de 30 minutos.</li>
+<li>Volte ao <strong>Painel do turno</strong> e veja as cores e o diagnóstico mudarem na hora.</li>
+<li>Preencha o <strong>Checklist da operação</strong> marcando os itens conferidos; o progresso aparece também no botão da aba.</li>
+<li>Olhe os <strong>Gráficos</strong>, o módulo de <strong>Lodo</strong> e as <strong>Condicionantes</strong> com seus prazos.</li>
+<li>Por fim, ajuste os <strong>limites</strong> na aba de lançamento, inclusive os percentuais de atenção e crítico, e observe o painel reagir.</li>
+</ol>
+</section>
+
+<section class="aviso">
+<h2>Avisos</h2>
+<p>Todos os dados desta demonstração são fictícios e a empresa AquaVida é inventada — não há vínculo com nenhuma planta real. <strong>Limite legal não é faixa operacional:</strong> a cor amarela aparece antes do limite, no padrão de 70%, para dar tempo de agir, e a vermelha a partir de 90%. Confira sempre os limites na CONAMA 520/2026, na legislação estadual e, principalmente, na licença ambiental da planta, que pode ser mais restritiva. As sugestões do diagnóstico apoiam a decisão; quem opera é o operador, seguindo o manual da planta e o responsável técnico.</p>
+</section>
+
+<footer><p>Dayane Cunha · Engenheira Ambiental · Água, efluentes e resíduos</p></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AquaVida — Protótipo ETE · Painel de Operação (dados fictícios)</title>
+<style>
+  :root{
+    --bg:#f3f6f7; --card:#ffffff; --ink:#22313a; --muted:#5f707a; --line:#dde5e8;
+    --primary:#0f766e; --primary-d:#0b4f4a; --accent:#2f6f8f; --soft:#e8f1f0; --soft2:#eef3f6;
+    --mint:#e8f1f0; --mint-d:#0f766e; --sky:#eef3f6; --sky-d:#2f6f8f; --lav:#eef3f6; --lav-d:#2f6f8f;
+    --peach:#f4efe8; --peach-d:#8a6d3b; --rose:#f6eeee; --rose-d:#a83a4a; --butter:#f7f3e4; --butter-d:#8a6d1a;
+    --ok:#1e8a4c; --warn:#c47b12; --bad:#c93a3a; --grey:#93a1a8;
+    --font-title:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    --font-body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(120deg,#0b4f4a 0%,#0f766e 62%,#14665e 100%);padding:22px 18px;border-bottom:3px solid #d7e8e4}
+  .head-wrap{max-width:1150px;margin:0 auto;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .logo-box{width:196px;height:84px;flex:0 0 auto;border-radius:14px;background:#ffffff;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;padding:8px 12px;
+    box-shadow:0 4px 14px #06231f33;transition:transform .15s}
+  .logo-box:hover{transform:translateY(-1px)}
+  .logo-box svg{width:100%;height:100%}
+  .logo-box img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+  .head-text{flex:1 1 420px}
+  header h1{margin:0 0 6px;font-family:var(--font-title);font-size:30px;font-weight:800;letter-spacing:.3px;color:#ffffff}
+  header h1 .accent{color:#a7d8cf}
+  header p{margin:0;font-size:14.5px;max-width:900px;color:#d9ebe7;line-height:1.5}
+  main{max-width:1150px;margin:0 auto;padding:16px}
+  h2{font-family:var(--font-title);font-size:20px;font-weight:800;margin:28px 0 12px;color:var(--primary-d);display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--primary);flex:0 0 auto}
+  h3{font-family:var(--font-title);font-size:15px;margin:0 0 8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 2px 8px #22313a0d}
+  .big{font-size:24px;font-weight:800;font-family:var(--font-title)} .small{font-size:12.5px;color:var(--muted)}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+  .ok{background:var(--ok)} .warn{background:var(--warn)} .bad{background:var(--bad)} .grey{background:var(--grey)}
+  .tag{font-size:12px;font-weight:700} .tag.ok{color:var(--ok);background:none} .tag.warn{color:var(--warn);background:none} .tag.bad{color:var(--bad);background:none}
+  .bar{height:9px;background:#e6ecee;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .3s}
+  form .grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  label{display:block;font-size:12.5px;font-weight:650;color:var(--muted);margin-bottom:4px}
+  input,select{width:100%;padding:9px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid #bcd8d2;border-color:var(--primary)}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left} th{background:var(--soft);font-size:12.5px;color:var(--primary-d)}
+  ul.alerts{margin:0;padding-left:18px} ul.alerts li{margin:6px 0;line-height:1.5}
+  .note{background:#fbf7ea;border:1px solid #e7dcbc;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:#5c4d1e}
+  footer{color:var(--muted);font-size:12.5px;padding:18px;text-align:center}
+  /* Fluxograma */
+  .flow-card{background:#ffffff;border:1px solid var(--line);border-radius:16px;padding:14px 8px 8px;box-shadow:0 2px 8px #22313a0d;overflow-x:auto}
+  .flow-card svg{min-width:1020px;width:100%;height:auto;display:block}
+  /* Checklist */
+  .check-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--soft);
+    border:1px solid #cfdfdb;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .check-head .pct{font-family:var(--font-title);font-size:30px;font-weight:800;color:var(--primary-d)}
+  .check-head .bar{flex:1 1 220px;height:14px;background:#ffffff;margin:0}
+  .check-head .bar i{background:var(--primary)}
+  .check-head button{border:1.5px solid var(--primary);background:#fff;color:var(--primary-d);border-radius:99px;
+    padding:7px 14px;font-weight:700;cursor:pointer;font-family:var(--font-title)}
+  .check-head button:hover{background:var(--soft)}
+  .check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  .check-group{border-radius:14px;padding:14px;border:1px solid var(--line);border-left:4px solid var(--primary);background:var(--card)}
+  .check-group h3{display:flex;justify-content:space-between;align-items:baseline;color:var(--primary-d)}
+  .check-group h3 .n{font-size:12px;color:var(--muted);font-weight:700}
+  .check label{font-weight:550;color:var(--ink);font-size:13.5px;display:flex;gap:9px;align-items:flex-start;margin:9px 0;line-height:1.4;cursor:pointer}
+  .check label small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+  .check input{width:17px;height:17px;flex:0 0 auto;margin-top:1px;accent-color:var(--primary);cursor:pointer}
+  .check label.done{color:var(--muted)} .check label.done .txt{text-decoration:line-through}
+  /* Gráficos */
+  .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+  .chart-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 2px 8px #d9c7a81f}
+  .chart-card canvas{width:100%;height:220px;display:block}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+
+  /* Abas */
+  .tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:12px 2px;margin:0 -2px 8px;
+    background:linear-gradient(180deg,var(--bg) 84%,transparent);scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .tab-btn{--tab:#0f766e;--tab-soft:#e8f1f0;flex:0 0 auto;border:1.5px solid var(--tab);background:var(--tab-soft);color:#22313a;
+    border-radius:14px;padding:11px 18px;font-family:var(--font-title);font-weight:750;font-size:14.5px;cursor:pointer;
+    white-space:nowrap;display:inline-flex;align-items:center;gap:9px;box-shadow:0 2px 6px #22313a14;
+    transition:transform .15s,box-shadow .15s,background .15s,color .15s}
+  .tab-btn::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--tab);flex:0 0 auto;
+    box-shadow:inset 0 0 0 2px #ffffff88}
+  .tab-btn:nth-child(2){--tab:#2f6f8f;--tab-soft:#eaf2f7}
+  .tab-btn:nth-child(3){--tab:#5b6fa6;--tab-soft:#edf0f8}
+  .tab-btn:nth-child(4){--tab:#8a6d3b;--tab-soft:#f6f1e6}
+  .tab-btn:nth-child(5){--tab:#6d7c4f;--tab-soft:#f0f3e9}
+  .tab-btn:nth-child(6){--tab:#96505c;--tab-soft:#f7edef}
+  .tab-btn:hover{transform:translateY(-1px);box-shadow:0 5px 12px #22313a22}
+  .tab-btn:active{transform:translateY(0)}
+  .tab-btn.active{background:var(--tab);border-color:var(--tab);color:#fff;box-shadow:0 5px 14px #22313a30}
+  .tab-btn.active::before{background:#fff;box-shadow:none}
+  .tab-btn .badge{background:#ffffffcc;color:#22313a;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:800}
+  .tab-btn.active .badge{background:#ffffff33;color:#fff}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block;animation:tabIn .18s ease}
+  @keyframes tabIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+  .tab-panel>h2:first-child{margin-top:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-wrap">
+    <div class="logo-box" id="logoBox" title="Clique para trocar pela logo da sua empresa">
+      <span id="logoPlaceholder" style="display:block;width:100%;height:100%">
+      <svg viewBox="0 0 220 84" role="img" aria-label="AquaVida — Tratamento de Efluentes">
+        <defs>
+          <linearGradient id="dropG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a9d8f"/><stop offset="1" stop-color="#0b4f4a"/>
+          </linearGradient>
+          <clipPath id="dropClip"><path d="M42 6 C42 6 18 34 18 52 a24 24 0 0 0 48 0 C66 34 42 6 42 6 Z"/></clipPath>
+        </defs>
+        <path d="M42 6 C42 6 18 34 18 52 a24 24 0 0 0 48 0 C66 34 42 6 42 6 Z" fill="url(#dropG)"/>
+        <g clip-path="url(#dropClip)">
+          <path d="M10 56 q10-8 20 0 t20 0 t20 0 v26 H10 Z" fill="#bfe3da" opacity=".9"/>
+          <path d="M10 64 q10-8 20 0 t20 0 t20 0 v18 H10 Z" fill="#7fc4b5" opacity=".9"/>
+        </g>
+        <path d="M52 26 q12-10 20-8 q-2 12-12 16 q-6 2-10-2 q0-4 2-6 Z" fill="#57a773"/>
+        <path d="M52 32 q8-6 16-8" fill="none" stroke="#2f6b45" stroke-width="1.6" stroke-linecap="round"/>
+        <text x="80" y="40" font-family="'Avenir Next','Trebuchet MS','Segoe UI',sans-serif" font-size="27" font-weight="800" fill="#0b4f4a">Aqua<tspan fill="#2a9d8f">Vida</tspan></text>
+        <text x="81" y="60" font-family="'Segoe UI',sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.2" fill="#5f707a">TRATAMENTO DE EFLUENTES</text>
+      </svg>
+      </span>
+      <img id="logoImg" alt="Logo da empresa" style="display:none">
+    </div>
+    <input type="file" id="logoFile" accept="image/*" style="display:none">
+    <div class="head-text">
+      <h1>ETE — <span class="accent">painel de operação</span></h1>
+      <p>Lance os valores do turno e acompanhe indicadores, cálculos, processo afetado e apoio à decisão. Limites configuráveis conforme a licença da planta.</p>
+    </div>
+  </div>
+</header>
+<main>
+<nav class="tabs" role="tablist" aria-label="Seções da aplicação">
+  <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="painel-turno">Painel do turno</button>
+  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="checklist-operacao">Checklist da operação <span class="badge" id="checkTabBadge">0%</span></button>
+  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="lancamento">Lançamento e parâmetros</button>
+  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="graficos">Gráficos</button>
+  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="lodo">Lodo</button>
+  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="condicionantes">Condicionantes</button>
+</nav>
+
+<section class="tab-panel active" id="tab-painel-turno" role="tabpanel">
+
+<h2>Fluxograma da estação</h2>
+<section class="flow-card" aria-label="Fluxograma ilustrativo da ETE">
+<svg viewBox="0 0 1320 410" role="img" aria-label="Fluxograma ilustrado: gradeamento, desarenador, decantador primário, reator biológico com aeração, filtro biológico percolador, decantador secundário, desinfecção UV, saída para o rio, linha de lodo e recirculação">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"></path>
+    </marker>
+    <marker id="arrLodo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a6b3f"></path>
+    </marker>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bcd9e4"/><stop offset="1" stop-color="#7fb0c4"/>
+    </linearGradient>
+    <linearGradient id="liquor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9b18c"/><stop offset="1" stop-color="#9a7d55"/>
+    </linearGradient>
+    <linearGradient id="clear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d7ecf2"/><stop offset="1" stop-color="#a8cfdd"/>
+    </linearGradient>
+  </defs>
+
+  <!-- solo -->
+  <line x1="16" y1="212" x2="1304" y2="212" stroke="#cfd9dc" stroke-width="2"/>
+  <g stroke="#dde5e8" stroke-width="2">
+    <path d="M40 222 l-10 10 M150 222 l-10 10 M300 222 l-10 10 M470 222 l-10 10 M640 222 l-10 10 M810 222 l-10 10 M980 222 l-10 10 M1150 222 l-10 10"/>
+  </g>
+
+  <!-- 1 GRADEAMENTO -->
+  <g>
+    <path d="M22 118 h106 l-12 94 H34 Z" fill="#eef3f6" stroke="#7d939e" stroke-width="2"/>
+    <path d="M27 140 h96 l-8 66 H35 Z" fill="url(#water)" opacity=".85"/>
+    <g stroke="#41565f" stroke-width="4" stroke-linecap="round">
+      <line x1="52" y1="104" x2="58" y2="196"/><line x1="70" y1="104" x2="76" y2="196"/>
+      <line x1="88" y1="104" x2="94" y2="196"/><line x1="106" y1="104" x2="110" y2="196"/>
+    </g>
+    <path d="M40 104 h76" stroke="#41565f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M118 96 l22-26" stroke="#5f707a" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#8a6d3b"><circle cx="44" cy="128" r="5"/><circle cx="98" cy="120" r="4"/><circle cx="62" cy="112" r="4"/></g>
+    <path d="M6 152 h20" stroke="#0f766e" stroke-width="3" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- 2 DESARENADOR -->
+  <g>
+    <path d="M178 122 h118 v58 l-22 32 h-74 l-22-32 Z" fill="#eef3f6" stroke="#7d939e" stroke-width="2"/>
+    <path d="M182 142 h110 v36 l-20 28 h-70 l-20-28 Z" fill="url(#water)" opacity=".8"/>
+    <path d="M202 206 q35-20 70 0 Z" fill="#d9b878"/>
+    <g fill="#ffffff" opacity=".9">
+      <circle cx="212" cy="168" r="3.5"/><circle cx="232" cy="152" r="3"/><circle cx="254" cy="172" r="3.5"/>
+      <circle cx="272" cy="156" r="3"/><circle cx="242" cy="186" r="3"/>
+    </g>
+    <path d="M196 122 l-14-22 M278 122 l14-22" stroke="#5f707a" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="176" y="92" width="122" height="10" rx="4" fill="#5f707a"/>
+  </g>
+
+  <!-- 3 DECANTADOR PRIMÁRIO (vista superior) -->
+  <g>
+    <circle cx="398" cy="146" r="64" fill="url(#water)" stroke="#7d939e" stroke-width="2.5"/>
+    <circle cx="398" cy="146" r="52" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="7 6" opacity=".8"/>
+    <circle cx="398" cy="146" r="17" fill="#e8f1f0" stroke="#7d939e" stroke-width="2"/>
+    <rect x="398" y="140" width="66" height="11" rx="4" fill="#41565f" transform="rotate(-24 398 146)"/>
+    <rect x="332" y="140" width="66" height="11" rx="4" fill="#5f707a" transform="rotate(-24 398 146)"/>
+    <circle cx="398" cy="146" r="6" fill="#22313a"/>
+    <path d="M352 196 a64 64 0 0 0 92 0 l-8 14 a52 52 0 0 1-76 0 Z" fill="#b99b6b" opacity=".65"/>
+  </g>
+
+  <!-- 4 REATOR BIOLÓGICO COM AERAÇÃO -->
+  <g>
+    <rect x="492" y="96" width="142" height="116" rx="6" fill="#eef3f6" stroke="#7d939e" stroke-width="2"/>
+    <rect x="498" y="118" width="130" height="88" fill="url(#liquor)"/>
+    <path d="M498 118 q16-7 32 0 t32 0 t32 0 t34 0 v6 H498 Z" fill="#e5d3ae"/>
+    <g fill="#ffffff" opacity=".92">
+      <circle cx="522" cy="188" r="4"/><circle cx="518" cy="168" r="3"/><circle cx="526" cy="148" r="3.5"/>
+      <circle cx="562" cy="192" r="4"/><circle cx="558" cy="170" r="3"/><circle cx="566" cy="150" r="3.5"/><circle cx="560" cy="132" r="2.8"/>
+      <circle cx="602" cy="188" r="4"/><circle cx="598" cy="166" r="3"/><circle cx="606" cy="146" r="3.5"/>
+    </g>
+    <g fill="#41565f"><rect x="510" y="198" width="24" height="7" rx="3"/><rect x="550" y="198" width="24" height="7" rx="3"/><rect x="590" y="198" width="24" height="7" rx="3"/></g>
+    <path d="M563 96 v-18 h44" fill="none" stroke="#5f707a" stroke-width="4"/>
+    <circle cx="622" cy="78" r="15" fill="#e8f1f0" stroke="#41565f" stroke-width="2.5"/>
+    <path d="M622 68 v20 M612 78 h20 M615 71 l14 14 M629 71 l-14 14" stroke="#41565f" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- 5 FILTRO BIOLÓGICO PERCOLADOR -->
+  <g>
+    <path d="M688 212 v-96 q0-14 14-14 h76 q14 0 14 14 v96 Z" fill="#eef3f6" stroke="#7d939e" stroke-width="2"/>
+    <g fill="#a8b8a2">
+      <circle cx="706" cy="150" r="8"/><circle cx="728" cy="142" r="8"/><circle cx="750" cy="150" r="8"/><circle cx="772" cy="142" r="8"/>
+      <circle cx="706" cy="172" r="8"/><circle cx="728" cy="164" r="8"/><circle cx="750" cy="172" r="8"/><circle cx="772" cy="164" r="8"/>
+      <circle cx="717" cy="192" r="8"/><circle cx="739" cy="186" r="8"/><circle cx="761" cy="192" r="8"/>
+    </g>
+    <rect x="688" y="128" width="104" height="7" fill="#7d939e"/>
+    <path d="M740 128 V92" stroke="#41565f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M692 92 h96" stroke="#41565f" stroke-width="6" stroke-linecap="round"/>
+    <g stroke="#7fb0c4" stroke-width="2.4" stroke-linecap="round">
+      <path d="M702 98 v16 M722 98 v16 M758 98 v16 M778 98 v16"/>
+    </g>
+    <g fill="#7fb0c4"><circle cx="702" cy="120" r="2.6"/><circle cx="722" cy="120" r="2.6"/><circle cx="758" cy="120" r="2.6"/><circle cx="778" cy="120" r="2.6"/></g>
+  </g>
+
+  <!-- 6 DECANTADOR SECUNDÁRIO (vista superior) -->
+  <g>
+    <circle cx="892" cy="146" r="64" fill="url(#clear)" stroke="#7d939e" stroke-width="2.5"/>
+    <circle cx="892" cy="146" r="54" fill="none" stroke="#ffffff" stroke-width="4" opacity=".85"/>
+    <circle cx="892" cy="146" r="46" fill="none" stroke="#8fb6c9" stroke-width="2" stroke-dasharray="4 6"/>
+    <circle cx="892" cy="146" r="16" fill="#e8f1f0" stroke="#7d939e" stroke-width="2"/>
+    <rect x="892" y="140" width="66" height="11" rx="4" fill="#41565f" transform="rotate(18 892 146)"/>
+    <rect x="826" y="140" width="66" height="11" rx="4" fill="#5f707a" transform="rotate(18 892 146)"/>
+    <circle cx="892" cy="146" r="6" fill="#22313a"/>
+    <path d="M850 198 a64 64 0 0 0 84 0 l-7 12 a54 54 0 0 1-70 0 Z" fill="#9a7d55" opacity=".55"/>
+  </g>
+
+  <!-- 7 DESINFECÇÃO UV (canal serpentino, vista superior) -->
+  <g>
+    <rect x="988" y="96" width="128" height="116" rx="8" fill="#eef3f6" stroke="#7d939e" stroke-width="2"/>
+    <path d="M996 112 h112 v26 H996 v26 h112 v26 H996" fill="none" stroke="url(#clear)" stroke-width="17"/>
+    <path d="M996 112 h112 v26 H996 v26 h112 v26 H996" fill="none" stroke="#8fb6c9" stroke-width="1.6" stroke-dasharray="5 5"/>
+    <g stroke="#7a5fa8" stroke-width="4" stroke-linecap="round">
+      <path d="M1022 102 v20 M1052 102 v20 M1082 102 v20"/>
+      <path d="M1022 154 v20 M1052 154 v20 M1082 154 v20"/>
+    </g>
+    <g fill="#b79ce0" opacity=".55">
+      <circle cx="1022" cy="112" r="10"/><circle cx="1052" cy="112" r="10"/><circle cx="1082" cy="112" r="10"/>
+      <circle cx="1022" cy="164" r="10"/><circle cx="1052" cy="164" r="10"/><circle cx="1082" cy="164" r="10"/>
+    </g>
+  </g>
+
+  <!-- 8 SAÍDA / CORPO RECEPTOR -->
+  <g>
+    <path d="M1148 150 h44" stroke="#5f707a" stroke-width="13" stroke-linecap="round"/>
+    <path d="M1192 150 q14 4 10 22" fill="none" stroke="#7fb0c4" stroke-width="7" stroke-linecap="round"/>
+    <path d="M1140 196 q22-14 44 0 t44 0 t44 0 v16 h-132 Z" fill="url(#water)"/>
+    <path d="M1152 202 q16-9 32 0 t32 0 t32 0" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+    <g stroke="#57a773" stroke-width="3.4" stroke-linecap="round" fill="none">
+      <path d="M1158 196 q-4-24-12-34 M1168 196 q0-26 6-38 M1258 196 q4-24 12-34 M1248 196 q0-26-6-38"/>
+    </g>
+    <g fill="#57a773"><ellipse cx="1144" cy="160" rx="4" ry="9" transform="rotate(-24 1144 160)"/><ellipse cx="1176" cy="156" rx="4" ry="9" transform="rotate(18 1176 156)"/><ellipse cx="1272" cy="160" rx="4" ry="9" transform="rotate(24 1272 160)"/></g>
+    <path d="M1206 206 q10-7 20 0 q-10 7-20 0 Z M1226 206 l8-5 v10 Z" fill="#2f6f8f"/>
+  </g>
+
+  <!-- setas da linha principal -->
+  <g stroke="#0f766e" stroke-width="3" fill="none">
+    <path d="M132 152 h40" marker-end="url(#arr)"/>
+    <path d="M300 152 h28" marker-end="url(#arr)"/>
+    <path d="M466 152 h20" marker-end="url(#arr)"/>
+    <path d="M638 152 h44" marker-end="url(#arr)"/>
+    <path d="M796 152 h26" marker-end="url(#arr)"/>
+    <path d="M960 152 h22" marker-end="url(#arr)"/>
+    <path d="M1120 152 h24" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- recirculação RAS com bomba -->
+  <path d="M862 214 v44 H580 v-40" fill="none" stroke="#2f6f8f" stroke-width="3" marker-end="url(#arr)"/>
+  <circle cx="720" cy="258" r="14" fill="#ffffff" stroke="#2f6f8f" stroke-width="2.5"/>
+  <path d="M713 266 a9 9 0 1 1 12-11" fill="none" stroke="#2f6f8f" stroke-width="2.4" marker-end="url(#arr)"/>
+  <text x="720" y="290" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6f8f">recirculação (RAS)</text>
+
+  <!-- linha de lodo -->
+  <path d="M398 214 v74 h196" fill="none" stroke="#9a6b3f" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#arrLodo)"/>
+  <path d="M916 214 v74 h-88" fill="none" stroke="#9a6b3f" stroke-width="2.6" marker-end="url(#arrLodo)"/>
+  <!-- adensador -->
+  <g>
+    <circle cx="664" cy="306" r="34" fill="#e9dcc8" stroke="#9a6b3f" stroke-width="2.2"/>
+    <circle cx="664" cy="306" r="12" fill="#ffffff" stroke="#9a6b3f" stroke-width="2"/>
+    <rect x="664" y="302" width="36" height="8" rx="3" fill="#7d5a33" transform="rotate(-20 664 306)"/>
+    <rect x="628" y="302" width="36" height="8" rx="3" fill="#9a6b3f" transform="rotate(-20 664 306)"/>
+  </g>
+  <path d="M702 306 h44" stroke="#9a6b3f" stroke-width="3" marker-end="url(#arrLodo)"/>
+  <!-- desaguamento: prensa de correia -->
+  <g>
+    <rect x="752" y="282" width="118" height="40" rx="8" fill="#eef3f6" stroke="#7d939e" stroke-width="2"/>
+    <g fill="#ffffff" stroke="#41565f" stroke-width="2.2">
+      <circle cx="776" cy="302" r="12"/><circle cx="811" cy="302" r="12"/><circle cx="846" cy="302" r="12"/>
+    </g>
+    <path d="M764 290 h94 M764 314 h94" stroke="#9a6b3f" stroke-width="3"/>
+    <path d="M758 282 q26-14 52 0 q26 12 52 0" fill="none" stroke="#b99b6b" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path d="M874 306 h34" stroke="#9a6b3f" stroke-width="3" marker-end="url(#arrLodo)"/>
+  <!-- torta / caçamba -->
+  <g>
+    <path d="M916 292 h86 l-10 34 h-66 Z" fill="#5f707a"/>
+    <path d="M922 292 q18-18 37-8 q18-12 37 8 Z" fill="#7d5a33"/>
+    <circle cx="940" cy="334" r="8" fill="#22313a"/><circle cx="982" cy="334" r="8" fill="#22313a"/>
+  </g>
+
+  <!-- rótulos -->
+  <g font-family="'Trebuchet MS','Segoe UI',sans-serif" text-anchor="middle">
+    <g font-size="13.5" font-weight="700" fill="#0b4f4a">
+      <text x="76" y="240">Gradeamento</text>
+      <text x="237" y="240">Desarenador</text>
+      <text x="398" y="240">Decantador primário</text>
+      <text x="563" y="240">Reator biológico</text>
+      <text x="740" y="240">Filtro biológico</text>
+      <text x="892" y="240">Decantador secundário</text>
+      <text x="1052" y="240">Desinfecção UV</text>
+      <text x="1206" y="240">Saída</text>
+    </g>
+    <g font-size="11" fill="#5f707a">
+      <text x="76" y="257">sólidos grosseiros</text>
+      <text x="237" y="257">areia e gordura</text>
+      <text x="398" y="257">lodo primário</text>
+      <text x="563" y="257">aeração · OD · MLSS</text>
+      <text x="740" y="257">percolador · polimento</text>
+      <text x="892" y="257">manta · IVL · RAS</text>
+      <text x="1052" y="257">canal de contato</text>
+      <text x="1206" y="257">corpo receptor</text>
+    </g>
+    <text x="664" y="362" font-size="12.5" font-weight="700" fill="#7d5a33">Adensador</text>
+    <text x="811" y="362" font-size="12.5" font-weight="700" fill="#7d5a33">Desaguamento</text>
+    <text x="959" y="362" font-size="12.5" font-weight="700" fill="#7d5a33">Torta · MTR/CDF</text>
+    <text x="430" y="306" font-size="11.5" fill="#9a6b3f">lodo primário</text>
+  </g>
+</svg>
+</section>
+
+<h2>Painel do turno — parâmetros de saída e processo</h2>
+<div class="legend" style="margin:-4px 0 12px;font-size:13px">
+  <span><span class="dot ok"></span>dentro da faixa</span>
+  <span><span class="dot warn"></span>atenção — aproximando do limite</span>
+  <span><span class="dot bad"></span>crítico — agir agora</span>
+  <span><span class="dot grey"></span>sem dado recente</span>
+</div>
+<section class="grid" id="painel"></section>
+
+<h2>Diagnóstico combinado</h2>
+<section class="card"><ul class="alerts" id="diagnostico"></ul></section>
+
+</section>
+
+<section class="tab-panel" id="tab-checklist-operacao" role="tabpanel">
+<h2>Checklist da operação — preenchimento pelo turno</h2>
+<div class="check-head">
+  <div>
+    <div class="pct" id="checkPct">0%</div>
+    <div class="small" id="checkCount">0 de 0 itens concluídos</div>
+  </div>
+  <div class="bar"><i id="checkBar" style="width:0%"></i></div>
+  <button type="button" id="checkReset">Reiniciar checklist</button>
+</div>
+<section class="check-grid check" id="checklist">
+
+  <div class="check-group g-sky">
+    <h3>1 · Entrada e pré-tratamento <span class="n"></span></h3>
+    <label><input type="checkbox" class="chk"><span class="txt">Gradeamento inspecionado e limpo<small>Verificar acúmulo, funcionamento do rastelo e destino do material gradeado</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Caixa de areia e remoção de areia conferidas<small>Nível de areia, raspador/air-lift e caçamba de destinação</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Caixa de gordura / separador de óleo verificado<small>Espessura da camada de gordura e remoção programada</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Vazão de entrada registrada e comparada ao padrão<small>Pico, infiltração de chuva ou despejo anormal merecem ocorrência</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Amostra composta da entrada coletada e refrigerada<small>Amostrador automático conferido: volume, intervalo e temperatura</small></span></label>
+  </div>
+
+  <div class="check-group g-butter">
+    <h3>2 · Tratamento primário <span class="n"></span></h3>
+    <label><input type="checkbox" class="chk"><span class="txt">Manta de lodo do decantador primário medida<small>Altura da manta dentro da faixa; retirada de lodo programada</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Escuma e sobrenadantes removidos<small>Calhas e vertedores livres, sem arraste para o biológico</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Ponte/raspador e bombas de lodo primário operando<small>Ruído, vibração e corrente dos motores sem anomalia</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">pH e temperatura da entrada anotados<small>Desvio brusco pode indicar despejo industrial irregular</small></span></label>
+  </div>
+
+  <div class="check-group g-lav">
+    <h3>3 · Tratamento biológico <span class="n"></span></h3>
+    <label><input type="checkbox" class="chk"><span class="txt">OD dos reatores lido e dentro da faixa (1,5–2,5 mg/L)<small>Sensores limpos/calibrados; setpoint de aeração ajustado à carga</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Sopradores e difusores inspecionados<small>Pressão, vazão de ar, bolha fina uniforme, sem zonas mortas</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Cone de 30 min (sedimentabilidade) realizado<small>Registrar volume sedimentado e aspecto do sobrenadante</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">MLSS/MLVSS do dia lançado e F/M conferida<small>Descarte de lodo (WAS) ajustado para manter SRT alvo</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Espuma, cor e odor do licor misto observados<small>Espuma marrom persistente sugere Nocardia / lodo velho</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Alcalinidade e amônia acompanhadas (nitrificação)<small>Alcalinidade residual acima de 50–80 mg/L CaCO₃</small></span></label>
+  </div>
+
+  <div class="check-group g-mint">
+    <h3>4 · Decantação secundária <span class="n"></span></h3>
+    <label><input type="checkbox" class="chk"><span class="txt">Manta de lodo medida nos decantadores<small>Manta subindo + SST na saída = risco de arraste (bulking)</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Recirculação (RAS) na taxa programada<small>Bombas de RAS e vazão de retorno conferidas</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Clareza do efluente e flocos no vertedor observados<small>Floco disperso, pin-floc ou lodo flutuante registrados</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Calhas, vertedores e raspadores limpos<small>Algas e lodo aderido removidos; nível uniforme</small></span></label>
+  </div>
+
+  <div class="check-group g-rose">
+    <h3>5 · Desinfecção e saída <span class="n"></span></h3>
+    <label><input type="checkbox" class="chk"><span class="txt">Dosagem de cloro / UV conferida<small>Cloro residual dentro da faixa da licença; lâmpadas UV acesas</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Tanque de contato sem curto-circuito ou espuma<small>Tempo de contato e nível operacional normais</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Amostra composta da saída coletada e refrigerada<small>Cadeia de custódia e identificação dos frascos conferidas</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Medidor de vazão de saída e totalizador lidos<small>Valor do turno lançado no diário de operação</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Aspecto final do efluente registrado<small>Cor, turbidez, odor e presença de sólidos visíveis</small></span></label>
+  </div>
+
+  <div class="check-group g-peach">
+    <h3>6 · Linha de lodo <span class="n"></span></h3>
+    <label><input type="checkbox" class="chk"><span class="txt">Adensador operando e sobrenadante retornando<small>Qualidade do retorno sem arraste excessivo de sólidos</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Desidratação (centrífuga/prensa) acompanhada<small>Umidade da torta, captura de sólidos e dose de polímero</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Estoque de polímero e preparo da solução conferidos<small>Concentração, tempo de maturação e nível do tanque</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Pátio de lodo: nível, drenagem e odor verificados<small>Dias até lotar estimados; transporte programado se necessário</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">MTR emitido para cada transporte de lodo<small>Transportador e destinador licenciados; CDF arquivado</small></span></label>
+  </div>
+
+  <div class="check-group g-sky">
+    <h3>7 · Utilidades, químicos e energia <span class="n"></span></h3>
+    <label><input type="checkbox" class="chk"><span class="txt">Estoque de químicos conferido (coagulante, alcalinizante, cloro)<small>Nível dos tanques e autonomia em dias anotados</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Bombas dosadoras calibradas e sem vazamento<small>Vazão de dosagem conferida por proveta/cronômetro</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Consumo de energia do turno registrado<small>kWh do dia lançado para o indicador kWh/m³</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Gerador / nobreak e quadros elétricos verificados<small>Sem alarme ativo; teste periódico em dia</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Água de serviço e ar comprimido disponíveis<small>Pressão adequada para lavagens e instrumentos</small></span></label>
+  </div>
+
+  <div class="check-group g-rose">
+    <h3>8 · Segurança e meio ambiente (NRs) <span class="n"></span></h3>
+    <label><input type="checkbox" class="chk"><span class="txt">EPIs em uso e em bom estado<small>Luvas, botas, óculos e máscara conforme a tarefa (NR-6)</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Espaço confinado: nenhuma entrada sem PET e vigia<small>Detector de gases calibrado e testado (NR-33)</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Bloqueio e etiquetagem em manutenção (LOTO)<small>Energia zero confirmada antes de intervir (NR-10)</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Produtos químicos com FISPQ acessível e contenção íntegra<small>Bacias de contenção sem acúmulo; chuveiro/lava-olhos testado</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Área limpa, sem vazamento ou derramamento<small>Resíduos do turno segregados e destinados (PGRS)</small></span></label>
+  </div>
+
+  <div class="check-group g-mint">
+    <h3>9 · Registros e passagem de turno <span class="n"></span></h3>
+    <label><input type="checkbox" class="chk"><span class="txt">Valores do turno lançados no painel/sistema<small>Vazão, análises rápidas, OD, cone e energia atualizados</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Ocorrências e alarmes registrados no diário<small>Hora, causa provável, ação tomada e pendência gerada</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Resultados de laboratório recebidos e comparados aos limites<small>Não conformidade comunicada conforme licença</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Pendências passadas verbalmente ao próximo turno<small>Equipamento em manutenção, dosagem alterada, amostra aguardando</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Checklist assinado pelo operador do turno<small>Nome, horário e observações finais registrados</small></span></label>
+  </div>
+
+</section>
+
+</section>
+
+<section class="tab-panel" id="tab-lancamento" role="tabpanel">
+<h2>Lançamento do turno</h2>
+<form id="form" onsubmit="return false">
+  <div class="grid">
+    <div><label>Vazão média (m³/dia)</label><input id="vazao" type="number" step="any" value="4200"></div>
+    <div><label>DBO entrada (mg/L)</label><input id="dboIn" type="number" step="any" value="320"></div>
+    <div><label>DBO saída (mg/L)</label><input id="dboOut" type="number" step="any" value="42"></div>
+    <div><label>DQO saída (mg/L)</label><input id="dqoOut" type="number" step="any" value="110"></div>
+    <div><label>SST saída (mg/L)</label><input id="sstOut" type="number" step="any" value="28"></div>
+    <div><label>pH saída</label><input id="phOut" type="number" step="any" value="7.2"></div>
+    <div><label>Óleos e graxas saída (mg/L)</label><input id="ogOut" type="number" step="any" value="14"></div>
+    <div><label>N amoniacal saída (mg/L)</label><input id="nh3Out" type="number" step="any" value="6"></div>
+    <div><label>Fósforo total saída (mg/L)</label><input id="pOut" type="number" step="any" value="2.8"></div>
+    <div><label>OD no reator aeróbio (mg/L)</label><input id="od" type="number" step="any" value="1.8"></div>
+    <div><label>MLSS (mg/L)</label><input id="mlss" type="number" step="any" value="3000"></div>
+    <div><label>MLVSS (mg/L)</label><input id="mlvss" type="number" step="any" value="2300"></div>
+    <div><label>Cone 30 min (mL/L)</label><input id="cone" type="number" step="any" value="420"></div>
+    <div><label>Volume do reator (m³)</label><input id="vol" type="number" step="any" value="1800"></div>
+    <div><label>Recirculação RAS (% da vazão)</label><input id="ras" type="number" step="any" value="80"></div>
+    <div><label>Descarte de lodo (m³/dia)</label><input id="was" type="number" step="any" value="55"></div>
+    <div><label>Sólidos no descarte (mg/L)</label><input id="wasSol" type="number" step="any" value="8000"></div>
+    <div><label>Energia do dia (kWh)</label><input id="energia" type="number" step="any" value="1850"></div>
+  </div>
+
+  <h2>Limites parametrizáveis (configure pela licença da planta)</h2>
+  <div class="grid">
+    <div><label>Tipo de efluente</label>
+      <select id="tipo">
+        <option value="industrial">Industrial — DBO 60 ou 80% (CONAMA 520/2026)</option>
+        <option value="sanitario-pequeno">Sanitário &lt;100 mil EP — DBO 90 ou 70%</option>
+        <option value="sanitario-grande">Sanitário ≥100 mil EP — DBO 60 ou 80%</option>
+      </select></div>
+    <div><label>Limite DBO saída (mg/L)</label><input id="limDbo" type="number" step="any" value="60"></div>
+    <div><label>Limite SST saída (mg/L) — licença</label><input id="limSst" type="number" step="any" value="50"></div>
+    <div><label>Limite óleos e graxas (mg/L)</label><input id="limOg" type="number" step="any" value="20"></div>
+    <div><label>Limite N amoniacal (mg/L)</label><input id="limNh3" type="number" step="any" value="20"></div>
+    <div><label>Limite fósforo total (mg/L)</label><input id="limP" type="number" step="any" value="4"></div>
+    <div><label>Atenção a partir de (% do limite)</label><input id="pctWarn" type="number" step="any" value="70"></div>
+    <div><label>Crítico a partir de (% do limite)</label><input id="pctBad" type="number" step="any" value="90"></div>
+  </div>
+</form>
+
+<h2>Cálculos automáticos</h2>
+<section class="grid" id="calculos"></section>
+
+</section>
+
+<section class="tab-panel" id="tab-graficos" role="tabpanel">
+<h2>Tendências — últimos 14 dias (fictícios, hoje atualiza com o lançamento)</h2>
+<section class="charts">
+  <div class="chart-card">
+    <h3>DBO entrada × saída (mg/L)</h3>
+    <canvas id="chartDbo"></canvas>
+    <div class="legend">
+      <span><i style="background:#b7793f"></i>Entrada</span>
+      <span><i style="background:#1e8a4c"></i>Saída</span>
+      <span><i style="background:#c93a3a"></i>Limite da saída</span>
+    </div>
+  </div>
+  <div class="chart-card">
+    <h3>Eficiência de remoção de DBO (%) e vazão (m³/dia ÷ 100)</h3>
+    <canvas id="chartEf"></canvas>
+    <div class="legend">
+      <span><i style="background:#2f6f8f"></i>Eficiência %</span>
+      <span><i style="background:#8fb6c9"></i>Vazão ÷ 100</span>
+    </div>
+  </div>
+  <div class="chart-card">
+    <h3>IVL (mL/g) e OD do reator (mg/L × 50)</h3>
+    <canvas id="chartIvl"></canvas>
+    <div class="legend">
+      <span><i style="background:#c47b12"></i>IVL</span>
+      <span><i style="background:#2f6f8f"></i>OD × 50</span>
+      <span><i style="background:#c93a3a"></i>IVL 150 (bulking)</span>
+    </div>
+  </div>
+  <div class="chart-card">
+    <h3>SST e óleos e graxas na saída (mg/L)</h3>
+    <canvas id="chartSst"></canvas>
+    <div class="legend">
+      <span><i style="background:#0f766e"></i>SST saída</span>
+      <span><i style="background:#8a6d3b"></i>Óleos e graxas</span>
+    </div>
+  </div>
+</section>
+
+</section>
+
+<section class="tab-panel" id="tab-lodo" role="tabpanel">
+<h2>Módulo de lodo</h2>
+<form id="formLodo" onsubmit="return false">
+  <div class="grid">
+    <div><label>Produção de lodo (kg ST/dia)</label><input id="lodoProd" type="number" step="any" value="780"></div>
+    <div><label>Umidade da torta (%)</label><input id="torta" type="number" step="any" value="80"></div>
+    <div><label>Polímero (kg/t ST seca)</label><input id="polimero" type="number" step="any" value="4.5"></div>
+    <div><label>Estoque no pátio (t úmida)</label><input id="estoque" type="number" step="any" value="26"></div>
+    <div><label>Capacidade do pátio (t)</label><input id="capPatio" type="number" step="any" value="40"></div>
+    <div><label>Custo de destinação (R$/t úmida)</label><input id="custoT" type="number" step="any" value="320"></div>
+  </div>
+</form>
+<section class="grid" id="lodoOut" style="margin-top:12px"></section>
+
+</section>
+
+<section class="tab-panel" id="tab-condicionantes" role="tabpanel">
+<h2>Condicionantes e vencimentos (fictícios)</h2>
+<table>
+  <thead><tr><th>Condicionante</th><th>Prazo</th><th>Faltam</th><th>Status</th><th>Responsável</th></tr></thead>
+  <tbody id="condicionantes"></tbody>
+</table>
+
+<p class="note" style="margin-top:16px"><strong>Limite legal ≠ faixa operacional.</strong> A cor amarela aparece bem antes do limite (padrão: 70%) para dar tempo de agir. Confira sempre os limites na CONAMA 520/2026, na legislação estadual e na licença da planta — a licença pode ser mais restritiva. Sugestões do diagnóstico apoiam a decisão; quem opera é o operador, com o manual da planta.</p>
+</section>
+</main>
+<footer>Protótipo genérico para estudo e portfólio — dados fictícios, sem vínculo com planta real.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>parseFloat($(id).value)||0;
+const fmt=(v,d=1)=>isFinite(v)?v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+
+/* ---------- Logo da empresa (troca local, sem backend) ---------- */
+(function(){
+  const box=$('logoBox'),file=$('logoFile'),img=$('logoImg'),ph=$('logoPlaceholder');
+  function mostrar(src){ img.src=src; img.style.display='block'; ph.style.display='none'; }
+  try{ const salvo=localStorage.getItem('ete-logo'); if(salvo) mostrar(salvo); }catch(e){}
+  box.addEventListener('click',()=>file.click());
+  file.addEventListener('change',()=>{
+    const f=file.files&&file.files[0]; if(!f) return;
+    const leitor=new FileReader();
+    leitor.onload=()=>{ mostrar(leitor.result);
+      try{ localStorage.setItem('ete-logo',leitor.result); }catch(e){} };
+    leitor.readAsDataURL(f);
+  });
+})();
+
+/* ---------- Checklist com progresso ---------- */
+const checks=[...document.querySelectorAll('.chk')];
+function atualizarChecklist(){
+  const feitos=checks.filter(c=>c.checked).length;
+  const pct=checks.length?Math.round(feitos/checks.length*100):0;
+  $('checkPct').textContent=pct+'%';
+  $('checkCount').textContent=feitos+' de '+checks.length+' itens concluídos';
+  $('checkBar').style.width=pct+'%';
+  const badge=$('checkTabBadge'); if(badge) badge.textContent=pct+'%';
+  document.querySelectorAll('.check-group').forEach(g=>{
+    const itens=[...g.querySelectorAll('.chk')];
+    const ok=itens.filter(c=>c.checked).length;
+    const n=g.querySelector('.n'); if(n) n.textContent=ok+'/'+itens.length;
+    itens.forEach(c=>c.closest('label').classList.toggle('done',c.checked));
+  });
+  try{ localStorage.setItem('ete-checklist',JSON.stringify(checks.map(c=>c.checked))); }catch(e){}
+}
+try{
+  const salvo=JSON.parse(localStorage.getItem('ete-checklist')||'[]');
+  checks.forEach((c,i)=>{ if(salvo[i]) c.checked=true; });
+}catch(e){}
+checks.forEach(c=>c.addEventListener('change',atualizarChecklist));
+$('checkReset').addEventListener('click',()=>{ checks.forEach(c=>c.checked=false); atualizarChecklist(); });
+atualizarChecklist();
+
+/* ---------- Indicadores e cálculos ---------- */
+function farolLimite(valor,limite){
+  if(!limite) return 'grey';
+  const pct=valor/limite*100;
+  if(pct>=num('pctBad')) return 'bad';
+  if(pct>=num('pctWarn')) return 'warn';
+  return 'ok';
+}
+const rotulo={ok:'dentro da faixa',warn:'atenção',bad:'crítico',grey:'sem dado'};
+
+function card(titulo,valor,unidade,estado,detalhe,pctBarra){
+  const barra=pctBarra!=null?`<div class="bar"><i style="width:${Math.min(100,Math.max(0,pctBarra))}%;background:${estado==='bad'?'#c93a3a':estado==='warn'?'#b7793f':'#0f766e'}"></i></div>`:'';
+  return `<div class="card"><h3>${titulo}</h3><div class="big">${valor} <span class="small">${unidade}</span></div>
+    <div class="tag ${estado}"><span class="dot ${estado}"></span>${rotulo[estado]}</div>
+    <div class="small">${detalhe}</div>${barra}</div>`;
+}
+
+/* ---------- Gráficos em canvas, sem bibliotecas ---------- */
+const serie={
+  dboIn:[298,315,340,322,305,358,371,330,312,296,318,335,308,320],
+  dboOut:[48,52,61,55,44,58,66,50,46,41,49,53,45,42],
+  vazao:[3950,4020,4310,4180,3990,4520,4680,4240,4100,3980,4150,4360,4080,4200],
+  ivl:[118,124,131,127,119,138,146,135,128,121,126,133,124,140],
+  od:[1.9,1.8,1.6,1.7,2.0,1.5,1.4,1.7,1.9,2.1,1.8,1.7,1.9,1.8],
+  sst:[31,34,38,35,29,40,44,36,32,27,33,37,30,28],
+  og:[16,15,18,17,13,19,21,16,14,12,15,17,13,14]
+};
+function desenharGrafico(canvas,series,limite){
+  const dpr=window.devicePixelRatio||1;
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h) return;
+  canvas.width=w*dpr; canvas.height=h*dpr;
+  const ctx=canvas.getContext('2d'); ctx.scale(dpr,dpr);
+  const pad={l:38,r:10,t:12,b:24};
+  const todos=series.flatMap(s=>s.dados).concat(limite!=null?[limite]:[]);
+  let min=Math.min(...todos),max=Math.max(...todos);
+  const folga=(max-min)*0.12||1; min=Math.max(0,min-folga); max=max+folga;
+  const X=i=>pad.l+(w-pad.l-pad.r)*(i/(series[0].dados.length-1));
+  const Y=v=>h-pad.b-(h-pad.t-pad.b)*((v-min)/(max-min));
+  ctx.font='11px "Segoe UI",sans-serif'; ctx.fillStyle='#5f707a';
+  for(let g=0;g<=4;g++){
+    const v=min+(max-min)*g/4,y=Y(v);
+    ctx.strokeStyle='#e6ecee'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(w-pad.r,y); ctx.stroke();
+    ctx.textAlign='right'; ctx.fillText(fmt(v,0),pad.l-5,y+4);
+  }
+  ctx.textAlign='center';
+  [0,6,13].forEach(i=>ctx.fillText(i===13?'hoje':'-'+(13-i)+'d',X(i),h-7));
+  if(limite!=null){
+    ctx.strokeStyle='#c93a3a'; ctx.lineWidth=1.6; ctx.setLineDash([6,4]);
+    ctx.beginPath(); ctx.moveTo(pad.l,Y(limite)); ctx.lineTo(w-pad.r,Y(limite)); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  series.forEach(s=>{
+    ctx.beginPath();
+    s.dados.forEach((v,i)=>{ i===0?ctx.moveTo(X(i),Y(v)):ctx.lineTo(X(i),Y(v)); });
+    ctx.strokeStyle=s.cor; ctx.lineWidth=2.6; ctx.lineJoin='round'; ctx.lineCap='round'; ctx.stroke();
+    ctx.lineTo(X(s.dados.length-1),h-pad.b); ctx.lineTo(X(0),h-pad.b); ctx.closePath();
+    ctx.fillStyle=s.cor+'26'; ctx.fill();
+    const ult=s.dados[s.dados.length-1];
+    ctx.beginPath(); ctx.arc(X(s.dados.length-1),Y(ult),4,0,Math.PI*2);
+    ctx.fillStyle=s.cor; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=1.6; ctx.stroke();
+  });
+}
+function desenharGraficos(dboIn,dboOut,vazao,ivl,od,sstOut,og,limDbo){
+  const ult=(arr,v)=>arr.slice(0,-1).concat([v]);
+  const ef=serie.dboIn.map((v,i)=>(v-serie.dboOut[i])/v*100);
+  ef[ef.length-1]=dboIn>0?(dboIn-dboOut)/dboIn*100:ef[ef.length-1];
+  desenharGrafico($('chartDbo'),[
+    {dados:ult(serie.dboIn,dboIn),cor:'#b7793f'},
+    {dados:ult(serie.dboOut,dboOut),cor:'#1e8a4c'}
+  ],limDbo);
+  desenharGrafico($('chartEf'),[
+    {dados:ef,cor:'#2f6f8f'},
+    {dados:ult(serie.vazao,vazao).map(v=>v/100),cor:'#8fb6c9'}
+  ],null);
+  desenharGrafico($('chartIvl'),[
+    {dados:ult(serie.ivl,isFinite(ivl)?ivl:serie.ivl[13]),cor:'#c47b12'},
+    {dados:ult(serie.od,od).map(v=>v*50),cor:'#2f6f8f'}
+  ],150);
+  desenharGrafico($('chartSst'),[
+    {dados:ult(serie.sst,sstOut),cor:'#0f766e'},
+    {dados:ult(serie.og,og),cor:'#8a6d3b'}
+  ],null);
+}
+
+function atualizar(){
+  const vazao=num('vazao'),dboIn=num('dboIn'),dboOut=num('dboOut'),sstOut=num('sstOut'),
+        ph=num('phOut'),og=num('ogOut'),nh3=num('nh3Out'),p=num('pOut'),od=num('od'),
+        mlss=num('mlss'),mlvss=num('mlvss'),cone=num('cone'),vol=num('vol'),
+        was=num('was'),wasSol=num('wasSol'),energia=num('energia');
+  const limDbo=num('limDbo'),limSst=num('limSst'),limOg=num('limOg'),limNh3=num('limNh3'),limP=num('limP');
+
+  const remDbo=dboIn>0?(dboIn-dboOut)/dboIn*100:NaN;
+  const cargaIn=vazao*dboIn/1000, cargaOut=vazao*dboOut/1000;
+  const ivl=mlss>0?cone*1000/mlss:NaN;
+  const fm=(vol>0&&mlvss>0)?cargaIn/(mlvss/1000*vol):NaN;
+  const massaSistema=mlss/1000*vol;
+  const massaDescartada=was*wasSol/1000 + vazao*sstOut/1000;
+  const srt=massaDescartada>0?massaSistema/massaDescartada:NaN;
+  const kwhM3=vazao>0?energia/vazao:NaN;
+  const kwhKg=(cargaIn-cargaOut)>0?energia/(cargaIn-cargaOut):NaN;
+  const ep=cargaIn/0.054;
+
+  const estadoPh=(ph>=5&&ph<=9)?((ph>=6.5&&ph<=8.5)?'ok':'warn'):'bad';
+  const estadoOd=(od>=1.5&&od<=2.5)?'ok':((od>=0.8&&od<=3.5)?'warn':'bad');
+  const estadoIvl=(ivl>=80&&ivl<=150)?'ok':((ivl>150&&ivl<=200)||(ivl>=60&&ivl<80)?'warn':'bad');
+
+  $('painel').innerHTML=[
+    card('DBO saída',fmt(dboOut,0),'mg/L',farolLimite(dboOut,limDbo),`Limite ${fmt(limDbo,0)} mg/L · remoção ${fmt(remDbo,1)}%`,dboOut/limDbo*100),
+    card('SST saída',fmt(sstOut,0),'mg/L',farolLimite(sstOut,limSst),`Limite (licença) ${fmt(limSst,0)} mg/L`,sstOut/limSst*100),
+    card('pH saída',fmt(ph,1),'',estadoPh,'Legal 5–9 · operacional 6,5–8,5',null),
+    card('Óleos e graxas',fmt(og,0),'mg/L',farolLimite(og,limOg),`Limite ${fmt(limOg,0)} mg/L (minerais)`,og/limOg*100),
+    card('N amoniacal',fmt(nh3,1),'mg/L',farolLimite(nh3,limNh3),`Limite ${fmt(limNh3,0)} mg/L`,nh3/limNh3*100),
+    card('Fósforo total',fmt(p,1),'mg/L',farolLimite(p,limP),`Limite ${fmt(limP,0)} mg/L`,p/limP*100),
+    card('OD reator',fmt(od,1),'mg/L',estadoOd,'Faixa operacional 1,5–2,5 mg/L',null),
+    card('IVL / SVI',fmt(ivl,0),'mL/g',estadoIvl,'Bom 80–150 · >150 bulking · <70 pin-floc',null),
+  ].join('');
+
+  const diag=[];
+  if(ivl>150&&sstOut>limSst*0.7) diag.push('<strong>Provável bulking:</strong> IVL alto com SST de saída subindo — processo afetado: decantador secundário. Verificar OD, F/M e filamentos na microscopia; avaliar seletor e RAS conforme manual.');
+  if(nh3>limNh3*0.7) diag.push('<strong>Nitrificação sob pressão:</strong> amônia perto do limite — conferir OD, alcalinidade residual (manter &gt;50–80 mg/L CaCO₃), idade do lodo e temperatura.');
+  if(od<0.8) diag.push('<strong>OD baixo no aeróbio:</strong> risco de floco disperso e perda de nitrificação — checar sopradores, difusores e carga de entrada.');
+  if(od>3.5) diag.push('<strong>OD alto demais:</strong> energia desperdiçada e risco de floco quebrado — reduzir aeração/setpoint.');
+  if(ph<5||ph>9) diag.push('<strong>pH fora do limite legal (5–9):</strong> registrar ocorrência, investigar despejo anormal e comunicar conforme licença.');
+  if(og>limOg*0.7) diag.push('<strong>Óleos e graxas perto do limite:</strong> inspecionar caixa de gordura/separador e possíveis despejos industriais.');
+  if(fm>0.5) diag.push('<strong>F/M alta:</strong> lodo jovem, floco disperso — avaliar aumentar MLSS (reduzir descarte) ou reduzir carga.');
+  if(srt<5) diag.push('<strong>Idade do lodo baixa:</strong> nitrificantes podem não se manter — reduzir descarte de lodo.');
+  if(!diag.length) diag.push('Nenhum alerta combinado ativo. Manter rotina de monitoramento e registrar o turno.');
+  $('diagnostico').innerHTML=diag.map(d=>`<li>${d}</li>`).join('');
+
+  $('calculos').innerHTML=[
+    card('Eficiência DBO',fmt(remDbo,1),'%',remDbo>=80?'ok':remDbo>=70?'warn':'bad','Referência industrial: 80% ou 60 mg/L',remDbo),
+    card('Carga DBO entrada',fmt(cargaIn,0),'kg/dia','grey',`Saída: ${fmt(cargaOut,0)} kg/dia · EP ≈ ${fmt(ep,0)} hab.`,null),
+    card('Relação F/M',fmt(fm,2),'kg DBO/kg MLVSS·dia',(fm>=0.05&&fm<=0.5)?'ok':'warn','Prolongada 0,05–0,15 · convencional 0,2–0,5',null),
+    card('Idade do lodo (SRT)',fmt(srt,1),'dias',(srt>=8&&srt<=30)?'ok':'warn','Nitrificar pede SRT maior, sobretudo no frio',null),
+    card('Energia específica',fmt(kwhM3,2),'kWh/m³','grey',`${fmt(kwhKg,2)} kWh/kg DBO removida`,null),
+    card('MLVSS/MLSS',fmt(mlss>0?mlvss/mlss:NaN,2),'',(mlvss/mlss>=0.7&&mlvss/mlss<=0.85)?'ok':'warn','0,7–0,85 típico; caindo = inerte acumulando',null),
+  ].join('');
+
+  const prod=num('lodoProd'),torta=num('torta'),pol=num('polimero'),estoque=num('estoque'),cap=num('capPatio'),custoT=num('custoT');
+  const tortaDia=torta<100?prod/(1-torta/100)/1000:NaN;
+  const diasPatio=tortaDia>0?Math.max(0,(cap-estoque))/tortaDia:NaN;
+  const estadoTorta=torta<=82?'ok':torta<=85?'warn':'bad';
+  const estadoPatio=estoque/cap<0.7?'ok':estoque/cap<0.9?'warn':'bad';
+  $('lodoOut').innerHTML=[
+    card('Torta gerada',fmt(tortaDia,1),'t úmida/dia','grey',`Produção ${fmt(prod,0)} kg ST/dia · ${fmt(vazao>0?prod/vazao:NaN,2)} kg ST/m³ tratado`,null),
+    card('Umidade da torta',fmt(torta,0),'%',estadoTorta,'Típico 75–85%; destino pode exigir menos',torta),
+    card('Polímero',fmt(pol,1),'kg/t ST',(pol>=2&&pol<=6)?'ok':'warn','Otimizar com captura de sólidos e umidade',null),
+    card('Pátio de lodo',fmt(estoque,0),'t',estadoPatio,`Capacidade ${fmt(cap,0)} t · ~${fmt(diasPatio,0)} dias até lotar no ritmo atual`,estoque/cap*100),
+    card('Custo de destinação',fmt(tortaDia*custoT,0),'R$/dia','grey',`${fmt(vazao>0?tortaDia*custoT/vazao:NaN,2)} R$/m³ tratado · MTR/CDF por transporte`,null),
+  ].join('');
+
+  desenharGraficos(dboIn,dboOut,vazao,ivl,od,sstOut,og,limDbo);
+}
+
+const hoje=new Date(); hoje.setHours(0,0,0,0);
+const emDias=n=>{const d=new Date(hoje);d.setDate(d.getDate()+n);return d};
+const condicionantes=[
+  ['Relatório mensal de automonitoramento ao órgão',emDias(9),'Operação'],
+  ['Análise de ecotoxicidade do efluente',emDias(24),'Laboratório'],
+  ['Calibração do medidor de vazão de saída',emDias(41),'Manutenção'],
+  ['CDF do último lote de lodo destinado',emDias(4),'EHS'],
+  ['Renovação da licença de operação (protocolar)',emDias(120),'Responsável técnico'],
+  ['Outorga de lançamento — envio de dados de vazão',emDias(-2),'Operação'],
+];
+$('condicionantes').innerHTML=condicionantes.map(([nome,prazo,resp])=>{
+  const dias=Math.round((prazo-hoje)/86400000);
+  const estado=dias<0?'bad':dias<=30?'warn':'ok';
+  const texto=dias<0?`${-dias} dia(s) vencida`:dias===0?'vence hoje':`${dias} dia(s)`;
+  return `<tr><td>${nome}</td><td>${prazo.toLocaleDateString('pt-BR')}</td><td>${texto}</td>
+    <td><span class="dot ${estado}"></span><span class="tag ${estado}">${dias<0?'vencida':dias<=30?'atenção':'em dia'}</span></td><td>${resp}</td></tr>`;
+}).join('');
+
+$('tipo').addEventListener('change',e=>{
+  const v=e.target.value;
+  if(v==='industrial'){ $('limDbo').value=60; $('limNh3').value=20; $('limP').value=4; }
+  if(v==='sanitario-pequeno'){ $('limDbo').value=90; $('limNh3').value=30; $('limP').value=6; }
+  if(v==='sanitario-grande'){ $('limDbo').value=60; $('limNh3').value=20; $('limP').value=4; }
+  atualizar();
+});
+document.querySelectorAll('input[type="number"]').forEach(i=>i.addEventListener('input',atualizar));
+let redimensionando;
+window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensionando=setTimeout(atualizar,150); });
+
+/* ---------- Navegação por abas ---------- */
+function ativarAba(nome){
+  document.querySelectorAll('.tab-btn').forEach(b=>{
+    const ativa=b.dataset.tab===nome;
+    b.classList.toggle('active',ativa);
+    b.setAttribute('aria-selected',ativa?'true':'false');
+    if(ativa) b.scrollIntoView({block:'nearest',inline:'nearest'});
+  });
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+nome));
+  if(nome==='graficos') atualizar(); /* canvas precisa da aba visível para medir e desenhar */
+}
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>ativarAba(b.dataset.tab)));
+atualizar();
+</script>
+</body>
+</html>
