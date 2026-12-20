@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AquaVida — Protótipo ETE · Painel de Operação (dados fictícios)</title>
+<title>Painel de operação de ETE — demonstração (dados fictícios)</title>
 <style>
   :root{
     --bg:#f3f6f7; --card:#ffffff; --ink:#22313a; --muted:#5f707a; --line:#dde5e8;
@@ -18,7 +18,7 @@
   body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink)}
   header{background:linear-gradient(120deg,#0b4f4a 0%,#0f766e 62%,#14665e 100%);padding:22px 18px;border-bottom:3px solid #d7e8e4}
   .head-wrap{max-width:1150px;margin:0 auto;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-  .logo-box{width:196px;height:84px;flex:0 0 auto;border-radius:14px;background:#ffffff;
+  .logo-box{width:96px;height:84px;flex:0 0 auto;border-radius:14px;background:#ffffff;
     display:flex;align-items:center;justify-content:center;cursor:pointer;padding:8px 12px;
     box-shadow:0 4px 14px #06231f33;transition:transform .15s}
   .logo-box:hover{transform:translateY(-1px)}
@@ -148,7 +148,7 @@
   <div class="head-wrap">
     <div class="logo-box" id="logoBox" title="Clique para trocar pela logo da sua empresa">
       <span id="logoPlaceholder" style="display:block;width:100%;height:100%">
-      <svg viewBox="0 0 220 84" role="img" aria-label="AquaVida — Tratamento de Efluentes">
+      <svg viewBox="8 0 72 84" role="img" aria-label="Logo da empresa">
         <defs>
           <linearGradient id="dropG" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#2a9d8f"/><stop offset="1" stop-color="#0b4f4a"/>
@@ -162,8 +162,6 @@
         </g>
         <path d="M52 26 q12-10 20-8 q-2 12-12 16 q-6 2-10-2 q0-4 2-6 Z" fill="#57a773"/>
         <path d="M52 32 q8-6 16-8" fill="none" stroke="#2f6b45" stroke-width="1.6" stroke-linecap="round"/>
-        <text x="80" y="40" font-family="'Avenir Next','Trebuchet MS','Segoe UI',sans-serif" font-size="27" font-weight="800" fill="#0b4f4a">Aqua<tspan fill="#2a9d8f">Vida</tspan></text>
-        <text x="81" y="60" font-family="'Segoe UI',sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.2" fill="#5f707a">TRATAMENTO DE EFLUENTES</text>
       </svg>
       </span>
       <img id="logoImg" alt="Logo da empresa" style="display:none">
@@ -956,25 +954,25 @@ window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensio
   const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   /* [nome, tag, local,
-      periodicidade externa (dias, 0=não se aplica), última externa há X dias, empresa fictícia, certificado,
+      periodicidade externa (dias, 0=não se aplica), última externa há X dias, empresa externa (exemplo), certificado,
       frequência da verificação do operador (dias), última verificação há X dias, responsável/turno,
       padrão/solução, critério de aceitação] */
   const EXEMPLO=[
-    ['pHmetro de bancada','PH-BAN-01','Bancada',365,140,'MetroLab Calibrações (fictícia)','2026-118',1,0,'Laboratório · turno A','Soluções tampão pH 4, 7 e 10','Desvio ≤ 0,05 pH; slope 95–105%'],
-    ['pHmetro de campo','PH-CAM-01','Processo',365,200,'MetroLab Calibrações (fictícia)','2026-121',1,1,'Operação · turno A','Soluções tampão pH 4, 7 e 10','Desvio ≤ 0,10 pH'],
-    ['Condutivímetro de bancada','COND-01','Bancada',365,90,'MetroLab Calibrações (fictícia)','2026-096',1,0,'Laboratório · turno A','Padrão 1.413 µS/cm','Desvio ≤ 2%'],
-    ['Turbidímetro','TURB-01','Bancada',365,345,'CalibraTech (fictícia)','2025-402',1,2,'Laboratório · turno B','Formazina (padrões 0,1–100 NTU)','Desvio ≤ 5% ou 0,1 NTU'],
-    ['Oxímetro (OD) de campo','OD-01','Processo',365,60,'CalibraTech (fictícia)','2026-077',1,0,'Operação · turno A','Água saturada de ar','Desvio ≤ 0,2 mg/L'],
-    ['Espectrofotômetro UV-Vis','ESP-01','Bancada',365,210,'MetroLab Calibrações (fictícia)','2026-041',7,3,'Laboratório · turno A','Branco e padrão de DQO/N/P','Desvio ≤ 5%'],
-    ['Balança analítica','BAL-01','Bancada',365,150,'MetroLab Calibrações (fictícia)','2026-063',1,0,'Laboratório · turno A','Peso padrão certificado','Desvio ≤ 0,001 g'],
-    ['Estufa de secagem','EST-01','Bancada',365,280,'CalibraTech (fictícia)','2025-318',7,5,'Laboratório · turno B','Termômetro padrão','105 °C ± 2 °C'],
-    ['Medidor de vazão eletromagnético (saída)','FIT-201','Processo',365,340,'CalibraTech (fictícia)','2025-389',30,25,'Manutenção · turno A','Comparativa com totalizador','Desvio ≤ 2%'],
-    ['Sensor de nível ultrassônico','LIT-101','Processo',365,90,'Manutenção externa (fictícia)','2026-031',7,2,'Operação · turno B','Régua / trena no tanque','Desvio ≤ 2 cm'],
-    ['Analisador de cloro residual','CL-201','Processo',180,70,'CalibraTech (fictícia)','2026-140',1,0,'Operação · turno A','Método DPD de bancada','Desvio ≤ 0,1 mg/L'],
-    ['Sonda multiparâmetro','SONDA-01','Processo',365,45,'MetroLab Calibrações (fictícia)','2026-152',1,1,'Operação · turno A','Tampões pH e água saturada de ar','pH ≤ 0,10; OD ≤ 0,2 mg/L'],
-    ['Incubadora de DBO','INC-01','Bancada',365,160,'CalibraTech (fictícia)','2026-025',1,0,'Laboratório · turno A','Termômetro padrão','20 °C ± 1 °C'],
-    ['Bloco digestor de DQO','DIG-01','Bancada',365,160,'CalibraTech (fictícia)','2026-026',30,9,'Laboratório · turno B','Termômetro padrão','150 °C ± 2 °C'],
-    ['Pipetas e micropipetas (conjunto)','PIP-01','Bancada',365,380,'MetroLab Calibrações (fictícia)','2025-063',30,22,'Laboratório · turno A','Verificação gravimétrica','Desvio ≤ 1%']
+    ['pHmetro de bancada','PH-BAN-01','Bancada',365,140,'Laboratório de calibração (exemplo)','2026-118',1,0,'Laboratório · turno A','Soluções tampão pH 4, 7 e 10','Desvio ≤ 0,05 pH; slope 95–105%'],
+    ['pHmetro de campo','PH-CAM-01','Processo',365,200,'Laboratório de calibração (exemplo)','2026-121',1,1,'Operação · turno A','Soluções tampão pH 4, 7 e 10','Desvio ≤ 0,10 pH'],
+    ['Condutivímetro de bancada','COND-01','Bancada',365,90,'Laboratório de calibração (exemplo)','2026-096',1,0,'Laboratório · turno A','Padrão 1.413 µS/cm','Desvio ≤ 2%'],
+    ['Turbidímetro','TURB-01','Bancada',365,345,'Empresa de calibração (exemplo)','2025-402',1,2,'Laboratório · turno B','Formazina (padrões 0,1–100 NTU)','Desvio ≤ 5% ou 0,1 NTU'],
+    ['Oxímetro (OD) de campo','OD-01','Processo',365,60,'Empresa de calibração (exemplo)','2026-077',1,0,'Operação · turno A','Água saturada de ar','Desvio ≤ 0,2 mg/L'],
+    ['Espectrofotômetro UV-Vis','ESP-01','Bancada',365,210,'Laboratório de calibração (exemplo)','2026-041',7,3,'Laboratório · turno A','Branco e padrão de DQO/N/P','Desvio ≤ 5%'],
+    ['Balança analítica','BAL-01','Bancada',365,150,'Laboratório de calibração (exemplo)','2026-063',1,0,'Laboratório · turno A','Peso padrão certificado','Desvio ≤ 0,001 g'],
+    ['Estufa de secagem','EST-01','Bancada',365,280,'Empresa de calibração (exemplo)','2025-318',7,5,'Laboratório · turno B','Termômetro padrão','105 °C ± 2 °C'],
+    ['Medidor de vazão eletromagnético (saída)','FIT-201','Processo',365,340,'Empresa de calibração (exemplo)','2025-389',30,25,'Manutenção · turno A','Comparativa com totalizador','Desvio ≤ 2%'],
+    ['Sensor de nível ultrassônico','LIT-101','Processo',365,90,'Manutenção externa (exemplo)','2026-031',7,2,'Operação · turno B','Régua / trena no tanque','Desvio ≤ 2 cm'],
+    ['Analisador de cloro residual','CL-201','Processo',180,70,'Empresa de calibração (exemplo)','2026-140',1,0,'Operação · turno A','Método DPD de bancada','Desvio ≤ 0,1 mg/L'],
+    ['Sonda multiparâmetro','SONDA-01','Processo',365,45,'Laboratório de calibração (exemplo)','2026-152',1,1,'Operação · turno A','Tampões pH e água saturada de ar','pH ≤ 0,10; OD ≤ 0,2 mg/L'],
+    ['Incubadora de DBO','INC-01','Bancada',365,160,'Empresa de calibração (exemplo)','2026-025',1,0,'Laboratório · turno A','Termômetro padrão','20 °C ± 1 °C'],
+    ['Bloco digestor de DQO','DIG-01','Bancada',365,160,'Empresa de calibração (exemplo)','2026-026',30,9,'Laboratório · turno B','Termômetro padrão','150 °C ± 2 °C'],
+    ['Pipetas e micropipetas (conjunto)','PIP-01','Bancada',365,380,'Laboratório de calibração (exemplo)','2025-063',30,22,'Laboratório · turno A','Verificação gravimétrica','Desvio ≤ 1%']
   ];
   const PERIODOS_EXT=[[0,'Não se aplica'],[180,'Semestral (180 dias)'],[365,'Anual (365 dias)'],[730,'Bienal (730 dias)']];
   const FREQ_VER=[[1,'Diária'],[7,'Semanal'],[30,'Mensal'],[90,'Trimestral'],[180,'Semestral']];
