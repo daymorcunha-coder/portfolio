@@ -178,8 +178,6 @@
   <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="painel-turno">Painel do turno</button>
   <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="checklist-operacao">Checklist da operação <span class="badge" id="checkTabBadge">0%</span></button>
   <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="lancamento">Lançamento e parâmetros</button>
-  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="graficos">Gráficos</button>
-  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="lodo">Lodo</button>
   <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="condicionantes">Condicionantes</button>
   <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="calibracoes">Calibrações e verificações <span class="badge" id="calTabBadge">–</span></button>
 </nav>
@@ -561,12 +559,22 @@
   </div>
 </form>
 
+<h2>Módulo de lodo</h2>
+<form id="formLodo" onsubmit="return false">
+  <div class="grid">
+    <div><label>Produção de lodo (kg ST/dia)</label><input id="lodoProd" type="number" step="any" value="780"></div>
+    <div><label>Umidade da torta (%)</label><input id="torta" type="number" step="any" value="80"></div>
+    <div><label>Polímero (kg/t ST seca)</label><input id="polimero" type="number" step="any" value="4.5"></div>
+    <div><label>Estoque no pátio (t úmida)</label><input id="estoque" type="number" step="any" value="26"></div>
+    <div><label>Capacidade do pátio (t)</label><input id="capPatio" type="number" step="any" value="40"></div>
+    <div><label>Custo de destinação (R$/t úmida)</label><input id="custoT" type="number" step="any" value="320"></div>
+  </div>
+</form>
+<section class="grid" id="lodoOut" style="margin-top:12px"></section>
+
 <h2>Cálculos automáticos</h2>
 <section class="grid" id="calculos"></section>
 
-</section>
-
-<section class="tab-panel" id="tab-graficos" role="tabpanel">
 <h2>Tendências — últimos 14 dias (fictícios, hoje atualiza com o lançamento)</h2>
 <section class="charts">
   <div class="chart-card">
@@ -603,25 +611,12 @@
       <span><i style="background:#8a6d3b"></i>Óleos e graxas</span>
     </div>
   </div>
-</section>
 
 </section>
 
-<section class="tab-panel" id="tab-lodo" role="tabpanel">
-<h2>Módulo de lodo</h2>
-<form id="formLodo" onsubmit="return false">
-  <div class="grid">
-    <div><label>Produção de lodo (kg ST/dia)</label><input id="lodoProd" type="number" step="any" value="780"></div>
-    <div><label>Umidade da torta (%)</label><input id="torta" type="number" step="any" value="80"></div>
-    <div><label>Polímero (kg/t ST seca)</label><input id="polimero" type="number" step="any" value="4.5"></div>
-    <div><label>Estoque no pátio (t úmida)</label><input id="estoque" type="number" step="any" value="26"></div>
-    <div><label>Capacidade do pátio (t)</label><input id="capPatio" type="number" step="any" value="40"></div>
-    <div><label>Custo de destinação (R$/t úmida)</label><input id="custoT" type="number" step="any" value="320"></div>
-  </div>
-</form>
-<section class="grid" id="lodoOut" style="margin-top:12px"></section>
 
 </section>
+
 
 <section class="tab-panel" id="tab-condicionantes" role="tabpanel">
 <h2>Condicionantes e vencimentos (fictícios)</h2>
@@ -1257,7 +1252,7 @@ function ativarAba(nome){
     if(ativa) b.scrollIntoView({block:'nearest',inline:'nearest'});
   });
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+nome));
-  if(nome==='graficos') atualizar(); /* canvas precisa da aba visível para medir e desenhar */
+  if(nome==='lancamento') atualizar(); /* canvas precisa da aba visível para medir e desenhar */
 }
 document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>ativarAba(b.dataset.tab)));
 atualizar();
