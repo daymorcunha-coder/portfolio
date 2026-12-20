@@ -135,6 +135,12 @@
   .cal-wrap input.num{width:92px;min-width:92px}
   .cal-sub{font-size:12px;color:var(--muted);margin-top:3px}
   h3.cal-titulo{font-size:17px;color:var(--primary-d);margin:26px 0 6px;font-family:var(--font-title)}
+  .cal-wrap table.ext{min-width:1240px}
+  .cal-wrap table.verif{min-width:1280px}
+  .cal-dias{white-space:nowrap;padding-top:8px;font-weight:650}
+  .feita-hoje{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px;font-weight:700;color:var(--primary-d)}
+  .feita-hoje input[type="checkbox"]{width:19px;height:19px;flex:0 0 auto;accent-color:var(--primary);cursor:pointer}
+  .cal-wrap input.hora-input{min-width:150px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -492,8 +498,18 @@
     <label><input type="checkbox" class="chk"><span class="txt">Área limpa, sem vazamento ou derramamento<small>Resíduos do turno segregados e destinados (PGRS)</small></span></label>
   </div>
 
+  <div class="check-group g-butter">
+    <h3>9 · Verificações de bancada <span class="n"></span></h3>
+    <label><input type="checkbox" class="chk"><span class="txt">Verificação do pHmetro de bancada feita<small>Com soluções tampão pH 4, 7 e 10; desvio dentro do critério</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Verificação do condutivímetro feita<small>Com padrão de 1.413 µS/cm; desvio dentro do critério</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Verificação do turbidímetro feita<small>Com formazina; cubeta limpa e sem bolhas</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Verificação do oxímetro (OD) feita<small>Com água saturada de ar; membrana/sensor conferidos</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Verificação da balança analítica feita<small>Com peso padrão certificado; prato limpo e nivelado</small></span></label>
+    <label><input type="checkbox" class="chk"><span class="txt">Verificação do cloro residual feita<small>Comparativa com o método DPD de bancada</small></span></label>
+  </div>
+
   <div class="check-group g-mint">
-    <h3>9 · Registros e passagem de turno <span class="n"></span></h3>
+    <h3>10 · Registros e passagem de turno <span class="n"></span></h3>
     <label><input type="checkbox" class="chk"><span class="txt">Valores do turno lançados no painel/sistema<small>Vazão, análises rápidas, OD, cone e energia atualizados</small></span></label>
     <label><input type="checkbox" class="chk"><span class="txt">Ocorrências e alarmes registrados no diário<small>Hora, causa provável, ação tomada e pendência gerada</small></span></label>
     <label><input type="checkbox" class="chk"><span class="txt">Resultados de laboratório recebidos e comparados aos limites<small>Não conformidade comunicada conforme licença</small></span></label>
@@ -622,7 +638,7 @@
 
 <section class="tab-panel" id="tab-calibracoes" role="tabpanel">
 <h2>Calibrações e verificações de equipamentos</h2>
-<p class="note"><strong>Lista editável.</strong> Os equipamentos abaixo são exemplos típicos de medição de processo e de bancada de uma ETE, com tags, empresas, certificados e datas fictícios. Adapte a lista aos equipamentos reais da sua planta: edite qualquer campo direto na tabela, adicione ou exclua equipamentos e registre a calibração externa ou a verificação do operador quando forem realizadas. As alterações ficam salvas neste aparelho.</p>
+<p class="note"><strong>Lista editável.</strong> Os equipamentos abaixo são exemplos típicos de medição de processo e de bancada de uma ETE, com tags, empresas, certificados e datas fictícios. Adapte a lista aos equipamentos reais da sua planta: a calibração externa e as verificações do operador ficam em tabelas separadas: edite qualquer campo direto nas tabelas, adicione ou exclua equipamentos e registre cada controle quando for realizado. As alterações ficam salvas neste aparelho.</p>
 
 <section class="grid cal-resumo" aria-label="Resumo das calibrações">
   <div class="card"><h3>Total de equipamentos</h3><div class="big" id="calTotal">–</div><div class="small">na lista de controle</div></div>
@@ -638,21 +654,30 @@
   <span class="small">Verde: em dia · Amarelo: vence em até 30 dias (verificação diária/semanal: vence hoje) · Vermelho: vencido · Cinza: sem data ou não se aplica.</span>
 </div>
 
+<h3 class="cal-titulo">Calibração externa — registro por empresa / laboratório</h3>
+<p class="small" style="max-width:980px;line-height:1.55">Última calibração feita por empresa externa, certificado, próxima data calculada e situação: em dia, próximo de mandar para calibração (vence em até 30 dias) ou vencido, com os dias restantes ou de atraso.</p>
 <div class="cal-wrap">
-<table class="ampla">
-  <thead>
-    <tr>
-      <th rowspan="2">Equipamento</th><th rowspan="2">Tag / código</th><th rowspan="2">Local</th>
-      <th class="grupo" colspan="6">Calibração externa (empresa / laboratório)</th>
-      <th class="grupo ver" colspan="7">Verificação do operador</th>
-      <th rowspan="2">Ações</th>
-    </tr>
-    <tr>
-      <th>Empresa / laboratório</th><th>Certificado nº</th><th>Última</th><th>Periodicidade</th><th>Próxima</th><th>Status</th>
-      <th>Frequência</th><th>Última</th><th>Próxima</th><th>Responsável / turno</th><th>Padrão / solução usada</th><th>Critério de aceitação</th><th>Status</th>
-    </tr>
-  </thead>
-  <tbody id="calCorpo"></tbody>
+<table class="ext">
+  <thead><tr>
+    <th>Equipamento</th><th>Tag / código</th><th>Local</th>
+    <th>Empresa externa</th><th>Certificado nº</th><th>Última calibração</th><th>Periodicidade</th>
+    <th>Próxima calibração</th><th>Dias restantes / atraso</th><th>Status</th><th>Ações</th>
+  </tr></thead>
+  <tbody id="calExtCorpo"></tbody>
+</table>
+</div>
+
+<h3 class="cal-titulo">Verificações do operador — rotina diária, semanal e mensal</h3>
+<p class="small" style="max-width:980px;line-height:1.55">Verificações feitas pela equipe com o padrão de referência de cada equipamento. Marque “feita hoje” quando o operador concluir a verificação do dia e registre a hora e quem fez; a próxima data e o status se atualizam na hora.</p>
+<div class="cal-wrap">
+<table class="verif">
+  <thead><tr>
+    <th>Equipamento</th><th>Tag / código</th><th>Frequência</th>
+    <th>Padrão de referência</th><th>Critério de aceitação</th>
+    <th>Última verificação</th><th>Próxima verificação</th><th>Responsável / turno</th>
+    <th>Verificação de hoje</th><th>Status</th>
+  </tr></thead>
+  <tbody id="verCorpo"></tbody>
 </table>
 </div>
 
@@ -725,10 +750,10 @@ function atualizarChecklist(){
     const n=g.querySelector('.n'); if(n) n.textContent=ok+'/'+itens.length;
     itens.forEach(c=>c.closest('label').classList.toggle('done',c.checked));
   });
-  try{ localStorage.setItem('ete-checklist',JSON.stringify(checks.map(c=>c.checked))); }catch(e){}
+  try{ localStorage.setItem('ete-checklist-v2',JSON.stringify(checks.map(c=>c.checked))); }catch(e){}
 }
 try{
-  const salvo=JSON.parse(localStorage.getItem('ete-checklist')||'[]');
+  const salvo=JSON.parse(localStorage.getItem('ete-checklist-v2')||'[]');
   checks.forEach((c,i)=>{ if(salvo[i]) c.checked=true; });
 }catch(e){}
 checks.forEach(c=>c.addEventListener('change',atualizarChecklist));
@@ -924,7 +949,7 @@ window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensio
 
 /* ---------- Calibrações, verificações e comparativas (editável, salvo no aparelho) ---------- */
 (function(){
-  const CHAVE='ete-calibracoes-v2', CHAVE_COMP='ete-comparativas-v1';
+  const CHAVE='ete-calibracoes-v3', CHAVE_COMP='ete-comparativas-v2';
   const hoje=new Date(); hoje.setHours(0,0,0,0);
   const iso=d=>{ const x=new Date(d); x.setMinutes(x.getMinutes()-x.getTimezoneOffset()); return x.toISOString().slice(0,10); };
   const diasAtras=n=>{ const d=new Date(hoje); d.setDate(d.getDate()-n); return iso(d); };
@@ -938,29 +963,18 @@ window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensio
     ['pHmetro de bancada','PH-BAN-01','Bancada',365,140,'MetroLab Calibrações (fictícia)','2026-118',1,0,'Laboratório · turno A','Soluções tampão pH 4, 7 e 10','Desvio ≤ 0,05 pH; slope 95–105%'],
     ['pHmetro de campo','PH-CAM-01','Processo',365,200,'MetroLab Calibrações (fictícia)','2026-121',1,1,'Operação · turno A','Soluções tampão pH 4, 7 e 10','Desvio ≤ 0,10 pH'],
     ['Condutivímetro de bancada','COND-01','Bancada',365,90,'MetroLab Calibrações (fictícia)','2026-096',1,0,'Laboratório · turno A','Padrão 1.413 µS/cm','Desvio ≤ 2%'],
-    ['Turbidímetro','TURB-01','Bancada',365,330,'CalibraTech (fictícia)','2025-402',1,2,'Laboratório · turno B','Formazina (padrões 0,1–100 NTU)','Desvio ≤ 5% ou 0,1 NTU'],
+    ['Turbidímetro','TURB-01','Bancada',365,345,'CalibraTech (fictícia)','2025-402',1,2,'Laboratório · turno B','Formazina (padrões 0,1–100 NTU)','Desvio ≤ 5% ou 0,1 NTU'],
     ['Oxímetro (OD) de campo','OD-01','Processo',365,60,'CalibraTech (fictícia)','2026-077',1,0,'Operação · turno A','Água saturada de ar','Desvio ≤ 0,2 mg/L'],
     ['Espectrofotômetro UV-Vis','ESP-01','Bancada',365,210,'MetroLab Calibrações (fictícia)','2026-041',7,3,'Laboratório · turno A','Branco e padrão de DQO/N/P','Desvio ≤ 5%'],
     ['Balança analítica','BAL-01','Bancada',365,150,'MetroLab Calibrações (fictícia)','2026-063',1,0,'Laboratório · turno A','Peso padrão certificado','Desvio ≤ 0,001 g'],
     ['Estufa de secagem','EST-01','Bancada',365,280,'CalibraTech (fictícia)','2025-318',7,5,'Laboratório · turno B','Termômetro padrão','105 °C ± 2 °C'],
-    ['Mufla','MUF-01','Bancada',365,400,'CalibraTech (fictícia)','2025-104',30,12,'Laboratório · turno A','Termopar padrão','550 °C ± 10 °C'],
-    ['Centrífuga','CEN-01','Bancada',365,120,'Manutenção externa (fictícia)','2026-052',30,20,'Laboratório · turno B','Tacômetro / temporizador','Rotação ± 5%'],
-    ['Autoclave','AUT-01','Bancada',365,300,'CalibraTech (fictícia)','2025-366',7,4,'Laboratório · turno A','Indicador biológico','121 °C; indicador negativo'],
-    ['Medidor de vazão eletromagnético (entrada)','FIT-101','Processo',365,180,'CalibraTech (fictícia)','2026-077',30,10,'Manutenção · turno A','Comparativa com totalizador','Desvio ≤ 2%'],
     ['Medidor de vazão eletromagnético (saída)','FIT-201','Processo',365,340,'CalibraTech (fictícia)','2025-389',30,25,'Manutenção · turno A','Comparativa com totalizador','Desvio ≤ 2%'],
     ['Sensor de nível ultrassônico','LIT-101','Processo',365,90,'Manutenção externa (fictícia)','2026-031',7,2,'Operação · turno B','Régua / trena no tanque','Desvio ≤ 2 cm'],
-    ['Transmissor de pressão','PIT-101','Processo',365,90,'MetroLab Calibrações (fictícia)','2026-088',30,15,'Manutenção · turno A','Manômetro padrão','Desvio ≤ 1% do fundo de escala'],
     ['Analisador de cloro residual','CL-201','Processo',180,70,'CalibraTech (fictícia)','2026-140',1,0,'Operação · turno A','Método DPD de bancada','Desvio ≤ 0,1 mg/L'],
     ['Sonda multiparâmetro','SONDA-01','Processo',365,45,'MetroLab Calibrações (fictícia)','2026-152',1,1,'Operação · turno A','Tampões pH e água saturada de ar','pH ≤ 0,10; OD ≤ 0,2 mg/L'],
-    ['Termômetro padrão','TERM-01','Bancada',730,500,'MetroLab Calibrações (fictícia)','2025-012',30,8,'Laboratório · turno A','Gelo fundente (0 °C)','Desvio ≤ 0,2 °C'],
-    ['Cronômetro','CRON-01','Bancada',365,80,'MetroLab Calibrações (fictícia)','2026-070',30,18,'Laboratório · turno B','Cronômetro de referência','Desvio ≤ 1 s em 30 min'],
-    ['Pipetas e micropipetas (conjunto)','PIP-01','Bancada',365,200,'MetroLab Calibrações (fictícia)','2026-063',30,22,'Laboratório · turno A','Verificação gravimétrica','Desvio ≤ 1%'],
-    ['Vidraria volumétrica (balões e provetas)','VID-01','Bancada',0,null,'—','—',180,null,'Laboratório · turno A','Pesagem de água destilada','Dentro da tolerância da classe'],
-    ['Sensor de sólidos suspensos (reator)','SST-101','Processo',180,100,'CalibraTech (fictícia)','2026-101',7,6,'Operação · turno B','Análise gravimétrica de bancada','Desvio ≤ 10%'],
     ['Incubadora de DBO','INC-01','Bancada',365,160,'CalibraTech (fictícia)','2026-025',1,0,'Laboratório · turno A','Termômetro padrão','20 °C ± 1 °C'],
     ['Bloco digestor de DQO','DIG-01','Bancada',365,160,'CalibraTech (fictícia)','2026-026',30,9,'Laboratório · turno B','Termômetro padrão','150 °C ± 2 °C'],
-    ['Destilador de água','DEST-01','Bancada',0,null,'—','—',7,3,'Laboratório · turno A','Condutividade da água destilada','≤ 5 µS/cm'],
-    ['Deionizador','DEIO-01','Bancada',0,null,'—','—',7,9,'Laboratório · turno B','Condutividade da água deionizada','≤ 1 µS/cm; trocar resina se subir']
+    ['Pipetas e micropipetas (conjunto)','PIP-01','Bancada',365,380,'MetroLab Calibrações (fictícia)','2025-063',30,22,'Laboratório · turno A','Verificação gravimétrica','Desvio ≤ 1%']
   ];
   const PERIODOS_EXT=[[0,'Não se aplica'],[180,'Semestral (180 dias)'],[365,'Anual (365 dias)'],[730,'Bienal (730 dias)']];
   const FREQ_VER=[[1,'Diária'],[7,'Semanal'],[30,'Mensal'],[90,'Trimestral'],[180,'Semestral']];
@@ -970,7 +984,7 @@ window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensio
       nome,tag,local,empresa,cert,
       extPeriodo, extUltima:extAtras==null?'':diasAtras(extAtras),
       verFreq, verUltima:verAtras==null?'':diasAtras(verAtras),
-      resp, padrao:padraoSol, criterio}));
+      resp, padrao:padraoSol, criterio, verHora:'', verFeitaPor:''}));
   }
   let itens;
   try{
@@ -992,15 +1006,15 @@ window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensio
     const p=proximaData(ultima,periodo);
     if(!p) return {classe:'grey',rotulo:'sem data'};
     const dias=Math.round((p-hoje)/86400000);
-    if(dias<0) return {classe:'bad',rotulo:'vencido há '+(-dias)+' dia(s)',proxima:p};
-    if(dias===0) return {classe:'warn',rotulo:'vence hoje',proxima:p};
-    if(dias<=alertaAmarelo) return {classe:'warn',rotulo:'vence em '+dias+' dia(s)',proxima:p};
-    return {classe:'ok',rotulo:'em dia',proxima:p};
+    if(dias<0) return {classe:'bad',rotulo:'vencido há '+(-dias)+' dia(s)',proxima:p,dias};
+    if(dias===0) return {classe:'warn',rotulo:'vence hoje',proxima:p,dias};
+    if(dias<=alertaAmarelo) return {classe:'warn',rotulo:'vence em '+dias+' dia(s)',proxima:p,dias};
+    return {classe:'ok',rotulo:'em dia',proxima:p,dias};
   }
   const ORDEM={bad:3,warn:2,grey:1,ok:0};
   function statusGeral(item){
     const ext=statusPrazo(item.extUltima,item.extPeriodo,30);
-    const ver=statusPrazo(item.verUltima,item.verFreq,item.verFreq<=7?0:30);
+    const ver=statusPrazo(item.verUltima,item.verFreq,item.verFreq<=7?0:item.verFreq<=30?7:30);
     const aplicaveis=[ext,ver].filter(st=>st.rotulo!=='não se aplica');
     if(!aplicaveis.length) return 'grey';
     return aplicaveis.sort((a,b)=>ORDEM[b.classe]-ORDEM[a.classe])[0].classe;
@@ -1010,34 +1024,50 @@ window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensio
   const celStatus=st=>`<td class="cal-status"><span class="dot ${st.classe}"></span><span class="tag ${st.classe==='grey'?'':st.classe}">${st.rotulo}</span></td>`;
   const celProxima=st=>`<td class="cal-proxima">${st.proxima?st.proxima.toLocaleDateString('pt-BR'):'—'}</td>`;
 
+  function statusExt(item){
+    const st=statusPrazo(item.extUltima,item.extPeriodo,30);
+    if(st.classe==='warn'&&st.dias>0) st.rotulo='próximo de mandar p/ calibração';
+    return st;
+  }
+  const celDias=st=>`<td class="cal-dias">${st.dias==null?'—':st.dias<0?'atraso de '+(-st.dias)+' dia(s)':st.dias===0?'vence hoje':'faltam '+st.dias+' dia(s)'}</td>`;
+
   function render(){
-    const corpo=$('calCorpo');
-    corpo.innerHTML=!itens.length
-      ? '<tr><td colspan="17" class="cal-vazio">Nenhum equipamento na lista. Clique em “Adicionar equipamento” para começar.</td></tr>'
-      : itens.map((item,i)=>{
-          const ext=statusPrazo(item.extUltima,item.extPeriodo,30);
-          const ver=statusPrazo(item.verUltima,item.verFreq,item.verFreq<=7?0:30);
+    const vazioExt='<tr><td colspan="11" class="cal-vazio">Nenhum equipamento na lista. Clique em “Adicionar equipamento” para começar.</td></tr>';
+    const vazioVer='<tr><td colspan="10" class="cal-vazio">Nenhum equipamento na lista.</td></tr>';
+    $('calExtCorpo').innerHTML=!itens.length?vazioExt:itens.map((item,i)=>{
+          const ext=statusExt(item);
           return `<tr data-i="${i}">
             <td><input type="text" data-campo="nome" value="${esc(item.nome)}" aria-label="Nome do equipamento"></td>
             <td><input type="text" class="tag-input" data-campo="tag" value="${esc(item.tag)}" aria-label="Tag ou código"></td>
             <td><select data-campo="local" aria-label="Local">${opcoes(['Bancada','Processo'],item.local)}</select></td>
-            <td><input type="text" data-campo="empresa" value="${esc(item.empresa)}" aria-label="Empresa ou laboratório de calibração externa"></td>
+            <td><input type="text" data-campo="empresa" value="${esc(item.empresa)}" aria-label="Empresa externa de calibração"></td>
             <td><input type="text" class="tag-input" data-campo="cert" value="${esc(item.cert)}" aria-label="Número do certificado"></td>
             <td><input type="date" data-campo="extUltima" value="${esc(item.extUltima)}" aria-label="Data da última calibração externa"></td>
             <td><select data-campo="extPeriodo" aria-label="Periodicidade da calibração externa">${opcoesNum(PERIODOS_EXT,item.extPeriodo)}</select></td>
-            ${celProxima(ext)}${celStatus(ext)}
+            ${celProxima(ext)}${celDias(ext)}${celStatus(ext)}
+            <td>
+              <button type="button" class="cal-btn" data-acao="calibrar" title="Registrar calibração externa realizada hoje">✓ Calibração hoje</button>
+              <button type="button" class="cal-btn excluir" data-acao="excluir" title="Excluir equipamento da lista">Excluir</button>
+            </td>
+          </tr>`;
+        }).join('');
+    $('verCorpo').innerHTML=!itens.length?vazioVer:itens.map((item,i)=>{
+          const ver=statusPrazo(item.verUltima,item.verFreq,item.verFreq<=7?0:item.verFreq<=30?7:30);
+          const feitaHoje=item.verUltima===iso(hoje);
+          return `<tr data-i="${i}">
+            <td><input type="text" data-campo="nome" value="${esc(item.nome)}" aria-label="Nome do equipamento"></td>
+            <td><input type="text" class="tag-input" data-campo="tag" value="${esc(item.tag)}" aria-label="Tag ou código"></td>
             <td><select data-campo="verFreq" aria-label="Frequência da verificação do operador">${opcoesNum(FREQ_VER,item.verFreq)}</select></td>
+            <td><input type="text" class="obs-input" data-campo="padrao" value="${esc(item.padrao)}" aria-label="Padrão de referência"></td>
+            <td><input type="text" class="obs-input" data-campo="criterio" value="${esc(item.criterio)}" aria-label="Critério de aceitação"></td>
             <td><input type="date" data-campo="verUltima" value="${esc(item.verUltima)}" aria-label="Data da última verificação do operador"></td>
             ${celProxima(ver)}
             <td><input type="text" data-campo="resp" value="${esc(item.resp)}" aria-label="Responsável ou turno"></td>
-            <td><input type="text" class="obs-input" data-campo="padrao" value="${esc(item.padrao)}" aria-label="Padrão ou solução usada"></td>
-            <td><input type="text" class="obs-input" data-campo="criterio" value="${esc(item.criterio)}" aria-label="Critério de aceitação"></td>
-            ${celStatus(ver)}
             <td>
-              <button type="button" class="cal-btn" data-acao="verificar" title="Registrar verificação do operador realizada hoje">✓ Verificação hoje</button>
-              <button type="button" class="cal-btn" data-acao="calibrar" title="Registrar calibração externa realizada hoje">✓ Calibração externa hoje</button>
-              <button type="button" class="cal-btn excluir" data-acao="excluir" title="Excluir equipamento da lista">Excluir</button>
+              <label class="feita-hoje"><input type="checkbox" data-acao="feita-hoje"${feitaHoje?' checked':''}> Feita hoje</label>
+              <input type="text" class="hora-input" data-campo="verRegistro" value="${esc([item.verHora,item.verFeitaPor].filter(Boolean).join(' · '))}" placeholder="hora · quem fez" aria-label="Hora e responsável pela verificação de hoje">
             </td>
+            ${celStatus(ver)}
           </tr>`;
         }).join('');
     const cont={ok:0,warn:0,bad:0,grey:0};
@@ -1050,28 +1080,48 @@ window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensio
     const badge=$('calTabBadge');
     if(badge) badge.textContent=cont.bad?cont.bad+' vencido(s)':cont.warn?cont.warn+' vencendo':'em dia';
   }
-  $('calCorpo').addEventListener('change',e=>{
+  function aoMudarCampo(e){
+    const i=parseInt(e.target.closest('tr').dataset.i,10);
+    if(e.target.dataset&&e.target.dataset.acao==='feita-hoje'){
+      if(e.target.checked){
+        itens[i].verUltima=iso(new Date());
+        const agora=new Date();
+        itens[i].verHora=String(agora.getHours()).padStart(2,'0')+':'+String(agora.getMinutes()).padStart(2,'0');
+        if(!itens[i].verFeitaPor) itens[i].verFeitaPor=itens[i].resp||'';
+      }else{
+        itens[i].verUltima=diasAtras(Math.max(1,parseInt(itens[i].verFreq,10)||1));
+        itens[i].verHora=''; itens[i].verFeitaPor='';
+      }
+      salvar(); render(); return;
+    }
     const campo=e.target.dataset&&e.target.dataset.campo;
     if(!campo) return;
-    const i=parseInt(e.target.closest('tr').dataset.i,10);
-    itens[i][campo]=(campo==='extPeriodo'||campo==='verFreq')?parseInt(e.target.value,10):e.target.value;
+    if(campo==='verRegistro'){
+      const partes=String(e.target.value).split('·').map(s=>s.trim());
+      itens[i].verHora=partes[0]||''; itens[i].verFeitaPor=partes.slice(1).join(' · ');
+    }else{
+      itens[i][campo]=(campo==='extPeriodo'||campo==='verFreq')?parseInt(e.target.value,10):e.target.value;
+    }
     salvar(); render();
-  });
-  $('calCorpo').addEventListener('click',e=>{
+  }
+  function aoClicarAcao(e){
     const acao=e.target.dataset&&e.target.dataset.acao;
-    if(!acao) return;
+    if(!acao||acao==='feita-hoje') return;
     const i=parseInt(e.target.closest('tr').dataset.i,10);
-    if(acao==='verificar'){ itens[i].verUltima=iso(new Date()); salvar(); render(); }
     if(acao==='calibrar'){ itens[i].extUltima=iso(new Date()); salvar(); render(); }
-    if(acao==='excluir'&&confirm('Excluir "'+(itens[i].nome||'equipamento')+'" da lista de calibrações?')){
+    if(acao==='excluir'&&confirm('Excluir "'+(itens[i].nome||'equipamento')+'" da lista de calibrações e verificações?')){
       itens.splice(i,1); salvar(); render();
     }
+  }
+  ['calExtCorpo','verCorpo'].forEach(id=>{
+    $(id).addEventListener('change',aoMudarCampo);
+    $(id).addEventListener('click',aoClicarAcao);
   });
   $('calAdicionar').addEventListener('click',()=>{
     itens.push({nome:'Novo equipamento',tag:'TAG-00',local:'Bancada',empresa:'',cert:'',
-      extPeriodo:365,extUltima:'',verFreq:30,verUltima:'',resp:'',padrao:'',criterio:''});
+      extPeriodo:365,extUltima:'',verFreq:30,verUltima:'',resp:'',padrao:'',criterio:'',verHora:'',verFeitaPor:''});
     salvar(); render();
-    const linhas=$('calCorpo').querySelectorAll('tr');
+    const linhas=$('calExtCorpo').querySelectorAll('tr');
     const ultimaLinha=linhas[linhas.length-1];
     if(ultimaLinha){ ultimaLinha.scrollIntoView({block:'center'});
       const campo=ultimaLinha.querySelector('input[data-campo="nome"]');
