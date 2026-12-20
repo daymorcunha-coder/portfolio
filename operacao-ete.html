@@ -241,9 +241,9 @@
 <body>
 <header>
   <div class="head-wrap">
-    <div class="logo-box" id="logoBox" title="Clique para trocar pela logo da sua empresa">
+    <div class="logo-box" id="logoBox" title="Símbolo genérico da demonstração">
       <span id="logoPlaceholder" style="display:block;width:100%;height:100%">
-      <svg viewBox="8 0 72 84" role="img" aria-label="Logo da empresa">
+      <svg viewBox="8 0 72 84" role="img" aria-label="Símbolo genérico da demonstração">
         <defs>
           <linearGradient id="dropG" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#2a9d8f"/><stop offset="1" stop-color="#0b4f4a"/>
@@ -259,12 +259,11 @@
         <path d="M52 32 q8-6 16-8" fill="none" stroke="#2f6b45" stroke-width="1.6" stroke-linecap="round"/>
       </svg>
       </span>
-      <img id="logoImg" alt="Logo da empresa" style="display:none">
+      <img id="logoImg" alt="Símbolo genérico da demonstração" style="display:none">
     </div>
-    <input type="file" id="logoFile" accept="image/*" style="display:none">
     <div class="head-text">
       <h1>ETE — <span class="accent">painel de operação</span></h1>
-      <p>Lance os valores do turno e acompanhe indicadores, cálculos, processo afetado e apoio à decisão. Limites configuráveis conforme a licença da planta.</p>
+      <p>Lance os valores do turno e acompanhe indicadores, cálculos, processo afetado e apoio à decisão. Demonstração de portfólio com dados fictícios, sem oferta comercial.</p>
     </div>
   </div>
 </header>
@@ -729,7 +728,7 @@
 
 <section class="tab-panel" id="tab-calibracoes" role="tabpanel">
 <h2>Calibrações e verificações de equipamentos</h2>
-<p class="note"><strong>Lista editável.</strong> Os equipamentos abaixo são exemplos típicos de medição de processo e de bancada de uma ETE, com tags, empresas, certificados e datas fictícios. Adapte a lista aos equipamentos reais da sua planta: a calibração externa e as verificações do operador ficam em tabelas separadas: edite qualquer campo direto nas tabelas, adicione ou exclua equipamentos e registre cada controle quando for realizado. As alterações ficam salvas neste aparelho.</p>
+<p class="note"><strong>Lista editável.</strong> Os equipamentos abaixo são exemplos típicos de medição de processo e de bancada de uma ETE, com tags, empresas, certificados e datas fictícios. Na demonstração, a calibração externa e as verificações do operador ficam em tabelas separadas: edite qualquer campo direto nas tabelas, adicione ou exclua equipamentos e registre cada controle quando for realizado. As alterações ficam salvas neste aparelho.</p>
 
 <section class="grid cal-resumo" aria-label="Resumo das calibrações">
   <div class="card"><h3>Total de equipamentos</h3><div class="big" id="calTotal">–</div><div class="small">na lista de controle</div></div>
@@ -811,20 +810,6 @@ const $=id=>document.getElementById(id);
 const num=id=>parseFloat($(id).value)||0;
 const fmt=(v,d=1)=>isFinite(v)?v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 
-/* ---------- Logo da empresa (troca local, sem backend) ---------- */
-(function(){
-  const box=$('logoBox'),file=$('logoFile'),img=$('logoImg'),ph=$('logoPlaceholder');
-  function mostrar(src){ img.src=src; img.style.display='block'; ph.style.display='none'; }
-  try{ const salvo=localStorage.getItem('ete-logo'); if(salvo) mostrar(salvo); }catch(e){}
-  box.addEventListener('click',()=>file.click());
-  file.addEventListener('change',()=>{
-    const f=file.files&&file.files[0]; if(!f) return;
-    const leitor=new FileReader();
-    leitor.onload=()=>{ mostrar(leitor.result);
-      try{ localStorage.setItem('ete-logo',leitor.result); }catch(e){} };
-    leitor.readAsDataURL(f);
-  });
-})();
 
 /* ---------- Checklist com progresso ---------- */
 const checks=[...document.querySelectorAll('.chk')];
