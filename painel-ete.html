@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel de operação de ETE — Dayane Cunha</title>
-<meta name="description" content="Demonstração de painel de apoio à operação de estação de tratamento de efluentes, com dados fictícios: status por cor, cálculos de processo, checklist do turno, gráficos, lodo e condicionantes.">
+<meta name="description" content="Demonstração de painel de apoio à operação de estação de tratamento de efluentes, com dados fictícios: status por cor, cálculos de processo, checklist do turno, gráficos, lodo, condicionantes e calibrações de equipamentos.">
 <style>
 :root{--ink:#17323a;--muted:#4c6470;--teal:#0b6e5d;--steel:#2f6f8f;--bg:#f4f8f7;--card:#fff;--line:#d7e6e1}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
@@ -30,7 +30,7 @@ footer{color:var(--muted);font-size:.92rem;margin-top:28px}
 <h1>Painel de operação de ETE</h1>
 <p><span class="badge">Dados fictícios · empresa inventada</span></p>
 <p class="lead">Um painel de apoio à operação de uma estação de tratamento de efluentes. O operador lança os valores medidos no turno e a aplicação devolve, na hora, o status de cada parâmetro por cor, os cálculos do processo e um diagnóstico combinado indicando qual etapa está sob pressão e o que conferir primeiro.</p>
-<p>A ideia é tirar da cabeça e da planilha solta aquilo que a operação repete todo turno: comparar com o limite, calcular eficiência e carga, acompanhar o lodo e não deixar vencer nenhuma obrigação da licença.</p>
+<p>A ideia é tirar da cabeça e da planilha solta aquilo que a operação repete todo turno: comparar com o limite, calcular eficiência e carga, acompanhar o lodo, não deixar vencer nenhuma obrigação da licença e manter calibrações e verificações dos equipamentos em dia.</p>
 <a class="btn" href="operacao-ete.html">Abrir a demonstração</a>
 
 <section>
@@ -41,7 +41,8 @@ footer{color:var(--muted);font-size:.92rem;margin-top:28px}
 <li><strong>Checklist da operação</strong> por etapa do processo, com progresso do turno e marcações salvas no aparelho.</li>
 <li><strong>Gráficos de tendência</strong> de 14 dias, com o ponto de hoje atualizado pelo lançamento.</li>
 <li><strong>Módulo de lodo</strong>: torta gerada, umidade, polímero, dias até o pátio lotar e custo de destinação.</li>
-<li><strong>Condicionantes</strong> da licença com prazos e status de vencimento.</li>
+<li><strong>Condicionantes</strong> da licença com prazos e status de vencimento. Manter as condicionantes em dia traz benefícios práticos: prazos previsíveis, evidência organizada para apresentar ao órgão ambiental, operação tranquila e menos risco de não conformidade, autuação e até interdição por prazo perdido.</li>
+<li><strong>Calibrações e verificações</strong> dos equipamentos de medição de processo e de bancada — pHmetros, condutivímetro, turbidímetro, oxímetro, espectrofotômetro, balança, medidores de vazão e nível, sonda multiparâmetro e outros — em lista editável, para cada planta adaptar aos seus instrumentos: data da última calibração por empresa externa, certificado e próxima data; as verificações que os operadores fazem, com a frequência de cada uma — diária nos que precisam —, última e próxima verificação; e as análises comparativas processo × bancada, com o desvio calculado e a faixa de aceitação.</li>
 <li><strong>Limites parametrizáveis</strong> por planta, com seletor de efluente sanitário ou industrial pré-carregando a referência da CONAMA 520/2026.</li>
 </ul>
 </section>
@@ -54,6 +55,7 @@ footer{color:var(--muted);font-size:.92rem;margin-top:28px}
 <li>Volte ao <strong>Painel do turno</strong> e veja as cores e o diagnóstico mudarem na hora.</li>
 <li>Preencha o <strong>Checklist da operação</strong> marcando os itens conferidos; o progresso aparece também no botão da aba.</li>
 <li>Olhe os <strong>Gráficos</strong>, o módulo de <strong>Lodo</strong> e as <strong>Condicionantes</strong> com seus prazos.</li>
+<li>Na aba <strong>Calibrações e verificações</strong>, edite um equipamento, registre a verificação do operador ou a calibração externa feita hoje e veja próximas datas e status mudarem; nas comparativas processo × bancada, altere um valor e observe o desvio e a ação sugerida.</li>
 <li>Por fim, ajuste os <strong>limites</strong> na aba de lançamento, inclusive os percentuais de atenção e crítico, e observe o painel reagir.</li>
 </ol>
 </section>
