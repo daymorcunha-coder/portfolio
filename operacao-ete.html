@@ -165,7 +165,6 @@
     table.ext td:nth-child(5)::before{content:"Certificado nº"}table.ext td:nth-child(6)::before{content:"Última calibração"}
     table.ext td:nth-child(7)::before{content:"Periodicidade"}table.ext td:nth-child(8)::before{content:"Próxima calibração"}
     table.ext td:nth-child(9)::before{content:"Dias restantes / atraso"}table.ext td:nth-child(10)::before{content:"Status"}
-    table.ext td:nth-child(11)::before{content:"Ações"}
     table.verif td:nth-child(1)::before{content:"Equipamento"}table.verif td:nth-child(2)::before{content:"Tag / código"}
     table.verif td:nth-child(3)::before{content:"Frequência"}table.verif td:nth-child(4)::before{content:"Padrão de referência"}
     table.verif td:nth-child(5)::before{content:"Critério de aceitação"}table.verif td:nth-child(6)::before{content:"Última verificação"}
@@ -208,10 +207,10 @@
   .cal-btn{white-space:normal;width:100%;margin:0 0 6px;padding:7px 8px;font-size:12px;line-height:1.25;overflow-wrap:break-word}
   .feita-hoje{flex-wrap:wrap;white-space:normal}
   /* Larguras proporcionais: cada tabela inteira dentro da tela */
-  table.ext th:nth-child(1){width:14%}table.ext th:nth-child(2){width:7%}table.ext th:nth-child(3){width:8%}
-  table.ext th:nth-child(4){width:10.5%}table.ext th:nth-child(5){width:8%}table.ext th:nth-child(6){width:9.5%}
-  table.ext th:nth-child(7){width:9.5%}table.ext th:nth-child(8){width:8.5%}table.ext th:nth-child(9){width:7.5%}
-  table.ext th:nth-child(10){width:8%}table.ext th:nth-child(11){width:9.5%}
+  table.ext th:nth-child(1){width:15%}table.ext th:nth-child(2){width:7.5%}table.ext th:nth-child(3){width:8.5%}
+  table.ext th:nth-child(4){width:12%}table.ext th:nth-child(5){width:8.5%}table.ext th:nth-child(6){width:10%}
+  table.ext th:nth-child(7){width:9%}table.ext th:nth-child(8){width:9%}table.ext th:nth-child(9){width:9.5%}
+  table.ext th:nth-child(10){width:11%}
   table.verif th:nth-child(1){width:13%}table.verif th:nth-child(2){width:7%}table.verif th:nth-child(3){width:8.5%}
   table.verif th:nth-child(4){width:14%}table.verif th:nth-child(5){width:12%}table.verif th:nth-child(6){width:9.5%}
   table.verif th:nth-child(7){width:8.5%}table.verif th:nth-child(8){width:10.5%}table.verif th:nth-child(9){width:9%}
@@ -740,7 +739,7 @@
   <thead><tr>
     <th>Equipamento</th><th>Tag / código</th><th>Local</th>
     <th>Empresa externa</th><th>Certificado nº</th><th>Última calibração</th><th>Periodicidade</th>
-    <th>Próxima calibração</th><th>Dias restantes / atraso</th><th>Status</th><th>Ações</th>
+    <th>Próxima calibração</th><th>Dias restantes / atraso</th><th>Status</th>
   </tr></thead>
   <tbody id="calExtCorpo"></tbody>
 </table>
@@ -1111,7 +1110,7 @@ window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensio
   const celDias=st=>`<td class="cal-dias">${st.dias==null?'—':st.dias<0?'atraso de '+(-st.dias)+' dia(s)':st.dias===0?'vence hoje':'faltam '+st.dias+' dia(s)'}</td>`;
 
   function render(){
-    const vazioExt='<tr><td colspan="11" class="cal-vazio">Nenhum equipamento na lista. Clique em “Adicionar equipamento” para começar.</td></tr>';
+    const vazioExt='<tr><td colspan="10" class="cal-vazio">Nenhum equipamento na lista. Clique em “Adicionar equipamento” para começar.</td></tr>';
     const vazioVer='<tr><td colspan="10" class="cal-vazio">Nenhum equipamento na lista.</td></tr>';
     $('calExtCorpo').innerHTML=!itens.length?vazioExt:itens.map((item,i)=>{
           const ext=statusExt(item);
@@ -1124,10 +1123,6 @@ window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensio
             <td><input type="date" data-campo="extUltima" value="${esc(item.extUltima)}" aria-label="Data da última calibração externa"></td>
             <td><select data-campo="extPeriodo" aria-label="Periodicidade da calibração externa">${opcoesNum(PERIODOS_EXT,item.extPeriodo)}</select></td>
             ${celProxima(ext)}${celDias(ext)}${celStatus(ext)}
-            <td>
-              <button type="button" class="cal-btn" data-acao="calibrar" title="Registrar calibração externa realizada hoje">✓ Calibração hoje</button>
-              <button type="button" class="cal-btn excluir" data-acao="excluir" title="Excluir equipamento da lista">Excluir</button>
-            </td>
           </tr>`;
         }).join('');
     $('verCorpo').innerHTML=!itens.length?vazioVer:itens.map((item,i)=>{
@@ -1183,18 +1178,8 @@ window.addEventListener('resize',()=>{ clearTimeout(redimensionando); redimensio
     }
     salvar(); render();
   }
-  function aoClicarAcao(e){
-    const acao=e.target.dataset&&e.target.dataset.acao;
-    if(!acao||acao==='feita-hoje') return;
-    const i=parseInt(e.target.closest('tr').dataset.i,10);
-    if(acao==='calibrar'){ itens[i].extUltima=iso(new Date()); salvar(); render(); }
-    if(acao==='excluir'&&confirm('Excluir "'+(itens[i].nome||'equipamento')+'" da lista de calibrações e verificações?')){
-      itens.splice(i,1); salvar(); render();
-    }
-  }
   ['calExtCorpo','verCorpo'].forEach(id=>{
     $(id).addEventListener('change',aoMudarCampo);
-    $(id).addEventListener('click',aoClicarAcao);
   });
   $('calAdicionar').addEventListener('click',()=>{
     itens.push({nome:'Novo equipamento',tag:'TAG-00',local:'Bancada',empresa:'',cert:'',
