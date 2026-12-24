@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Dashboard EHS de demonstração — Dayane Cunha</title>
+<title>Dashboard de KPIs EHS — versão melhorada para aprovação</title>
 <meta name="description" content="Dashboard EHS interativo de portfólio com dados fictícios: KPIs de água, efluentes, resíduos, emissões, conformidade e segurança.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -214,10 +214,77 @@
     .filters,.series-toggles{display:none}
     .panel,.kpi,.alert,.step,.tool{box-shadow:none}
   }
+
+  /* ---------- Responsivo celular/PC (revisão 23/12/2026) ---------- */
+  html{-webkit-text-size-adjust:100%}
+  body{overflow-x:hidden}
+  img,svg{max-width:100%}
+  .topnav{max-width:1180px;margin:14px auto 0;padding:0 18px;font-family:system-ui,sans-serif}
+  .topnav a{color:var(--teal);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+  button,select{min-height:48px}
+  .series-toggles button{min-height:48px;padding:10px 16px}
+  .kpi-grid,.pbi-grid,.alerts,.steps,.tool-split{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pbi-grid,.alerts,.tool-split{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .kpi,.pbi-card,.alert,.step,.tool,.panel,.grafana{min-width:0}
+  .kpi-value,.kpi-meta,.kpi-label,.alert p,.step p,.tool p{overflow-wrap:break-word}
+  .status{white-space:normal;text-align:left}
+  .chart-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:6px}
+  .chart-scroll svg.chart{min-width:640px}
+  .pbi-card .chart-scroll svg.chart{min-width:460px}
+  .scroll-hint{display:none;font-size:.82rem;color:var(--muted);margin-top:6px}
+  .grafana .scroll-hint{color:var(--grafana-muted)}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  @media (max-width:1100px){.scroll-hint{display:block}}
+  @media (max-width:900px){
+    .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    /* Tabelas viram cartões: sem corte nem rolagem horizontal */
+    .table-wrap{overflow:visible}
+    table,thead,tbody,tr,td{display:block;width:100%}
+    thead{position:absolute;left:-9999px;top:-9999px}
+    tbody tr{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;background:var(--surface-2)}
+    td{border:none;padding:6px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+    td::before{content:attr(data-label);font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:3px;flex:1 1 110px}
+    td:first-child{display:block}
+    td:first-child::before{display:none}
+    td .val{text-align:right;flex:2 1 160px;overflow-wrap:anywhere}
+    caption{display:block}
+  }
+  @media (max-width:680px){
+    .wrap{padding:12px 12px 44px}
+    .topnav{padding:0 12px}
+    header.top{padding:20px 18px}
+    .top-row{flex-direction:column}
+    .demo-badge{align-self:flex-start}
+    .author{flex-direction:column;gap:4px}
+    .filters{padding:14px;flex-direction:column;align-items:stretch}
+    .field{min-width:0;flex:1 1 auto;max-width:none;width:100%}
+    .filter-note{flex:1 1 auto}
+    .pbi-grid,.alerts,.tool-split{grid-template-columns:minmax(0,1fr)}
+    .panel,.grafana{padding:14px}
+    .sec-head h2{font-size:1.18rem}
+    .grafana-head{flex-direction:column;align-items:stretch}
+    .series-toggles button{flex:1 1 auto;justify-content:center}
+    .alert{padding:14px}
+  }
+  @media (max-width:520px){
+    .kpi-grid{grid-template-columns:minmax(0,1fr)}
+    .kpi{padding:15px 16px 13px}
+    .kpi-value{font-size:1.65rem}
+    .kpi-label{font-size:.8rem}
+    .kpi-foot{flex-direction:row;align-items:flex-end}
+    .steps{grid-template-columns:minmax(0,1fr)}
+    td{flex-direction:column;gap:2px}
+    td::before{flex:none}
+    td .val{text-align:left;flex:none}
+    .chart-scroll svg.chart{min-width:600px}
+    .pbi-card .chart-scroll svg.chart{min-width:440px}
+  }
 </style>
 </head>
 <body>
-<nav style="max-width:1180px;margin:14px auto 0;padding:0 18px;font-family:system-ui,sans-serif"><a href="index.html" style="color:var(--teal,#0b6e5d);font-weight:700;text-decoration:none">← Voltar ao portfólio de Dayane Cunha</a></nav>
+<nav class="topnav"><a href="index.html">← Prévia local — não publicada</a></nav>
 <div class="wrap">
 
   <header class="top">
@@ -225,7 +292,7 @@
       <div>
         <p class="eyebrow">Portfólio · EHS e meio ambiente industrial</p>
         <h1>Dashboard EHS de demonstração</h1>
-        <p class="sub">Como eu uniria água, efluentes e resíduos, conformidade legal e dados em um só painel: acompanhamento operacional em tempo quase real e visão gerencial mensal para decidir onde agir.</p>
+        <p class="sub">Painel técnico de indicadores de água, efluentes, resíduos, emissões, conformidade legal e segurança: acompanhamento operacional em tempo quase real, leitura gerencial mensal e controle de obrigações com evidência.</p>
       </div>
       <span class="demo-badge">Dados fictícios e anonimizados</span>
     </div>
@@ -285,6 +352,7 @@
       <div class="chart-scroll">
         <svg class="chart" id="grafana-chart" viewBox="0 0 760 320" role="img" aria-label="Gráfico de séries temporais do efluente tratado nas últimas 48 horas"></svg>
       </div>
+      <p class="scroll-hint">Deslize para o lado para ver o gráfico inteiro.</p>
       <p class="chart-summary" id="grafana-summary" aria-live="polite"></p>
     </div>
   </section>
@@ -299,7 +367,7 @@
         <div class="pbi-card">
           <h3>Intensidade de água</h3>
           <p class="hint">m³ de água por tonelada produzida — menor é melhor. Tracejado: meta do ano.</p>
-          <svg class="chart" id="pbi-agua" viewBox="0 0 520 260" role="img" aria-label="Gráfico de tendência mensal da intensidade de água"></svg>
+          <div class="chart-scroll"><svg class="chart" id="pbi-agua" viewBox="0 0 520 260" role="img" aria-label="Gráfico de tendência mensal da intensidade de água"></svg></div><p class="scroll-hint">Deslize para o lado para ver o gráfico inteiro.</p>
           <div class="legend">
             <span><span class="sw" style="background:#1d6fb8"></span>Intensidade de água</span>
             <span><span class="sw" style="background:#b3261e"></span>Meta</span>
@@ -308,7 +376,7 @@
         <div class="pbi-card">
           <h3>Resíduos e reciclagem</h3>
           <p class="hint">Barras: resíduos gerados (t). Linha: percentual reciclado ou reaproveitado.</p>
-          <svg class="chart" id="pbi-residuos" viewBox="0 0 520 260" role="img" aria-label="Gráfico mensal de resíduos gerados e percentual de reciclagem"></svg>
+          <div class="chart-scroll"><svg class="chart" id="pbi-residuos" viewBox="0 0 520 260" role="img" aria-label="Gráfico mensal de resíduos gerados e percentual de reciclagem"></svg></div><p class="scroll-hint">Deslize para o lado para ver o gráfico inteiro.</p>
           <div class="legend">
             <span><span class="sw bar" style="background:#0b6e5d"></span>Resíduos (t)</span>
             <span><span class="sw" style="background:#d97706"></span>% reciclado</span>
@@ -342,17 +410,53 @@
     </div>
   </section>
 
+
+  <section aria-labelledby="h-conama520">
+    <div class="sec-head">
+      <h2 id="h-conama520">Efluentes industriais — referência CONAMA 520/2026</h2>
+      <p>Resolução CONAMA nº 520/2026, publicada em 17/12/2026, revogou a CONAMA 430/2011 e alterou a CONAMA 357/2005. Para efluente industrial, a referência de lançamento inclui DBO, nitrogênio amoniacal e fósforo total por concentração ou remoção mínima de carga; COT pode substituir DBO mediante estudo de correlação aprovado pelo órgão ambiental.</p>
+    </div>
+    <div class="panel table-wrap">
+      <table>
+        <caption>Parâmetros de controle operacional derivados da CONAMA 520/2026. Valores de medição abaixo são fictícios; limites citados são referência normativa geral e devem ser conferidos com a licença e o órgão ambiental competente.</caption>
+        <thead><tr><th scope="col">Parâmetro</th><th scope="col">Referência industrial</th><th scope="col">Valor fictício do mês</th><th scope="col">Remoção fictícia</th><th scope="col">Leitura técnica</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td><span class="obrig">DBO</span><span class="detalhe">Demanda bioquímica de oxigênio</span></td><td data-label="Referência"><span class="val">≤ 60 mg/L ou ≥ 80% remoção</span></td><td data-label="Valor"><span class="val mono">48 mg/L</span></td><td data-label="Remoção"><span class="val mono">84%</span></td><td data-label="Leitura"><span class="val">Margem operacional positiva; acompanhar carga, não só concentração.</span></td><td data-label="Status"><span class="val"><span class="status ok">Dentro da referência</span></span></td></tr>
+          <tr><td><span class="obrig">COT</span><span class="detalhe">Carbono orgânico total, alternativa operacional à DBO com correlação aprovada</span></td><td data-label="Referência"><span class="val">≤ 50 mg/L ou ≥ 80% remoção</span></td><td data-label="Valor"><span class="val mono">39 mg/L</span></td><td data-label="Remoção"><span class="val mono">82%</span></td><td data-label="Leitura"><span class="val">Resposta analítica mais rápida que DBO de 5 dias para controle de processo.</span></td><td data-label="Status"><span class="val"><span class="status ok">Dentro da referência</span></span></td></tr>
+          <tr><td><span class="obrig">Nitrogênio amoniacal</span><span class="detalhe">Controle de nitrificação e toxicidade</span></td><td data-label="Referência"><span class="val">≤ 20 mg/L ou ≥ 80% remoção</span></td><td data-label="Valor"><span class="val mono">16,8 mg/L</span></td><td data-label="Remoção"><span class="val mono">78%</span></td><td data-label="Leitura"><span class="val">Concentração atende; remoção próxima do limiar exige atenção a oxigênio dissolvido e idade do lodo.</span></td><td data-label="Status"><span class="val"><span class="status warn">Atenção</span></span></td></tr>
+          <tr><td><span class="obrig">Fósforo total</span><span class="detalhe">Controle de eutrofização do corpo receptor</span></td><td data-label="Referência"><span class="val">≤ 4 mg/L ou ≥ 80% remoção</span></td><td data-label="Valor"><span class="val mono">3,6 mg/L</span></td><td data-label="Remoção"><span class="val mono">81%</span></td><td data-label="Leitura"><span class="val">Margem estreita; dosagem química e purga de lodo entram no plano de ação.</span></td><td data-label="Status"><span class="val"><span class="status warn">Margem estreita</span></span></td></tr>
+          <tr><td><span class="obrig">pH, temperatura, sedimentáveis e vazão</span><span class="detalhe">Condições gerais de lançamento</span></td><td data-label="Referência"><span class="val">pH 5–9; &lt;40 °C; sedimentáveis ≤1 mL/L; vazão ≤1,5× média diária</span></td><td data-label="Valor"><span class="val mono">pH 7,3; 28 °C; 0,4 mL/L; 1,18×</span></td><td data-label="Remoção"><span class="val">—</span></td><td data-label="Leitura"><span class="val">Séries contínuas no Grafana detectam excursão antes do laudo mensal.</span></td><td data-label="Status"><span class="val"><span class="status ok">Dentro da referência</span></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-leading">
+    <div class="sec-head">
+      <h2 id="h-leading">Indicadores atuais de gestão EHS</h2>
+      <p>Equilíbrio entre indicadores de resultado e indicadores antecedentes: TRIR/LTIFR medem dano já ocorrido; quase-acidentes, verificação de controles críticos, fechamento de ações e treinamentos indicam risco antes do evento.</p>
+    </div>
+    <div class="kpi-grid">
+      <article class="kpi"><div class="kpi-top"><span class="kpi-label">Segurança · TRIR</span></div><p class="kpi-value mono">0,82<small>/200 mil h</small></p><p class="kpi-meta">Meta fictícia: ≤ 1,00 · contagem absoluta exibida junto à taxa</p><div class="kpi-foot"><span class="delta good">▼ 0,18 no período</span></div></article>
+      <article class="kpi"><div class="kpi-top"><span class="kpi-label">Segurança · LTIFR</span></div><p class="kpi-value mono">1,9<small>/1 milhão h</small></p><p class="kpi-meta">Acidentes com afastamento por milhão de horas trabalhadas</p><div class="kpi-foot"><span class="delta good">▼ 0,4 no período</span></div></article>
+      <article class="kpi"><div class="kpi-top"><span class="kpi-label">Antecedente · quase-acidentes</span></div><p class="kpi-value mono">14,6<small>/100 trab./mês</small></p><p class="kpi-meta">Alta inicial indica cultura de reporte; queda exige investigação de subnotificação</p><div class="kpi-foot"><span class="delta good">▲ 2,1 no período</span></div></article>
+      <article class="kpi"><div class="kpi-top"><span class="kpi-label">Controles críticos verificados</span></div><p class="kpi-value mono">96<small>%</small></p><p class="kpi-meta">Permissões, isolamentos, proteções e planos de içamento eficazes, não apenas assinados</p><div class="kpi-foot"><span class="delta warn">Meta: 100%</span></div></article>
+      <article class="kpi"><div class="kpi-top"><span class="kpi-label">GEE · Escopos 1 e 2</span></div><p class="kpi-value mono">1.284<small>tCO₂e/ano</small></p><p class="kpi-meta">Intensidade fictícia: 0,42 tCO₂e/t · fatores e fronteira sob controle de mudança</p><div class="kpi-foot"><span class="delta good">▼ 2,3% no período</span></div></article>
+      <article class="kpi"><div class="kpi-top"><span class="kpi-label">NR-1 · GRO/PGR psicossocial</span></div><p class="kpi-value mono">88<small>% ações</small></p><p class="kpi-meta">Ações do plano em dia; fatores organizacionais avaliados sem diagnóstico individual</p><div class="kpi-foot"><span class="delta warn">4 ações vencendo</span></div></article>
+    </div>
+  </section>
+
   <section aria-labelledby="h-alertas">
     <div class="sec-head">
       <h2 id="h-alertas">Alertas e ações recomendadas</h2>
-      <p>O painel não só mostra número: ele aponta o desvio e a próxima ação, com dono e prazo.</p>
+      <p>Leitura de desvio, causa provável, ação, responsável e prazo associados a cada alerta.</p>
     </div>
     <div class="alerts" id="alerts"></div>
   </section>
 
   <section aria-labelledby="h-como">
     <div class="sec-head">
-      <h2 id="h-como">Como eu construiria isso na prática</h2>
+      <h2 id="h-como">Arquitetura de dados e rotina de controle</h2>
       <p>Do dado bruto ao painel confiável, sem depender de planilha manual refeita todo mês.</p>
     </div>
     <div class="steps">
@@ -388,12 +492,18 @@
         <h3>Para a reunião mensal</h3>
         <p>KPIs por mês, área e produto; resíduos e reciclagem; emissões; condicionantes vencendo; auditorias e treinamentos. Responde: <em>“onde está o problema e o que fazemos agora?”</em></p>
       </article>
+
+      <article class="tool">
+        <span class="tag">Excel · base e conferência</span>
+        <h3>Para tratamento e trilha de evidência</h3>
+        <p>Planilhas estruturadas com validação de faixa e unidade, tabelas de fatores de emissão, matriz de condicionantes, cálculo de carga removida e conferência contra laudos, MTRs e documentos-fonte antes da consolidação gerencial.</p>
+      </article>
     </div>
   </section>
 
   <footer>
     <p><strong>Demonstração de portfólio.</strong> Todos os valores, prazos, responsáveis e limites desta página são fictícios e anonimizados, criados apenas para demonstrar método. Nenhum dado, logo ou processo de empresa real é utilizado.</p>
-    <p>Formação complementar relacionada: cursos de auditoria interna ISO 9001/14001/45001 e de PGRS/MTR (cursos complementares, não certificações). Experiência prática em tratamento de água e efluentes, análises físico-químicas, conformidade legal, Excel intermediário, Power BI básico e Grafana.</p>
+    <p>Referências técnicas da atualização: Resolução CONAMA nº 520/2026 e alteração da CONAMA 357/2005; NR-1/GRO/PGR para fatores de risco psicossociais relacionados ao trabalho; práticas atuais de indicadores antecedentes e de resultado em EHS. Formação complementar relacionada: cursos de auditoria interna ISO 9001/14001/45001 e de PGRS/MTR (cursos complementares, não certificações). Experiência prática em tratamento de água e efluentes, análises físico-químicas, conformidade legal, Excel intermediário, Power BI básico e Grafana.</p>
   </footer>
 </div>
 
